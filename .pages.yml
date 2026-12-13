@@ -70,6 +70,26 @@ content:
           - { name: x, label: X (Twitter) URL, type: string }
           - { name: instagram, label: Instagram URL, type: string }
 
+  - name: razorpay-links
+    label: Razorpay Payment Links
+    type: file
+    path: src/content/razorpay-links.json
+    fields:
+      - name: items
+        label: Payment Links
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Link ID, type: string, required: true }
+          - { name: title, label: Payment Title, type: string, required: true }
+          - { name: description, label: Plain-English Description, type: text }
+          - { name: amountInr, label: Amount (INR, 0 for custom), type: number }
+          - { name: amountLabel, label: Display Price Label (e.g. ₹5,000), type: string, required: true }
+          - { name: razorpayUrl, label: Razorpay Payment Link URL (https://rzp.io/...), type: string }
+          - { name: tidycalKey, label: TidyCal Booking Key After Payment, type: string }
+          - { name: whatsappPrefill, label: Pre-filled WhatsApp Message, type: string }
+          - { name: active, label: Show on /pay Panel, type: boolean }
+
   - name: services
     label: Service Offerings & Landing Pages
     type: file

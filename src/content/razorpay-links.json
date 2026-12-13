@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "id": "consulting-session",
+      "title": "1-on-1 Paid Consulting Session (60 Min)",
+      "description": "Focused 60-minute strategy and AI working session with Samiir Halady, unlocking direct consulting calendar booking.",
+      "amountInr": 5000,
+      "amountLabel": "₹5,000",
+      "razorpayUrl": "",
+      "tidycalKey": "consultingSession",
+      "whatsappPrefill": "Hi Samiir, please share the Razorpay payment link for a 60-minute 1-on-1 Paid Consulting Session.",
+      "active": true
+    },
+    {
+      "id": "follow-up-call",
+      "title": "60-Minute Follow-Up Support Call",
+      "description": "Pre-paid directional support session for active clients facing an urgent campaign, website, or AI decision.",
+      "amountInr": 3500,
+      "amountLabel": "₹3,500",
+      "razorpayUrl": "",
+      "tidycalKey": "followUpCall",
+      "whatsappPrefill": "Hi Samiir, please share the Razorpay payment link for a 60-Minute Follow-Up Support Call.",
+      "active": true
+    },
+    {
+      "id": "gps-for-growth",
+      "title": "Your GPS for Growth (Strategy Document)",
+      "description": "Complete one-time communication roadmap covering competitor review, central theme, website plan, and 3 months of social copy.",
+      "amountInr": 0,
+      "amountLabel": "As per agreed proposal",
+      "razorpayUrl": "",
+      "tidycalKey": "generalInquiry",
+      "whatsappPrefill": "Hi Samiir, I am ready to proceed with Your GPS for Growth. Please share the Razorpay link.",
+      "active": true
+    },
+    {
+      "id": "solopreneur-website",
+      "title": "The 24x7 Digital Salesman (Solopreneur Package)",
+      "description": "Rapid 7 to 10 day lead-generating website setup for solo professionals, including 1-hour clarity session and ReviewMitra bonus.",
+      "amountInr": 25000,
+      "amountLabel": "As per unlocked offer",
+      "razorpayUrl": "",
+      "tidycalKey": "solopreneurOffer",
+      "whatsappPrefill": "Hi Samiir, I unlocked my Solopreneur 24x7 Website Offer and would like the Razorpay link to get started.",
+      "active": true
+    },
+    {
+      "id": "custom-invoice",
+      "title": "Custom AI Build / AI Training Payment",
+      "description": "Payment link for custom AI software builds, workflow automations, or bespoke corporate AI training workshops.",
+      "amountInr": 0,
+      "amountLabel": "Custom invoice amount",
+      "razorpayUrl": "",
+      "tidycalKey": "generalInquiry",
+      "whatsappPrefill": "Hi Samiir, please share the Razorpay payment link for our custom AI build or training engagement.",
+      "active": true
+    }
+  ]
+}

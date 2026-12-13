@@ -18,7 +18,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { getTidyCalUrl, siteSettings } from "@/lib/content";
+import {
+  getRazorpayLinkById,
+  getTidyCalUrl,
+  siteSettings,
+} from "@/lib/content";
 import { submitLead } from "@/lib/leads";
 import { trackConversion } from "@/lib/analytics";
 
@@ -63,6 +67,8 @@ export function RazorpayConsultModal({
 
   const feeInr = siteSettings.razorpay.consultingFeeInr;
   const consultingTidyCalUrl = getTidyCalUrl("consultingSession");
+  const cmsRazorpayLink = getRazorpayLinkById("consulting-session");
+  const livePaymentLinkUrl = cmsRazorpayLink?.razorpayUrl?.trim() || "";
 
   async function handleStartCheckout(e: React.FormEvent) {
     e.preventDefault();
@@ -271,16 +277,47 @@ export function RazorpayConsultModal({
               </span>
             </div>
 
-            <Button type="submit" size="lg" className="w-full" disabled={loading}>
-              {loading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <CreditCard className="h-4 w-4" />
-              )}
-              <span className="tabular-nums">
-                Pay ₹{feeInr.toLocaleString("en-IN")} &amp; Book Slot
-              </span>
-            </Button>
+            {livePaymentLinkUrl ? (
+              <div className="space-y-3 pt-1">
+                <Button type="button" size="lg" className="w-full" asChild>
+                  <a
+                    href={livePaymentLinkUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <CreditCard className="h-4 w-4" />
+                    <span className="tabular-nums">
+                      Pay {cmsRazorpayLink?.amountLabel || `₹${feeInr.toLocaleString("en-IN")}`} via Razorpay Link
+                    </span>
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
+                <Button
+                  type="button"
+                  size="lg"
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => {
+                    setPaymentRef("PAID-RAZORPAY-LINK");
+                    setUnlockedBooking(true);
+                    toast.success("Pick your consulting slot below.");
+                  }}
+                >
+                  I Have Completed Payment | Pick My Slot
+                </Button>
+              </div>
+            ) : (
+              <Button type="submit" size="lg" className="w-full" disabled={loading}>
+                {loading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <CreditCard className="h-4 w-4" />
+                )}
+                <span className="tabular-nums">
+                  Pay ₹{feeInr.toLocaleString("en-IN")} &amp; Book Slot
+                </span>
+              </Button>
+            )}
           </form>
         )}
       </DialogContent>

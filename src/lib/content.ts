@@ -5,6 +5,7 @@ import productsRaw from "@/content/products.json";
 import solopreneurOfferRaw from "@/content/solopreneur-offer.json";
 import faqsRaw from "@/content/faqs.json";
 import testimonialsRaw from "@/content/testimonials.json";
+import razorpayLinksRaw from "@/content/razorpay-links.json";
 
 export type TidyCalKey =
   | "generalInquiry"
@@ -130,6 +131,18 @@ export interface TestimonialItem {
   relatedPillar: "consulting" | "training" | "product";
 }
 
+export interface RazorpayLinkItem {
+  id: string;
+  title: string;
+  description: string;
+  amountInr: number;
+  amountLabel: string;
+  razorpayUrl: string;
+  tidycalKey: TidyCalKey;
+  whatsappPrefill: string;
+  active: boolean;
+}
+
 export const siteSettings = siteSettingsRaw as SiteSettings;
 export const wheelSpokes = (wheelSpokesRaw as { items: WheelSpoke[] }).items;
 export const services = [...(servicesRaw as { items: ServiceOffering[] }).items].sort(
@@ -141,6 +154,14 @@ export const products = [...(productsRaw as { items: ProductItem[] }).items]
 export const solopreneurOffer = solopreneurOfferRaw as SolopreneurOfferData;
 export const faqs = (faqsRaw as { items: FaqItem[] }).items;
 export const testimonials = (testimonialsRaw as { items: TestimonialItem[] }).items;
+export const razorpayLinks = (
+  razorpayLinksRaw as { items: RazorpayLinkItem[] }
+).items.filter((item) => item.active);
+
+/** Find an active Razorpay payment link item by id. */
+export function getRazorpayLinkById(id: string): RazorpayLinkItem | undefined {
+  return razorpayLinks.find((item) => item.id === id);
+}
 
 /** Resolve a TidyCal key to its live URL, falling back to generalInquiry. */
 export function getTidyCalUrl(key?: TidyCalKey | string): string {

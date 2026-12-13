@@ -20,6 +20,7 @@ import { ToolWrapperPage } from "@/pages/ToolWrapperPage";
 import { NetworkingOneToOnePage } from "@/pages/NetworkingOneToOnePage";
 import { AboutPage } from "@/pages/AboutPage";
 import { ContactPage } from "@/pages/ContactPage";
+import { PaymentsPage } from "@/pages/PaymentsPage";
 
 function RouteEffects() {
   const { pathname, search } = useLocation();
@@ -94,8 +95,9 @@ export function App() {
               element={<ToolWrapperPage tool="automation-audit" />}
             />
 
-            {/* Networking 1-to-1, About, Contact */}
+            {/* Networking 1-to-1, Payments, About, Contact */}
             <Route path="/networking-1-to-1" element={<NetworkingOneToOnePage />} />
+            <Route path="/pay" element={<PaymentsPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
 
