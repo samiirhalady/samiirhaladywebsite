@@ -1,0 +1,183 @@
+{
+  "items": [
+    {
+      "slug": "gps-for-growth",
+      "routePath": "/gps-for-growth",
+      "title": "Your GPS for Growth",
+      "eyebrow": "The Icon Blueprint | One-Time Strategy Document",
+      "pillar": "strategy",
+      "tagline": "Stop Guessing Across Channels. Get Your Complete Marketing & AI Roadmap.",
+      "summary": "A custom-written one-time strategy document that defines your Central Theme of Communication (your one clear brand message), website pages and features, and 3 months of ready-to-post social media copy.",
+      "idealFor": "Business owners and growing brands tired of hiring separate agencies that pull in different directions.",
+      "problemHeadline": "Isolated Google ranking work, social media posting, PR, or paid ads almost always underperform because each channel tells a different story, creating a 'Wobbly Wheel' that wastes budget.",
+      "solutionHeadline": "I never build piecemeal channel tactics. Your GPS for Growth gives you and every vendor ONE comprehensive communication strategy across your complete media mix: uniting your central message, website plan, 3 months of social copy, and practical AI wins.",
+      "deliverables": [
+        "Competitor Review & Ideal Customer Profile (clearly defining who buys from you and why)",
+        "Matching Your Brand Strengths to Real Market Gaps",
+        "Your Central Theme of Communication (the single clear message at the heart of your brand)",
+        "Website Content & Feature Plan (so your website works like a 24x7 Digital Salesperson)",
+        "3 Months of Written Social Media Post Copy (ready for your team or agency to publish)",
+        "Complete 10-Spoke Action Plan (including AI Visibility and simple automation quick wins)"
+      ],
+      "processSteps": [
+        "Deep-dive discovery call and review of your business and competitors",
+        "Identify market gaps and craft your Central Theme of Communication",
+        "Write your website plan and 3 months of social media copy",
+        "Walk you through the complete roadmap so your team can execute right away"
+      ],
+      "tidycalKey": "generalInquiry",
+      "ctaLabel": "Book Free 30-Min Discovery Call",
+      "whatsappPrefill": "Hi Samiir, I want to learn more about Your GPS for Growth (One-Time Strategy Document).",
+      "featured": true,
+      "sortOrder": 1
+    },
+    {
+      "slug": "websites",
+      "routePath": "/websites",
+      "title": "The 24/7 Digital Salesperson",
+      "eyebrow": "Iconic Websites | Conversion-First Builds",
+      "pillar": "websites",
+      "tagline": "Websites Built to Bring You Real Inquiries, Not Sit Like a Quiet Visiting Card.",
+      "summary": "Fast-loading websites built around your Central Theme of Communication, wired end to end with WhatsApp, calendar booking, online payments, and an easy editor.",
+      "idealFor": "Businesses ready to put their website strategy into action without fragile drag-and-drop layouts breaking during small edits.",
+      "problemHeadline": "Most business websites look fine on day one, break whenever someone makes a minor edit, and leave visitors unsure how to take the next step.",
+      "solutionHeadline": "Guided by your website content and feature plan, every page naturally invites visitors to start a conversation: booking a call, requesting a 2-minute recorded review, or messaging on WhatsApp.",
+      "deliverables": [
+        "Clear everyday wording and page flow aligned with your Central Theme of Communication",
+        "Separate, fast pages for each offering so your Google Ads convert better",
+        "End-to-end lead wiring: TidyCal calendar booking, pre-filled WhatsApp, Razorpay payments, and inquiry forms",
+        "Simple content editor (CMS) so you can add new pages or products without disturbing the design",
+        "Strong technical SEO (Google search basics) and AI Visibility foundations built in"
+      ],
+      "processSteps": [
+        "Align your central message and visitor journey from first click to inquiry",
+        "Design clean pages and connect calendar booking, WhatsApp, and your content editor",
+        "Build and test speed and mobile usability across phones and laptops",
+        "Launch on your domain with full ownership and easy future updates"
+      ],
+      "tidycalKey": "generalInquiry",
+      "ctaLabel": "Book Website Strategy Call",
+      "whatsappPrefill": "Hi Samiir, I want a 24/7 Digital Salesperson website that brings in regular inquiries.",
+      "featured": true,
+      "sortOrder": 2
+    },
+    {
+      "slug": "ai-agents-automations",
+      "routePath": "/ai-agents-automations",
+      "title": "AI Agents & Automations",
+      "eyebrow": "The Icon Operating Engine | AI Systems",
+      "pillar": "ai",
+      "tagline": "Turn Repetitive Follow-Ups, Reviews & Daily Tasks Into Dependable 24x7 Systems.",
+      "summary": "Practical AI assistants and background automations built around real business savings, freeing hours every week across lead replies, Google reviews, reporting, and daily coordination.",
+      "idealFor": "Founders and lean teams losing hours every week to manual WhatsApp follow-ups, repeated customer questions, invoicing, or copying data between tools.",
+      "problemHeadline": "Many AI pitches sound overly technical yet miss your real bottlenecks or create complicated systems nobody on your team actually uses.",
+      "solutionHeadline": "We start with where your team loses time in plain everyday terms, pick quick-win automations vs. smart AI helpers, and set up reliable tools your staff can run easily.",
+      "deliverables": [
+        "Plain-English review of daily bottlenecks and expected time and money saved",
+        "Instant inquiry capture with prompt WhatsApp and email follow-up workflows",
+        "Custom AI Assistants to answer common customer questions, summarize files, or draft briefs",
+        "Automated Google review collection and multi-language replies powered by ReviewMitra",
+        "Simple team handover guide and dependable error-safe setup"
+      ],
+      "processSteps": [
+        "Take the free AI Time & Profit Audit or book a 30-minute bottleneck call",
+        "Rank 2-to-4-week quick wins alongside deeper AI assistant ideas",
+        "Connect to the everyday apps you already use (WhatsApp, Gmail, Sheets, CRM) and test thoroughly",
+        "Hand over cleanly with team training so your staff feels confident using it"
+      ],
+      "tidycalKey": "generalInquiry",
+      "ctaLabel": "Book Automation Discovery Call",
+      "whatsappPrefill": "Hi Samiir, I want to automate repetitive daily tasks and explore AI Assistants for my business.",
+      "featured": true,
+      "sortOrder": 3
+    },
+    {
+      "slug": "custom-ai-builds",
+      "routePath": "/custom-ai-builds",
+      "title": "Custom AI Builds",
+      "eyebrow": "From Idea to Iconic Product | Web Apps & Software",
+      "pillar": "ai",
+      "tagline": "From Idea to Working Software Product, Built Faster With AI & Marketing Clarity.",
+      "summary": "Custom interactive calculators, customer portals, online software products, and internal business tools, backed by 5 real products I have designed and launched myself.",
+      "idealFor": "Founders and subject experts who want a working online tool, interactive customer quiz, or first version of a software product without waiting 6 months.",
+      "problemHeadline": "Traditional software agencies often take months and large budgets before you even know if customers want what you are building.",
+      "solutionHeadline": "Combining 29+ years of product and marketing positioning with AI-assisted software development, I build practical, market-ready web tools as proven by ReviewMitra, Vedic Timing, NetworkMitra, Spectacle Select, and Answer My Prashna.",
+      "deliverables": [
+        "Clear product positioning, customer journey, and focused first-version scope",
+        "Clean, reliable web apps and AI-powered features built for real users",
+        "Interactive diagnostics, calculators, customer dashboards, or booking flows",
+        "Built-in Razorpay payments, TidyCal scheduling, WhatsApp alerts, and easy data management",
+        "Full code ownership in GitHub with fast, low-cost cloud hosting"
+      ],
+      "processSteps": [
+        "Clarify what problem the tool solves, who pays for it, and essential v1 features",
+        "Build and test a working interactive prototype quickly",
+        "Complete full build with payments, lead capture, and polished mobile screens",
+        "Launch live to real users and refine based on actual feedback"
+      ],
+      "tidycalKey": "generalInquiry",
+      "ctaLabel": "Discuss Your Custom AI Build",
+      "whatsappPrefill": "Hi Samiir, I have a custom web app or AI tool idea I'd like to build and launch.",
+      "featured": true,
+      "sortOrder": 4
+    },
+    {
+      "slug": "ai-training",
+      "routePath": "/ai-training",
+      "title": "Bespoke AI Training",
+      "eyebrow": "Build an AI-Ready Team | Practical Workshops",
+      "pillar": "training",
+      "tagline": "Train Your Team to Actually Use AI in Marketing, Sales & Everyday Work.",
+      "summary": "Customized, jargon-free AI training workshops built around your company, your marketing team, or individual professionals, focused on real time savings from day one.",
+      "idealFor": "Companies, business leaders, and marketing or operations teams who want practical hands-on skill rather than generic theory slides.",
+      "problemHeadline": "Most teams know AI is important, yet staff either avoid it completely or type basic one-line prompts that produce generic, unusable drafts.",
+      "solutionHeadline": "Every training session is customized around your industry, your daily tasks, and your communication goals so participants walk away with ready-to-use workflows they apply the very next morning.",
+      "deliverables": [
+        "AI Readiness Check across your marketing, sales, and daily office tasks",
+        "Custom Training Plan tailored to each team role (zero coding needed)",
+        "Live hands-on workshops using real work examples from your business",
+        "Ready-to-reuse prompt templates and simple accuracy and privacy rules",
+        "Simple way to track return on investment (hours saved and better output quality)"
+      ],
+      "processSteps": [
+        "Short discovery call to understand team roles and current comfort with AI",
+        "Design a custom workshop around real company examples and workflows",
+        "Deliver interactive live training (online or in-person)",
+        "Follow-up Q&A session to solve real bottlenecks after your team tries it"
+      ],
+      "tidycalKey": "generalInquiry",
+      "ctaLabel": "Request Custom AI Training",
+      "whatsappPrefill": "Hi Samiir, I'm looking for Bespoke AI Training for myself or my team.",
+      "featured": true,
+      "sortOrder": 5
+    },
+    {
+      "slug": "consulting",
+      "routePath": "/consulting",
+      "title": "Icon Advisory & Retainership",
+      "eyebrow": "1-on-1 Strategy & Ongoing Partnership",
+      "pillar": "consulting",
+      "tagline": "Direct Access to 29+ Years of Marketing & AI Guidance, Matched to Your Stage.",
+      "summary": "Pick the exact level of support you need: a Free 30-Minute Discovery Call, a Paid 1-on-1 Consulting Session, 60-Minute Follow-Up Support, or an Ongoing Monthly Partnership.",
+      "idealFor": "Business owners and leadership teams who want an experienced strategist guiding their positioning, vendors, and AI rollout.",
+      "problemHeadline": "Hiring a full-time senior marketing head costs lakhs per month, while junior vendors run separate tasks without overall strategic direction.",
+      "solutionHeadline": "Work directly with Samiir Halady through clear, flexible options starting from a complimentary 30-minute discovery call up to an ongoing monthly retainership (ongoing advisory partnership).",
+      "deliverables": [
+        "Free 30-Minute Discovery Call: Review your current communication gaps and identify clear next steps",
+        "Paid 1-on-1 Strategic Consulting Session: Focused 60-minute working call (instant Razorpay checkout + immediate calendar slot)",
+        "60-Minute Follow-Up Support: Pre-booked working call for active strategy clients facing an urgent decision",
+        "Long-Term Monthly Retainership: Ongoing monthly partnership keeping your message, agencies, and AI systems moving together"
+      ],
+      "processSteps": [
+        "Pick the option that matches your need (Free Discovery or Paid 1-on-1 Session)",
+        "Share brief context ahead of the call so every minute focuses on practical answers",
+        "Leave with clear action steps, or continue with ongoing monthly guidance"
+      ],
+      "tidycalKey": "consultingSession",
+      "ctaLabel": "Book Consulting Session",
+      "whatsappPrefill": "Hi Samiir, I'd like to discuss a 1-on-1 consulting session or monthly partnership.",
+      "featured": true,
+      "sortOrder": 6
+    }
+  ]
+}

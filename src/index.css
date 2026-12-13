@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 215 39% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 39% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 39% 10%;
+    --primary: 208 55% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 47% 95%;
+    --secondary-foreground: 215 39% 10%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 38%;
+    --accent: 40 39% 51%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 30% 89%;
+    --input: 214 30% 89%;
+    --ring: 208 55% 38%;
+    --radius: 0.625rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Montserrat", system-ui, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

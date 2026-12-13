@@ -1,0 +1,76 @@
+{
+  "brandName": "Samiir Halady",
+  "brandArc": "From Known to Icon.",
+  "brandSubline": "One Central Message. Powered by AI.",
+  "positioning": "Marketing & AI Solutions",
+  "heroHeadline": "From Known to Icon: Give Your Marketing a Centre With Communication & AI.",
+  "heroSubheadline": "Most businesses are known in their immediate circle, yet invisible to the wider market. For 29+ years I have helped brands speak with one clear central message across every channel, now powered with AI Visibility (appearing in ChatGPT and Google AI answers), AI Assistants, Custom Software Builds, and Practical AI Training.",
+  "wheelPhilosophyQuote": "I believe that marketing is about a centralised theme of communication used across various media with the right balance. Like spokes of a wheel being the various media. When they are balanced, the wheel starts moving and the two-way communication (conversations) with the target audience happens leading to enhanced branding and sale conversions.",
+  "whatsappNumber": "918369013212",
+  "whatsappDisplay": "+91 83690 13212",
+  "email": "me@samiirhalady.com",
+  "tidycal": {
+    "generalInquiry": "https://tidycal.com/samiir/generalinquiry",
+    "quickCall": "https://tidycal.com/samiir/quickcall",
+    "reviewMitraDemo": "https://tidycal.com/samiir/reviewmitrademo",
+    "consultingSession": "https://tidycal.com/samiir/consulting-session",
+    "followUpCall": "https://tidycal.com/samiir/follow-up-call",
+    "solopreneurOffer": "https://tidycal.com/samiir/24x7-digital-salesman-clarity-and-strategy-call-special-offer-holders",
+    "networkingOneToOne": "https://tidycal.com/samiir/1-to-1"
+  },
+  "razorpay": {
+    "consultingFeeInr": 5000,
+    "consultingDurationMinutes": 60,
+    "currency": "INR",
+    "description": "1-on-1 Paid Strategic Consulting Session with Samiir Halady"
+  },
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/samiir-halady/",
+    "facebook": "https://www.facebook.com/SamiirHaladyMarketing",
+    "x": "https://x.com/SamiirHalady",
+    "instagram": "https://www.instagram.com/samiir_halady_consulting/"
+  },
+  "metrics": [
+    { "value": "29+", "label": "Years in Marketing (Since 1997)" },
+    { "value": "18+", "label": "Years in Digital Strategy (Since 2006)" },
+    { "value": "50+", "label": "Top Brands Influenced" },
+    { "value": "10", "label": "Spokes in the Marketing & AI Wheel" }
+  ],
+  "awards": [
+    "2x World Star Award Winner (Team) in Packaging Excellence",
+    "International Competition Winner (Team) for Website Strategy & Campaign Strategy",
+    "Marketing Since 1997 | Digital Strategy Pioneer Since 2006"
+  ],
+  "legacyBrands": [
+    "Asian Paints",
+    "Cadbury",
+    "NSE",
+    "Mahindra Finance",
+    "Saankhya Labs",
+    "Tara Jewels",
+    "Olivia",
+    "Bedekar",
+    "Ponds",
+    "Autobake",
+    "IDBI Federal",
+    "HDFC Mutual Fund",
+    "Hyngo",
+    "Amar Gandhi Foundation",
+    "Amul",
+    "HDFC Bank",
+    "HSBC",
+    "Taj Mahal"
+  ],
+  "industries": [
+    "BFSI (Banking & Finance)",
+    "Real Estate",
+    "FMCG",
+    "Retail",
+    "Education",
+    "Healthcare",
+    "Manufacturing",
+    "E-Commerce",
+    "Tech & Software",
+    "Advertising"
+  ]
+}

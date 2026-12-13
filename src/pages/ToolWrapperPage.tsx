@@ -1,0 +1,142 @@
+import { Link } from "react-router-dom";
+import { ArrowLeft, Calendar, ExternalLink, Video } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/BrandIcons";
+import { useConversation } from "@/components/conversion/ConversationContext";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+interface ToolWrapperPageProps {
+  tool: "media-balance" | "automation-audit";
+}
+
+const TOOL_CONFIG = {
+  "media-balance": {
+    badge: "Free Tool 1 | 10-Spoke Scorecard",
+    title: "The Iconic Wheel Diagnostic",
+    subtitle:
+      "Discover your ideal channel balance across the Wheel of Communication, then book your complimentary walkthrough below.",
+    iframeUrl:
+      "https://rdarpzw47w.zite.so/?fillout-embed-id=20048708259823&fillout-embed-type=standard",
+    whatsappPrefill:
+      "Hi Samiir, I just completed The Iconic Wheel Diagnostic and would like to discuss my media mix.",
+    contextTitle: "The Iconic Wheel Diagnostic",
+  },
+  "automation-audit": {
+    badge: "Free Tool 2 | Plain-English Return Check",
+    title: "The AI Time & Profit Audit",
+    subtitle:
+      "See which repetitive daily tasks can be handled automatically with AI helpers, then review your custom plan with Samiir below.",
+    iframeUrl:
+      "https://samiir-halady-automation-audit-tool-571651883841.asia-south1.run.app",
+    whatsappPrefill:
+      "Hi Samiir, I just ran The AI Time & Profit Audit and want to discuss automating my top bottlenecks.",
+    contextTitle: "The AI Time & Profit Audit",
+  },
+} as const;
+
+export function ToolWrapperPage({ tool }: ToolWrapperPageProps) {
+  const cfg = TOOL_CONFIG[tool];
+  const { openConversation } = useConversation();
+
+  return (
+    <div className="bg-slate-50 py-10 sm:py-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-2">
+            <Link
+              to="/free-tools"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-navy"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              All Free Tools
+            </Link>
+            <div className="flex items-center gap-2">
+              <Badge variant="gold">{cfg.badge}</Badge>
+            </div>
+            <h1 className="font-heading text-2xl sm:text-4xl font-extrabold text-navy">
+              {cfg.title}
+            </h1>
+            <p className="text-sm sm:text-base text-slate-600 max-w-3xl">
+              {cfg.subtitle}
+            </p>
+          </div>
+
+          <Button variant="outline" size="sm" asChild>
+            <a href={cfg.iframeUrl} target="_blank" rel="noopener noreferrer">
+              Open Tool in New Tab
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </Button>
+        </div>
+
+        {/* Live Embedded Tool (Phase 2 replaces this with the native 10-spoke & executive non-technical audit) */}
+        <Card className="overflow-hidden bg-white shadow-md">
+          <iframe
+            src={cfg.iframeUrl}
+            title={cfg.title}
+            className="w-full h-[760px] border-0"
+          />
+        </Card>
+
+        {/* End-to-End Conversion Bar (fixes the dead-end gap on both tools!) */}
+        <Card className="border-navy bg-navy text-white shadow-lg">
+          <CardHeader>
+            <CardTitle className="text-white text-xl">
+              Finished Your Diagnostic? Let&apos;s Turn Your Results Into an Action Plan
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-wrap items-center gap-3">
+            <Button
+              variant="gold"
+              size="lg"
+              onClick={() =>
+                openConversation({
+                  defaultTab: "book",
+                  tidycalKey: "generalInquiry",
+                  contextTitle: cfg.contextTitle,
+                  whatsappPrefill: cfg.whatsappPrefill,
+                })
+              }
+            >
+              <Calendar className="h-4 w-4" />
+              Book Free 30-Min Result Walkthrough
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              className="bg-white text-navy hover:bg-slate-100"
+              asChild
+            >
+              <a
+                href={buildWhatsAppUrl(cfg.whatsappPrefill)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                Discuss Results on WhatsApp
+              </a>
+            </Button>
+            <Button
+              variant="ghost"
+              size="lg"
+              className="text-white hover:bg-navy-700 hover:text-white"
+              onClick={() =>
+                openConversation({
+                  defaultTab: "review",
+                  tidycalKey: "generalInquiry",
+                  contextTitle: cfg.contextTitle,
+                  whatsappPrefill: cfg.whatsappPrefill,
+                })
+              }
+            >
+              <Video className="h-4 w-4 text-gold-200" />
+              Request 2-Min Loom Review
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

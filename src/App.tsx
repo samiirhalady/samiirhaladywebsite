@@ -1,0 +1,110 @@
+import { useEffect } from "react";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
+import { Toaster } from "sonner";
+import { captureUtmParams } from "@/lib/analytics";
+import { ConversationProvider } from "@/components/conversion/ConversationContext";
+import { SiteLayout } from "@/components/layout/SiteLayout";
+import { HomePage } from "@/pages/HomePage";
+import { ServiceLandingPage } from "@/pages/ServiceLandingPage";
+import { SolopreneurOfferPage } from "@/pages/SolopreneurOfferPage";
+import { ProductsHubPage } from "@/pages/ProductsHubPage";
+import { ProductDetailPage } from "@/pages/ProductDetailPage";
+import { FreeToolsHubPage } from "@/pages/FreeToolsHubPage";
+import { ToolWrapperPage } from "@/pages/ToolWrapperPage";
+import { NetworkingOneToOnePage } from "@/pages/NetworkingOneToOnePage";
+import { AboutPage } from "@/pages/AboutPage";
+import { ContactPage } from "@/pages/ContactPage";
+
+function RouteEffects() {
+  const { pathname, search } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
+    captureUtmParams(search);
+  }, [search]);
+
+  return null;
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <ConversationProvider>
+        <RouteEffects />
+        <Toaster richColors position="top-right" />
+        <SiteLayout>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/home" element={<Navigate to="/" replace />} />
+
+            {/* Dedicated Google Ads ready service landing pages */}
+            <Route
+              path="/gps-for-growth"
+              element={<ServiceLandingPage forcedSlug="gps-for-growth" />}
+            />
+            <Route
+              path="/websites"
+              element={<ServiceLandingPage forcedSlug="websites" />}
+            />
+            <Route
+              path="/ai-agents-automations"
+              element={<ServiceLandingPage forcedSlug="ai-agents-automations" />}
+            />
+            <Route
+              path="/custom-ai-builds"
+              element={<ServiceLandingPage forcedSlug="custom-ai-builds" />}
+            />
+            <Route
+              path="/ai-training"
+              element={<ServiceLandingPage forcedSlug="ai-training" />}
+            />
+            <Route
+              path="/consulting"
+              element={<ServiceLandingPage forcedSlug="consulting" />}
+            />
+            <Route path="/services/:slug" element={<ServiceLandingPage />} />
+
+            {/* Solopreneur 24x7 Digital Salesman Offer (max 12% off) */}
+            <Route
+              path="/solopreneur-website-offer"
+              element={<SolopreneurOfferPage />}
+            />
+
+            {/* Products & AI Labs */}
+            <Route path="/products" element={<ProductsHubPage />} />
+            <Route path="/products/:slug" element={<ProductDetailPage />} />
+
+            {/* Free Diagnostic Tools */}
+            <Route path="/free-tools" element={<FreeToolsHubPage />} />
+            <Route
+              path="/tools/media-balance"
+              element={<ToolWrapperPage tool="media-balance" />}
+            />
+            <Route
+              path="/tools/automation-audit"
+              element={<ToolWrapperPage tool="automation-audit" />}
+            />
+
+            {/* Networking 1-to-1, About, Contact */}
+            <Route path="/networking-1-to-1" element={<NetworkingOneToOnePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </SiteLayout>
+      </ConversationProvider>
+    </BrowserRouter>
+  );
+}
+
+export default App;

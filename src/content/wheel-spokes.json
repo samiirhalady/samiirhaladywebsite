@@ -1,0 +1,184 @@
+{
+  "items": [
+    {
+      "id": "website-seo",
+      "name": "Website & SEO",
+      "shortLabel": "Website & SEO",
+      "pillar": "marketing",
+      "wobblySymptom": "Building a website on its own or trying to rank on Google without one clear central message leaves you with a quiet online brochure that rarely brings in inquiries.",
+      "iconicOutcome": "Inside ONE complete communication strategy, your website acts as a fast '24x7 Digital Salesperson' that connects every other marketing channel.",
+      "strategicAdvantages": [
+        "Turns Visitors From Every Channel Into Inquiries: Ads, news mentions, Google searches, and social posts all send people to your website, where clear pages turn interest into real leads.",
+        "Builds Instant Credibility: Plain, clear messaging focused on your main strength helps visitors trust your business in seconds.",
+        "Helps Google and AI Understand You: Clean page structure and SEO (showing up higher on Google without paying for ads) make it easy for search engines and AI tools to find and describe you accurately."
+      ],
+      "aiSynergy": "Your website words, helpful interactive features, booking links, and WhatsApp buttons are all planned directly inside Your GPS for Growth.",
+      "ctaLabel": "Build Your Unified Strategy (Your GPS for Growth)",
+      "ctaRoute": "/gps-for-growth",
+      "tidycalKey": "generalInquiry",
+      "whatsappPrefill": "Hi Samiir, I want to align my complete media mix under ONE comprehensive communication strategy (Your GPS for Growth)."
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "shortLabel": "Search",
+      "pillar": "marketing",
+      "wobblySymptom": "Trying to rank on Google in isolation without a clear central message or strong website sends ready-to-buy visitors to weak pages where they leave.",
+      "iconicOutcome": "Within your unified communication strategy, Search captures people who are actively looking for what you offer and guides them straight to the right page.",
+      "strategicAdvantages": [
+        "Reaches Ready Buyers at the Right Moment: Connects with people the exact second they type their problem into Google.",
+        "Makes Your Website and Ads Work Harder: When search clicks land on clear, dedicated pages, far more visitors call or message you.",
+        "Shows What Customers Actually Ask For: Real search terms reveal the exact everyday words your buyers use, keeping your core message sharp."
+      ],
+      "aiSynergy": "Dedicated pages for each offering and clear lead tracking only work properly when backed by your central message and complete media mix.",
+      "ctaLabel": "Build Your Unified Strategy (Your GPS for Growth)",
+      "ctaRoute": "/gps-for-growth",
+      "tidycalKey": "generalInquiry",
+      "whatsappPrefill": "Hi Samiir, I want to align my complete media mix under ONE comprehensive communication strategy (Your GPS for Growth)."
+    },
+    {
+      "id": "online-ads",
+      "name": "Online Ads",
+      "shortLabel": "Online Ads",
+      "pillar": "marketing",
+      "wobblySymptom": "Running paid Google, Instagram, or Facebook ads on their own without strong reviews, clear messaging, and fast follow-up wastes money on poor-quality clicks.",
+      "iconicOutcome": "Within one complete communication strategy, paid ads spread your central message fast while working hand-in-hand with your website, reviews, and social pages.",
+      "strategicAdvantages": [
+        "Brings Targeted Attention Right Away: Puts your core message in front of ideal buyers immediately while your organic presence grows over time.",
+        "Converts Much Better When Backed by Press & Reviews: People who click an ad and then see strong Google reviews and credible articles trust you far faster.",
+        "Brings Interested Visitors Back: Reminder ads (retargeting) keep your brand in front of people who visited your site until they are ready to talk."
+      ],
+      "aiSynergy": "Dedicated ad pages, simple ad tracking (so you see which ad brought each inquiry), and instant WhatsApp follow-up improve the return on every rupee spent.",
+      "ctaLabel": "Build Your Unified Strategy (Your GPS for Growth)",
+      "ctaRoute": "/gps-for-growth",
+      "tidycalKey": "generalInquiry",
+      "whatsappPrefill": "Hi Samiir, I want to align my complete media mix under ONE comprehensive communication strategy (Your GPS for Growth)."
+    },
+    {
+      "id": "content-marketing",
+      "name": "Content Marketing",
+      "shortLabel": "Content",
+      "pillar": "marketing",
+      "wobblySymptom": "Posting random articles or videos without a central theme creates scattered noise that people quickly forget.",
+      "iconicOutcome": "As part of your full communication strategy, every article, video, and guide repeats one clear, memorable idea so buyers trust you before they even call.",
+      "strategicAdvantages": [
+        "Answers Buyer Questions Early: Explains how you help before prospects ever book a call, making sales conversations much easier.",
+        "Fuels Social, Email, Search & Forums Together: One helpful guide or video can be shared across your website, LinkedIn, WhatsApp, and Q&A sites like Quora and Reddit.",
+        "Teaches Google and AI About Your Expertise: Clear, useful writing helps both search engines and AI assistants recognize you as a trusted authority."
+      ],
+      "aiSynergy": "Simple AI writing workflows keep your message consistent across articles, social posts, and community answers without losing your personal voice.",
+      "ctaLabel": "Build Your Unified Strategy (Your GPS for Growth)",
+      "ctaRoute": "/gps-for-growth",
+      "tidycalKey": "generalInquiry",
+      "whatsappPrefill": "Hi Samiir, I want to align my complete media mix under ONE comprehensive communication strategy (Your GPS for Growth)."
+    },
+    {
+      "id": "pr-influencers",
+      "name": "PR & Influencers",
+      "shortLabel": "PR & Influencers",
+      "pillar": "marketing",
+      "wobblySymptom": "Getting a one-off news mention without a solid website, good Google reviews, and clear follow-up fades away fast without bringing steady business.",
+      "iconicOutcome": "Inside your full communication strategy, PR (press & media coverage) and respected voices build lasting trust with both human buyers and AI tools.",
+      "strategicAdvantages": [
+        "Power of Third-Person Validation: When respected media, publications, or voices speak well of you, customers trust it far more than you praising yourself.",
+        "Reinforces Advertising Communication: Paid ads and sales messages perform far better when buyers have already seen credible news or third-party mentions about you.",
+        "Directly Fuels AI Visibility: Credible articles, interviews, and outside mentions are key trust signals that AI tools (like ChatGPT and Gemini) rely on when recommending businesses."
+      ],
+      "aiSynergy": "Trusted press articles and community discussions directly strengthen your AI Visibility spoke.",
+      "ctaLabel": "Build Your Unified Strategy (Your GPS for Growth)",
+      "ctaRoute": "/gps-for-growth",
+      "tidycalKey": "generalInquiry",
+      "whatsappPrefill": "Hi Samiir, I want to align my complete media mix under ONE comprehensive communication strategy (Your GPS for Growth)."
+    },
+    {
+      "id": "offline-ads",
+      "name": "Offline Ads",
+      "shortLabel": "Offline Ads",
+      "pillar": "marketing",
+      "wobblySymptom": "Doing print ads, brochures, or packaging on their own leaves no easy way for interested people to connect with you online or be tracked.",
+      "iconicOutcome": "Inside one complete communication strategy, offline materials carry your exact central message straight into simple QR code journeys and WhatsApp chats.",
+      "strategicAdvantages": [
+        "Creates Real-World Credibility: Print, packaging, and outdoor presence give your business a solid stature that online-only competitors often miss.",
+        "Connects Physical Touchpoints to Online Inquiries: Simple QR codes on brochures, stores, or packaging take people straight to free self-check tools or WhatsApp.",
+        "Lifts Online Ad Results: When people recognize your message offline, they are much more likely to trust and click your online ads later."
+      ],
+      "aiSynergy": "Smart QR links connect physical packaging and events straight into interactive self-check tools, ReviewMitra, and WhatsApp chats.",
+      "ctaLabel": "Build Your Unified Strategy (Your GPS for Growth)",
+      "ctaRoute": "/gps-for-growth",
+      "tidycalKey": "generalInquiry",
+      "whatsappPrefill": "Hi Samiir, I want to align my complete media mix under ONE comprehensive communication strategy (Your GPS for Growth)."
+    },
+    {
+      "id": "social-media",
+      "name": "Social Media",
+      "shortLabel": "Social Media",
+      "pillar": "marketing",
+      "wobblySymptom": "Doing social media on its own and chasing daily trends without a central message gets casual likes from peers but very few real customer inquiries.",
+      "iconicOutcome": "Anchored to your full communication strategy, social media creates real two-way conversations backed by 3 months of aligned posts.",
+      "strategicAdvantages": [
+        "Sparks Real Two-Way Conversations: Turns quiet followers into active inquiries through thoughtful replies, direct messages, and WhatsApp links.",
+        "Keeps Your Core Message Visible Daily: Regular, focused posts keep your brand top-of-mind until a prospect is ready to buy.",
+        "Spreads Your Wins & News Fast: Shares press coverage, happy client stories, and new offerings across your audience right away."
+      ],
+      "aiSynergy": "Your GPS for Growth includes 3 months of written social media posts aligned with your website, ads, and AI tools so every channel reinforces the same idea.",
+      "ctaLabel": "Build Your Unified Strategy (Your GPS for Growth)",
+      "ctaRoute": "/gps-for-growth",
+      "tidycalKey": "generalInquiry",
+      "whatsappPrefill": "Hi Samiir, I want to align my complete media mix under ONE comprehensive communication strategy (Your GPS for Growth)."
+    },
+    {
+      "id": "events",
+      "name": "Events",
+      "shortLabel": "Events",
+      "pillar": "marketing",
+      "wobblySymptom": "Treating trade shows and business networking meets in isolation leaves paper cards sitting in drawers with no follow-up system.",
+      "iconicOutcome": "Connected to your full communication wheel, every in-person handshake flows into a clear website, member profile, and timely follow-up.",
+      "strategicAdvantages": [
+        "Builds Fast Face-to-Face Trust: Speaking engagements, exhibitions, and networking circles build rapport much faster than cold messages.",
+        "Turns Handshakes Into Trackable Referrals: Digital member directories and QR links capture contacts cleanly so warm leads never slip away.",
+        "Feeds Content, Press & Social Proof: Talks, photos, and takeaways from events give you real stories to share online for months."
+      ],
+      "aiSynergy": "Supported by NetworkMitra digital member directories and automatic post-event WhatsApp and calendar follow-ups.",
+      "ctaLabel": "Build Your Unified Strategy (Your GPS for Growth)",
+      "ctaRoute": "/gps-for-growth",
+      "tidycalKey": "generalInquiry",
+      "whatsappPrefill": "Hi Samiir, I want to align my complete media mix under ONE comprehensive communication strategy (Your GPS for Growth)."
+    },
+    {
+      "id": "ai-visibility",
+      "name": "AI Visibility",
+      "shortLabel": "AI Visibility",
+      "pillar": "ai",
+      "wobblySymptom": "Trying to trick AI tools on their own never works. ChatGPT, Gemini, and Perplexity only recommend brands backed by genuine customer reviews, credible news mentions, and clear messaging.",
+      "iconicOutcome": "Working alongside PR, customer reviews, and your central message, AI Visibility (getting recommended in AI answers) and Online Reputation Management ensure both people and AI trust you.",
+      "strategicAdvantages": [
+        "Gets Your Brand Recommended in AI Answers: Helps your business appear when buyers ask ChatGPT, Gemini, or Perplexity who they should choose.",
+        "Turns Customer Reviews Into Ongoing Trust: Steady Google and online store reviews (powered by ReviewMitra) lift your local Google Maps ranking and public reputation.",
+        "Builds on PR & Helpful Community Answers: Combines news mentions, real Q&A participation on sites like Quora and Reddit, and one clear central message."
+      ],
+      "aiSynergy": "ReviewMitra automatically gathers and replies to customer reviews in 30+ languages across multiple branches and online stores, feeding real trust signals to Google and AI tools.",
+      "ctaLabel": "Explore ReviewMitra & AI Visibility",
+      "ctaRoute": "/products/reviewmitra",
+      "tidycalKey": "reviewMitraDemo",
+      "whatsappPrefill": "Hi Samiir, I want to strengthen AI Visibility, online reputation, and reviews as part of my comprehensive strategy."
+    },
+    {
+      "id": "ai-automation-apps",
+      "name": "AI Automation & Apps",
+      "shortLabel": "AI Automation & Apps",
+      "pillar": "ai",
+      "wobblySymptom": "Adding AI software onto a confused or disconnected marketing setup only speeds up the confusion.",
+      "iconicOutcome": "Once your complete communication strategy is clear, AI helpers, background automations, custom software tools, and team training scale the entire wheel effortlessly.",
+      "strategicAdvantages": [
+        "Stops Slow Manual Follow-Ups: Instant inquiry alerts, helpful WhatsApp replies, and AI assistants respond to interested buyers before competitors do.",
+        "Saves Hours Every Week Without Extra Staff: Practical AI training and simple background workflows cut repetitive daily tasks across sales and operations.",
+        "Creates Useful Tools Customers Love: Custom interactive calculators and self-check tools turn casual visitors into ready-to-talk leads."
+      ],
+      "aiSynergy": "Backed by 5 real online products Samiir has built and launched, turning good marketing strategy into dependable everyday systems.",
+      "ctaLabel": "Explore AI Agents & Automations",
+      "ctaRoute": "/ai-agents-automations",
+      "tidycalKey": "generalInquiry",
+      "whatsappPrefill": "Hi Samiir, I want to scale my unified strategy using AI Agents, Automations, or Custom AI Builds."
+    }
+  ]
+}

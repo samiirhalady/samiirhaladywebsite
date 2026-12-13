@@ -1,0 +1,208 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: site-settings
+    label: Site Settings & Links
+    type: file
+    path: src/content/site-settings.json
+    fields:
+      - name: brandName
+        label: Brand Name
+        type: string
+        required: true
+      - name: brandArc
+        label: Brand Arc / Tagline
+        type: string
+      - name: brandSubline
+        label: Brand Subline
+        type: string
+      - name: positioning
+        label: Positioning Statement
+        type: string
+        required: true
+      - name: heroHeadline
+        label: Homepage Hero Headline
+        type: string
+      - name: heroSubheadline
+        label: Homepage Hero Subheadline
+        type: text
+      - name: wheelPhilosophyQuote
+        label: Wheel of Marketing Communication Philosophy
+        type: text
+      - name: whatsappNumber
+        label: WhatsApp Number (digits only, with country code)
+        type: string
+        required: true
+      - name: whatsappDisplay
+        label: WhatsApp Display Format
+        type: string
+      - name: email
+        label: Contact Email
+        type: string
+        required: true
+      - name: tidycal
+        label: TidyCal Booking URLs
+        type: object
+        fields:
+          - { name: generalInquiry, label: "Free 30-Min Discovery / General Inquiry", type: string }
+          - { name: quickCall, label: "15-Min Quick Call", type: string }
+          - { name: reviewMitraDemo, label: "ReviewMitra 15-Min Demo", type: string }
+          - { name: consultingSession, label: "Paid Consulting Session (Post-Razorpay)", type: string }
+          - { name: followUpCall, label: "60-Min Follow-Up Support Call", type: string }
+          - { name: solopreneurOffer, label: "Solopreneur 24x7 Digital Salesman Clarity Call", type: string }
+          - { name: networkingOneToOne, label: "Business Networking 1-to-1", type: string }
+      - name: razorpay
+        label: Razorpay Consulting Fee Settings
+        type: object
+        fields:
+          - { name: consultingFeeInr, label: "Consulting Fee (INR)", type: number }
+          - { name: consultingDurationMinutes, label: "Session Duration (Minutes)", type: number }
+          - { name: currency, label: "Currency Code", type: string }
+          - { name: description, label: "Checkout Description", type: string }
+      - name: social
+        label: Social Profiles
+        type: object
+        fields:
+          - { name: linkedin, label: LinkedIn URL, type: string }
+          - { name: facebook, label: Facebook URL, type: string }
+          - { name: x, label: X (Twitter) URL, type: string }
+          - { name: instagram, label: Instagram URL, type: string }
+
+  - name: services
+    label: Service Offerings & Landing Pages
+    type: file
+    path: src/content/services.json
+    fields:
+      - name: items
+        label: Service Offerings
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: URL Slug, type: string, required: true }
+          - { name: routePath, label: Page Route Path, type: string, required: true }
+          - { name: title, label: Service Title, type: string, required: true }
+          - { name: eyebrow, label: Eyebrow Label, type: string }
+          - { name: pillar, label: Pillar, type: select, options: { values: [strategy, websites, ai, training, consulting] } }
+          - { name: tagline, label: Hero Headline, type: string, required: true }
+          - { name: summary, label: Short Summary, type: text, required: true }
+          - { name: idealFor, label: Ideal For, type: string }
+          - { name: problemHeadline, label: Problem Statement, type: text }
+          - { name: solutionHeadline, label: Solution Statement, type: text }
+          - { name: deliverables, label: Deliverables List, type: string, list: true }
+          - { name: processSteps, label: Process Steps, type: string, list: true }
+          - { name: tidycalKey, label: TidyCal Booking Key, type: string }
+          - { name: ctaLabel, label: Primary CTA Label, type: string }
+          - { name: whatsappPrefill, label: Pre-filled WhatsApp Message, type: string }
+          - { name: featured, label: Show on Homepage, type: boolean }
+          - { name: sortOrder, label: Sort Order, type: number }
+
+  - name: products
+    label: Products & AI Labs
+    type: file
+    path: src/content/products.json
+    fields:
+      - name: items
+        label: Products
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: URL Slug, type: string, required: true }
+          - { name: name, label: Product Name, type: string, required: true }
+          - { name: status, label: Market Status, type: select, options: { values: [live, testing, archived] } }
+          - { name: suite, label: Product Suite, type: select, options: { values: [business, precision] } }
+          - { name: category, label: Category, type: string, required: true }
+          - { name: tagline, label: Tagline, type: string, required: true }
+          - { name: summary, label: Short Summary, type: text, required: true }
+          - { name: description, label: Full Description, type: text }
+          - { name: externalUrl, label: Live Product URL, type: string, required: true }
+          - { name: highlights, label: Key Highlights, type: string, list: true }
+          - { name: useCases, label: Ideal Use Cases, type: string, list: true }
+          - { name: tidycalKey, label: TidyCal Key, type: string }
+          - { name: primaryCtaLabel, label: Demo / Walkthrough CTA Label, type: string }
+          - { name: whatsappPrefill, label: Pre-filled WhatsApp Message, type: string }
+          - { name: featured, label: Feature on Homepage, type: boolean }
+          - { name: sortOrder, label: Sort Order, type: number }
+
+  - name: wheel-spokes
+    label: 10-Spoke Wheel of Communication
+    type: file
+    path: src/content/wheel-spokes.json
+    fields:
+      - name: items
+        label: Wheel Spokes
+        type: object
+        list: true
+        fields:
+          - { name: id, label: ID, type: string, required: true }
+          - { name: name, label: Spoke Name, type: string, required: true }
+          - { name: shortLabel, label: Short Wheel Label, type: string, required: true }
+          - { name: pillar, label: Pillar, type: select, options: { values: [marketing, ai] } }
+          - { name: wobblySymptom, label: Wobbly Wheel Symptom, type: text }
+          - { name: iconicOutcome, label: Iconic Wheel Outcome, type: text }
+          - { name: strategicAdvantages, label: "Strategic Advantages & Role in the Wheel", type: string, list: true }
+          - { name: aiSynergy, label: How AI & Products Power This Spoke, type: text }
+          - { name: ctaLabel, label: Action Link Label, type: string }
+          - { name: ctaRoute, label: Internal Page Route, type: string }
+          - { name: tidycalKey, label: TidyCal Key, type: string }
+          - { name: whatsappPrefill, label: WhatsApp Prefill, type: string }
+
+  - name: solopreneur-offer
+    label: Solopreneur 24x7 Digital Salesman Offer
+    type: file
+    path: src/content/solopreneur-offer.json
+    fields:
+      - name: maxDiscountPercent
+        label: Maximum Allowed Discount (%)
+        type: number
+      - name: wheelSlices
+        label: Spin-the-Wheel Percentages
+        type: number
+        list: true
+      - name: reviewMitraBonusValueInr
+        label: Included ReviewMitra Annual Bonus Value (INR)
+        type: number
+      - name: deliveryTimeline
+        label: Delivery Timeline
+        type: string
+      - name: packages
+        label: Solopreneur Packages
+        type: object
+        list: true
+        fields:
+          - { name: professionKey, label: Profession Key, type: string }
+          - { name: professionLabel, label: Profession Option Label, type: string }
+          - { name: packageName, label: Recommended Package Name, type: string }
+          - { name: basePriceInr, label: Base Price (INR), type: number }
+          - { name: deliverables, label: Core Deliverables, type: string, list: true }
+
+  - name: faqs
+    label: Frequently Asked Questions
+    type: file
+    path: src/content/faqs.json
+    fields:
+      - name: items
+        label: FAQ Items
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: answer, label: Answer, type: text, required: true }
+          - { name: category, label: Category, type: select, options: { values: [general, strategy, ai, products] } }
+
+  - name: testimonials
+    label: Client Testimonials
+    type: file
+    path: src/content/testimonials.json
+    fields:
+      - name: items
+        label: Testimonials
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Client Name, type: string, required: true }
+          - { name: role, label: Role / Title, type: string }
+          - { name: company, label: Company, type: string }
+          - { name: quote, label: Testimonial Quote, type: text, required: true }
+          - { name: relatedPillar, label: Related Pillar, type: select, options: { values: [consulting, training, product] } }

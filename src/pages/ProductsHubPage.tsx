@@ -1,0 +1,137 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
+import { products } from "@/lib/content";
+import { EndToEndConversationBand } from "@/components/conversion/EndToEndConversationBand";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+export function ProductsHubPage() {
+  const [filter, setFilter] = useState<"all" | "live" | "testing">("all");
+
+  const filtered = products.filter((p) =>
+    filter === "all" ? true : p.status === filter
+  );
+
+  return (
+    <div>
+      <section className="border-b border-slate-200 bg-white py-14 sm:py-18">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="space-y-3 max-w-3xl">
+            <Badge variant="gold">Built &amp; Shipped by Samiir Halady</Badge>
+            <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy">
+              Products &amp; AI Labs
+            </h1>
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+              Practical commercial SaaS platforms already in market, alongside
+              active AI Labs products currently in testing. Want a custom build
+              like these for your business? Let&apos;s talk.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant={filter === "all" ? "default" : "outline"}
+              onClick={() => setFilter("all")}
+            >
+              All Products ({products.length})
+            </Button>
+            <Button
+              variant={filter === "live" ? "default" : "outline"}
+              onClick={() => setFilter("live")}
+            >
+              Live in Market (
+              {products.filter((p) => p.status === "live").length})
+            </Button>
+            <Button
+              variant={filter === "testing" ? "default" : "outline"}
+              onClick={() => setFilter("testing")}
+            >
+              AI Labs · In Testing (
+              {products.filter((p) => p.status === "testing").length})
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14 bg-slate-50">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-2">
+          {filtered.map((product) => (
+            <Card
+              key={product.slug}
+              className="flex flex-col justify-between bg-white"
+            >
+              <CardHeader>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Badge
+                      variant={product.status === "live" ? "live" : "testing"}
+                    >
+                      {product.status === "live" ? "Live in Market" : "In Testing"}
+                    </Badge>
+                    <Badge variant="outline">
+                      {product.suite === "business"
+                        ? "Business & Growth Suite"
+                        : "Precision & Clarity Labs"}
+                    </Badge>
+                  </div>
+                  <span className="text-xs font-medium text-slate-500">
+                    {product.category}
+                  </span>
+                </div>
+                <CardTitle className="text-2xl pt-2">{product.name}</CardTitle>
+                <CardDescription className="text-slate-700 font-medium">
+                  {product.tagline}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {product.summary}
+                </p>
+                <ul className="space-y-1.5 text-xs text-slate-600">
+                  {product.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-2">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-gold-600 shrink-0 mt-0.5" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+              <CardFooter className="flex flex-wrap gap-2.5">
+                <Button asChild>
+                  <Link to={`/products/${product.slug}`}>
+                    Explore {product.name}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button variant="outline" asChild>
+                  <a
+                    href={product.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open Live App
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <EndToEndConversationBand
+        title="Interested in a Product Demo or Custom AI Build?"
+        contextTitle="Products Hub"
+      />
+    </div>
+  );
+}

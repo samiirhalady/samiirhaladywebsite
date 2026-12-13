@@ -1,0 +1,81 @@
+{
+  "maxDiscountPercent": 12,
+  "wheelSlices": [5, 7, 8, 10, 10, 12],
+  "reviewMitraBonusValueInr": 4999,
+  "deliveryTimeline": "7 to 10 days",
+  "networks": [
+    "RB Business Network",
+    "IBP",
+    "Local Vocal Business",
+    "Chitrapur Saraswat Network",
+    "Networking Circles",
+    "Direct Contact / Referral"
+  ],
+  "packages": [
+    {
+      "professionKey": "healer-coach",
+      "professionLabel": "Healer, Therapist, or Coach",
+      "packageName": "The 24x7 Healer & Coach Website",
+      "basePriceInr": 25000,
+      "deliverables": [
+        "1-Hour USP & Central Theme of Communication Strategy Session (Included FREE)",
+        "Lead-Generating Website (built to turn visitors into inquiries)",
+        "1-Tap WhatsApp & Discovery Call Booking",
+        "Direct Inquiry Alerts",
+        "ReviewMitra Annual Subscription (worth ₹4,999, Included!)"
+      ]
+    },
+    {
+      "professionKey": "hr-recruiter",
+      "professionLabel": "Independent HR Consultant or Recruiter",
+      "packageName": "The 24x7 Recruiter Authority Website",
+      "basePriceInr": 25000,
+      "deliverables": [
+        "1-Hour USP & Central Theme of Communication Strategy Session (Included FREE)",
+        "Lead-Generating Website (built to turn visitors into inquiries)",
+        "Client & Candidate Inquiry Capture",
+        "Direct WhatsApp & Email Alerts",
+        "ReviewMitra Annual Subscription (worth ₹4,999, Included!)"
+      ]
+    },
+    {
+      "professionKey": "doctor-dentist",
+      "professionLabel": "Doctor or Dentist (Individual Practice)",
+      "packageName": "The 24x7 Patient Trust Website",
+      "basePriceInr": 28000,
+      "deliverables": [
+        "1-Hour USP & Central Theme of Communication Strategy Session (Included FREE)",
+        "5-Page Patient Trust Website",
+        "1-Tap WhatsApp & Call Appointment Buttons",
+        "Clinic Map & Timings",
+        "ReviewMitra Annual Subscription (worth ₹4,999, Included!)"
+      ]
+    },
+    {
+      "professionKey": "ca-lawyer-consultant",
+      "professionLabel": "CA, Lawyer, or Independent Consultant",
+      "packageName": "The 24x7 Authority Website",
+      "basePriceInr": 28000,
+      "deliverables": [
+        "1-Hour USP & Central Theme of Communication Strategy Session (Included FREE)",
+        "5-Page Credibility Website",
+        "Credentials & Service Showcase",
+        "Direct WhatsApp & Email Inquiry Setup",
+        "ReviewMitra Annual Subscription (worth ₹4,999, Included!)"
+      ]
+    },
+    {
+      "professionKey": "local-business",
+      "professionLabel": "Clinic, Retail Shop, Salon, or Local Business",
+      "packageName": "The Local Growth Website",
+      "basePriceInr": 28000,
+      "deliverables": [
+        "1-Hour USP & Central Theme of Communication Strategy Session (Included FREE)",
+        "5-Page Business Website",
+        "1-Tap WhatsApp & Call Inquiry Buttons",
+        "Location Map & Timings",
+        "ReviewMitra Annual Subscription (worth ₹4,999, Included!)"
+      ]
+    }
+  ]
+}

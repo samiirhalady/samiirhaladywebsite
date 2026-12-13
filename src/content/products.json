@@ -1,0 +1,135 @@
+{
+  "items": [
+    {
+      "slug": "reviewmitra",
+      "name": "ReviewMitra",
+      "status": "live",
+      "suite": "business",
+      "category": "Business Software | Local Google Ranking & AI Visibility",
+      "tagline": "Trust That Makes You Iconic. Smart Google Reviews, Reputation & AI Visibility.",
+      "summary": "Automatically requests Google reviews from happy customers, drafts AI replies in 30+ languages, manages multiple branches or outlets together, and supports online stores.",
+      "description": "ReviewMitra helps local businesses, multi-branch chains, clinics, salons, restaurants, and online stores turn satisfied customers into steady Google reviews and authentic brand trust. That strengthens both local Google Maps ranking (Local SEO) and how AI tools like ChatGPT and Gemini recommend your business (AI Visibility).",
+      "externalUrl": "https://reviewmitra.co.in",
+      "highlights": [
+        "Sends polite Google review requests automatically via WhatsApp and email after a visit or purchase",
+        "Suggests natural AI replies in 30+ Indian and global languages plus Hinglish",
+        "Built for single shops, bulk multi-outlet chains, and online stores",
+        "Strengthens Google Maps ranking, Online Reputation Management (what people see when they look you up), and AI Visibility"
+      ],
+      "useCases": [
+        "Clinics, dental practices, salons, restaurants, and gyms",
+        "Multi-branch retail chains wanting to track all locations from one place",
+        "Online stores (e-commerce) building genuine customer trust and reviews"
+      ],
+      "tidycalKey": "reviewMitraDemo",
+      "primaryCtaLabel": "Book a 15-Min ReviewMitra Demo",
+      "whatsappPrefill": "Hi Samiir, I'd like a quick demo of ReviewMitra for my business.",
+      "featured": true,
+      "sortOrder": 1
+    },
+    {
+      "slug": "vedictiming",
+      "name": "Vedic Timing",
+      "status": "live",
+      "suite": "precision",
+      "category": "Vedic & Lifestyle | Live in Market",
+      "tagline": "Precision Timing for Iconic Milestones. Personalized Muhurat Engine.",
+      "summary": "Calculates personalized favorable time windows for important personal and business milestones by matching local sunrise times with your birth star (Nakshatra) and Moon sign.",
+      "description": "Unlike generic wall calendars or standard panchangs, Vedic Timing computes personalized auspicious timing windows tailored to your exact city sunrise and personal birth details.",
+      "externalUrl": "https://vedictiming.in",
+      "highlights": [
+        "Location-accurate sunrise and Vedic planetary timing calculations",
+        "Tailored specifically to your birth Nakshatra and Moon sign",
+        "Built for business launches, property signings, ceremonies, and key milestones",
+        "Live in market with instant digital report delivery and Razorpay checkout"
+      ],
+      "useCases": [
+        "Founders choosing favorable dates for business or product launches",
+        "Families planning ceremonies, housewarmings, or property agreements"
+      ],
+      "tidycalKey": "quickCall",
+      "primaryCtaLabel": "Book a 15-Min Product Call",
+      "whatsappPrefill": "Hi Samiir, I have a question or feedback about Vedic Timing.",
+      "featured": true,
+      "sortOrder": 2
+    },
+    {
+      "slug": "networkmitra",
+      "name": "NetworkMitra",
+      "status": "testing",
+      "suite": "business",
+      "category": "Business Networking | AI Labs",
+      "tagline": "Turn Networking Into Iconic Referrals. Digital Directories for Business Chapters.",
+      "summary": "Gives business associations, chapters, and networking groups a private, searchable digital 'Mitra List' so members make faster, warmer referrals.",
+      "description": "Built for active networking communities, NetworkMitra replaces scattered PDF spreadsheets and buried WhatsApp messages with a clean, searchable member showcase built for genuine introductions.",
+      "externalUrl": "https://networkmitra.com",
+      "highlights": [
+        "Private, branded digital member directory ('Mitra List')",
+        "Clear member profiles highlighting ideal client referrals and expertise",
+        "Fast B2B (business-to-business) discovery across chapters and circles",
+        "Currently in active testing with networking communities"
+      ],
+      "useCases": [
+        "Business networking chapters, trade associations, and alumni groups",
+        "Community organizers wanting stronger member engagement and referrals"
+      ],
+      "tidycalKey": "networkingOneToOne",
+      "primaryCtaLabel": "Request Beta Walkthrough",
+      "whatsappPrefill": "Hi Samiir, I'd like to test NetworkMitra for our business networking group.",
+      "featured": true,
+      "sortOrder": 3
+    },
+    {
+      "slug": "spectacle-select",
+      "name": "Spectacle Select",
+      "status": "testing",
+      "suite": "business",
+      "category": "Retail & AI Try-On | AI Labs",
+      "tagline": "Iconic Retail Experiences via AI Try-On. Interactive Eyewear Studio.",
+      "summary": "Lets optical shops and buyers preview eyeglass frames directly in their web browser, building buyer confidence and making in-store selection faster.",
+      "description": "Spectacle Select shows how custom AI and web tools can upgrade everyday retail experiences by letting customers try and compare eyewear styles smoothly from any phone or computer.",
+      "externalUrl": "https://spectacleselect.netlify.app",
+      "highlights": [
+        "Works directly in any web browser with no app download required",
+        "Smooth frame browsing and side-by-side style comparison",
+        "Built for optical retail stores and modern eyewear showrooms",
+        "Currently in active testing with optical stores"
+      ],
+      "useCases": [
+        "Optical stores modernizing in-store and WhatsApp frame consultations",
+        "Eyewear brands letting customers shortlist frames before visiting"
+      ],
+      "tidycalKey": "quickCall",
+      "primaryCtaLabel": "Join Optical Pilot / Feedback",
+      "whatsappPrefill": "Hi Samiir, I'd like to test Spectacle Select or explore a retail AI build.",
+      "featured": true,
+      "sortOrder": 4
+    },
+    {
+      "slug": "answermyprashna",
+      "name": "Answer My Prashna",
+      "status": "testing",
+      "suite": "precision",
+      "category": "Vedic & Lifestyle | AI Labs",
+      "tagline": "Clarity at the Moment of Decision. KP Horary Astrology Engine.",
+      "summary": "Uses a 1 to 249 number chosen at the exact moment you ask a question to compute planetary sub-lords and offer structured KP Prashna guidance without needing a birth chart.",
+      "description": "Answer My Prashna brings structured Krishnamurti Paddhati Horary astrology calculations to the web, turning intricate timing math into a clear, guided experience.",
+      "externalUrl": "https://answermyprashna.com",
+      "highlights": [
+        "Authentic 1 to 249 KP Horary number calculation engine",
+        "Clear planetary sub-lord evaluation for time-sensitive questions",
+        "Works even when exact birth time is not known",
+        "Currently in active testing and refinement"
+      ],
+      "useCases": [
+        "Individuals seeking structured KP Horary insight for specific questions",
+        "Astrology practitioners testing streamlined digital horary tools"
+      ],
+      "tidycalKey": "quickCall",
+      "primaryCtaLabel": "Share Beta Feedback",
+      "whatsappPrefill": "Hi Samiir, I'd like to share feedback on Answer My Prashna.",
+      "featured": true,
+      "sortOrder": 5
+    }
+  ]
+}

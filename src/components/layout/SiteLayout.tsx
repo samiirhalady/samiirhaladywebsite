@@ -1,0 +1,422 @@
+import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import {
+  ChevronDown,
+  Menu,
+  Sparkles,
+} from "lucide-react";
+import { SocialLinks, WhatsAppIcon } from "@/components/icons/BrandIcons";
+import { products, services, siteSettings } from "@/lib/content";
+import { buildWhatsAppUrl, getContextualWhatsAppMessage } from "@/lib/whatsapp";
+import { useConversation } from "@/components/conversion/ConversationContext";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { ConversationDialog } from "@/components/conversion/ConversationDialog";
+import { FloatingWhatsApp } from "@/components/conversion/FloatingWhatsApp";
+
+export function SiteLayout({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { openConversation } = useConversation();
+
+  const searchParams = new URLSearchParams(location.search);
+  const isAdsFocusMode = searchParams.get("ads") === "1";
+
+  const contextWhatsapp = buildWhatsAppUrl(
+    getContextualWhatsAppMessage(location.pathname)
+  );
+
+  return (
+    <div className="min-h-screen flex flex-col bg-slate-50 text-navy-900">
+      {/* Top Navigation */}
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+        {/* 4px Split Brand Bar mirroring the Logo's Blue & Gold Arcs */}
+        <div className="grid grid-cols-2 h-1 w-full">
+          <div className="bg-navy" />
+          <div className="bg-gold" />
+        </div>
+
+        <div className="mx-auto flex h-16 sm:h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          {/* Left: Official Circular Logo + Brand Name + Desktop Nav */}
+          <div className="flex items-center gap-6 min-w-0">
+            <Link
+              to="/"
+              aria-label="Samiir Halady | From Known to Icon"
+              className="flex items-center gap-3 leading-tight group shrink-0"
+            >
+              <img
+                src="/images/samiir-logo.jpg"
+                alt="Samiir Halady | From Known to Icon"
+                className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-contain bg-white border border-slate-200 shadow-sm group-hover:scale-105 transition-transform shrink-0"
+              />
+              <div>
+                <div className="font-heading text-base sm:text-lg font-extrabold tracking-tight text-navy-900 group-hover:text-navy">
+                  SAMIIR HALADY
+                </div>
+                <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-700">
+                  {siteSettings.positioning}
+                </div>
+              </div>
+            </Link>
+
+            {!isAdsFocusMode && (
+              <nav className="hidden lg:flex items-center gap-1">
+                <Button variant="ghost" size="sm" asChild>
+                  <Link to="/">Home</Link>
+                </Button>
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="sm" className="gap-1">
+                      Offerings
+                      <ChevronDown className="h-4 w-4 text-slate-500" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="w-72">
+                    {services.map((service) => (
+                      <DropdownMenuItem key={service.slug} asChild>
+                        <Link
+                          to={service.routePath}
+                          className="flex flex-col items-start gap-0.5 py-2"
+                        >
+                          <span className="font-semibold text-navy-900">
+                            {service.title}
+                          </span>
+                          <span className="text-xs text-slate-500">
+                            {service.eyebrow}
+                          </span>
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <Link
+                        to="/solopreneur-website-offer"
+                        className="flex items-center justify-between py-2 font-semibold text-gold-700"
+                      >
+                        <span className="inline-flex items-center gap-1.5">
+                          <Sparkles className="h-4 w-4" />
+                          24x7 Solopreneur Website Offer
+                        </span>
+                      </Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
+                <Button variant="ghost" size="sm" asChild>
+                  <Link to="/products">Products &amp; AI Labs</Link>
+                </Button>
+                <Button variant="ghost" size="sm" asChild>
+                  <Link to="/free-tools">Free Tools</Link>
+                </Button>
+                <Button variant="ghost" size="sm" asChild>
+                  <Link to="/about">About</Link>
+                </Button>
+              </nav>
+            )}
+          </div>
+
+          {/* Right: Actions + Mobile Drawer + Top-Right Corner Official Logo */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {isAdsFocusMode ? (
+              <>
+                <Button variant="outline" size="sm" asChild>
+                  <a
+                    href={contextWhatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    <span className="hidden sm:inline">WhatsApp</span>
+                  </a>
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={() =>
+                    openConversation({
+                      defaultTab: "book",
+                      contextTitle: location.pathname,
+                    })
+                  }
+                >
+                  Start a Conversation
+                </Button>
+              </>
+            ) : (
+              <>
+                <div className="hidden lg:flex items-center gap-2.5">
+                  <Button variant="outline" size="sm" asChild>
+                    <a
+                      href={contextWhatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <WhatsAppIcon className="h-4 w-4" />
+                      WhatsApp
+                    </a>
+                  </Button>
+                  <Button
+                    size="sm"
+                    onClick={() =>
+                      openConversation({
+                        defaultTab: "book",
+                        contextTitle: "Header CTA",
+                      })
+                    }
+                  >
+                    Start a Conversation
+                  </Button>
+                </div>
+
+                {/* Mobile & Tablet (< lg) Controls */}
+                <div className="flex lg:hidden items-center gap-2">
+                  <Button
+                    size="sm"
+                    onClick={() =>
+                      openConversation({
+                        defaultTab: "book",
+                        contextTitle: "Mobile Header",
+                      })
+                    }
+                  >
+                    Talk Now
+                  </Button>
+                  <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+                    <SheetTrigger asChild>
+                      <Button variant="outline" size="icon" aria-label="Menu">
+                        <Menu className="h-5 w-5" />
+                      </Button>
+                    </SheetTrigger>
+                    <SheetContent>
+                      <SheetHeader>
+                        <SheetTitle>{siteSettings.brandName}</SheetTitle>
+                      </SheetHeader>
+                      <div className="mt-6 flex flex-col gap-2">
+                        <Link
+                          to="/"
+                          onClick={() => setMobileOpen(false)}
+                          className="rounded-md px-3 py-2 text-sm font-semibold text-navy-900 hover:bg-navy-50"
+                        >
+                          Home
+                        </Link>
+                        <div className="px-3 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-gold-700">
+                          Offerings
+                        </div>
+                        {services.map((service) => (
+                          <Link
+                            key={service.slug}
+                            to={service.routePath}
+                            onClick={() => setMobileOpen(false)}
+                            className="rounded-md px-3 py-2 text-sm text-navy-900 hover:bg-navy-50"
+                          >
+                            {service.title}
+                          </Link>
+                        ))}
+                        <Link
+                          to="/solopreneur-website-offer"
+                          onClick={() => setMobileOpen(false)}
+                          className="rounded-md px-3 py-2 text-sm font-semibold text-gold-700 bg-gold-50 hover:bg-gold-100"
+                        >
+                          Solopreneur 24x7 Offer
+                        </Link>
+                        <div className="px-3 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-gold-700">
+                          Explore
+                        </div>
+                        <Link
+                          to="/products"
+                          onClick={() => setMobileOpen(false)}
+                          className="rounded-md px-3 py-2 text-sm text-navy-900 hover:bg-navy-50"
+                        >
+                          Products &amp; AI Labs
+                        </Link>
+                        <Link
+                          to="/free-tools"
+                          onClick={() => setMobileOpen(false)}
+                          className="rounded-md px-3 py-2 text-sm text-navy-900 hover:bg-navy-50"
+                        >
+                          Free Diagnostic Tools
+                        </Link>
+                        <Link
+                          to="/about"
+                          onClick={() => setMobileOpen(false)}
+                          className="rounded-md px-3 py-2 text-sm text-navy-900 hover:bg-navy-50"
+                        >
+                          About Samiir
+                        </Link>
+                        <Link
+                          to="/contact"
+                          onClick={() => setMobileOpen(false)}
+                          className="rounded-md px-3 py-2 text-sm text-navy-900 hover:bg-navy-50"
+                        >
+                          Contact
+                        </Link>
+                        <div className="px-3 pt-4 pb-1 text-xs font-bold uppercase tracking-wider text-gold-700">
+                          Connect
+                        </div>
+                        <div className="px-3">
+                          <SocialLinks variant="light" compact />
+                        </div>
+                      </div>
+                    </SheetContent>
+                  </Sheet>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1">{children}</main>
+
+      {/* Footer */}
+      <footer className="bg-navy-900 text-slate-200">
+        <div className="grid grid-cols-2 h-1 w-full">
+          <div className="bg-navy" />
+          <div className="bg-gold" />
+        </div>
+
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="grid gap-10 md:grid-cols-12">
+            <div className="md:col-span-4 space-y-4">
+              <div className="flex items-center gap-3.5">
+                <img
+                  src="/images/samiir-logo.jpg"
+                  alt="Samiir Halady | From Known to Icon"
+                  className="h-14 w-14 rounded-full object-contain bg-white p-0.5 shadow-sm shrink-0"
+                />
+                <div>
+                  <div className="font-heading text-lg font-bold text-white">
+                    {siteSettings.brandName}
+                  </div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-gold-200 mt-0.5">
+                    {siteSettings.positioning} · {siteSettings.brandArc}
+                  </div>
+                </div>
+              </div>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Unifying 29+ years of strategic marketing authority with AI
+                Agents, Automations, Custom AI Builds, and Bespoke AI Training.
+              </p>
+              <SocialLinks variant="dark" />
+            </div>
+
+            <div className="md:col-span-3 space-y-3">
+              <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-gold-200">
+                Offerings
+              </h4>
+              <ul className="space-y-2 text-sm">
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      to={s.routePath}
+                      className="text-slate-300 hover:text-white transition-colors"
+                    >
+                      {s.title}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    to="/solopreneur-website-offer"
+                    className="text-gold-200 hover:text-white transition-colors"
+                  >
+                    Solopreneur 24x7 Offer
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-3 space-y-3">
+              <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-gold-200">
+                Products &amp; AI Labs
+              </h4>
+              <ul className="space-y-2 text-sm">
+                {products.map((p) => (
+                  <li key={p.slug}>
+                    <Link
+                      to={`/products/${p.slug}`}
+                      className="text-slate-300 hover:text-white transition-colors"
+                    >
+                      {p.name}{" "}
+                      <span className="text-[11px] text-slate-400">
+                        ({p.status === "live" ? "Live" : "Testing"})
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="md:col-span-2 space-y-3">
+              <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-gold-200">
+                Connect
+              </h4>
+              <ul className="space-y-2 text-sm">
+                <li>
+                  <Link
+                    to="/free-tools"
+                    className="text-slate-300 hover:text-white"
+                  >
+                    Free Diagnostics
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/networking-1-to-1"
+                    className="text-slate-300 hover:text-white"
+                  >
+                    Networking 1-to-1
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/about"
+                    className="text-slate-300 hover:text-white"
+                  >
+                    About Samiir
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/contact"
+                    className="text-slate-300 hover:text-white"
+                  >
+                    Contact
+                  </Link>
+                </li>
+                <li className="pt-1 text-xs text-slate-400 tabular-nums">
+                  {siteSettings.whatsappDisplay}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <p>
+              © {new Date().getFullYear()} {siteSettings.brandName} ·{" "}
+              {siteSettings.positioning}. All rights reserved.
+            </p>
+            <p>{siteSettings.brandArc}</p>
+          </div>
+        </div>
+      </footer>
+
+      <ConversationDialog />
+      <FloatingWhatsApp />
+    </div>
+  );
+}
