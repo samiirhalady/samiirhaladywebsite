@@ -257,13 +257,6 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                           About Samiir
                         </Link>
                         <Link
-                          to="/pay"
-                          onClick={() => setMobileOpen(false)}
-                          className="rounded-md px-3 py-2 text-sm text-navy-900 hover:bg-navy-50"
-                        >
-                          Quick Payments
-                        </Link>
-                        <Link
                           to="/contact"
                           onClick={() => setMobileOpen(false)}
                           className="rounded-md px-3 py-2 text-sm text-navy-900 hover:bg-navy-50"
@@ -387,14 +380,6 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                     className="text-slate-300 hover:text-white"
                   >
                     Networking 1-to-1
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/pay"
-                    className="text-slate-300 hover:text-white"
-                  >
-                    Quick Payments
                   </Link>
                 </li>
                 <li>

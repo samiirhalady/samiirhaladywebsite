@@ -137,7 +137,7 @@ export interface RazorpayLinkItem {
   description: string;
   amountInr: number;
   amountLabel: string;
-  razorpayUrl: string;
+  razorpayUrl?: string;
   tidycalKey: TidyCalKey;
   whatsappPrefill: string;
   active: boolean;
