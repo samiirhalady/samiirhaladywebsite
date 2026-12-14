@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 import { getProductBySlug } from "@/lib/content";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { useConversation } from "@/components/conversion/ConversationContext";
 import { EndToEndConversationBand } from "@/components/conversion/EndToEndConversationBand";
 import { Badge } from "@/components/ui/badge";
@@ -100,15 +99,21 @@ export function ProductDetailPage() {
               </a>
             </Button>
 
-            <Button size="lg" variant="ghost" asChild>
-              <a
-                href={buildWhatsAppUrl(product.whatsappPrefill)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-                WhatsApp
-              </a>
+            <Button
+              type="button"
+              size="lg"
+              variant="ghost"
+              onClick={() =>
+                openConversation({
+                  defaultTab: "whatsapp",
+                  tidycalKey: product.tidycalKey,
+                  contextTitle: product.name,
+                  whatsappPrefill: product.whatsappPrefill,
+                })
+              }
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              WhatsApp
             </Button>
           </div>
         </div>

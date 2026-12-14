@@ -16,7 +16,6 @@ import {
   products,
   siteSettings,
 } from "@/lib/content";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { useConversation } from "@/components/conversion/ConversationContext";
 import { RazorpayConsultModal } from "@/components/conversion/RazorpayConsultModal";
 import { EndToEndConversationBand } from "@/components/conversion/EndToEndConversationBand";
@@ -132,15 +131,21 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
               </Button>
             )}
 
-            <Button size="lg" variant="outline" asChild>
-              <a
-                href={buildWhatsAppUrl(service.whatsappPrefill)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-                WhatsApp Samiir
-              </a>
+            <Button
+              type="button"
+              size="lg"
+              variant="outline"
+              onClick={() =>
+                openConversation({
+                  defaultTab: "whatsapp",
+                  tidycalKey: service.tidycalKey,
+                  contextTitle: service.title,
+                  whatsappPrefill: service.whatsappPrefill,
+                })
+              }
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              WhatsApp Samiir
             </Button>
 
             <Button
@@ -340,16 +345,22 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
                   </CardDescription>
                 </CardHeader>
                 <CardFooter>
-                  <Button variant="outline" className="w-full" asChild>
-                    <a
-                      href={buildWhatsAppUrl(
-                        "Hi Samiir, I want to discuss a Long-Term Monthly Retainership for my business."
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Discuss Scope on WhatsApp
-                    </a>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full"
+                    onClick={() =>
+                      openConversation({
+                        defaultTab: "whatsapp",
+                        tidycalKey: "generalInquiry",
+                        contextTitle: "Long-Term Monthly Retainership",
+                        whatsappPrefill:
+                          "Hi Samiir, I want to discuss a Long-Term Monthly Retainership for my business.",
+                      })
+                    }
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    Discuss Scope on WhatsApp
                   </Button>
                 </CardFooter>
               </Card>

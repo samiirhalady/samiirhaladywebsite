@@ -3,7 +3,6 @@ import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { TidyCalKey } from "@/lib/content";
 import { useConversation } from "@/components/conversion/ConversationContext";
 
@@ -115,19 +114,25 @@ export function EndToEndConversationBand({
                   Message on WhatsApp Directly
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Prefer a fast chat before booking? Start a pre-filled WhatsApp
-                  message with your exact context already included.
+                  Prefer a fast chat before booking? Share 2 quick details so
+                  Samiir gets your exact context right away.
                 </p>
               </div>
-              <Button variant="outline" className="w-full" asChild>
-                <a
-                  href={buildWhatsAppUrl(whatsappPrefill)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  Chat on WhatsApp
-                </a>
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() =>
+                  openConversation({
+                    defaultTab: "whatsapp",
+                    tidycalKey,
+                    contextTitle,
+                    whatsappPrefill,
+                  })
+                }
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                Chat on WhatsApp
               </Button>
             </CardContent>
           </Card>

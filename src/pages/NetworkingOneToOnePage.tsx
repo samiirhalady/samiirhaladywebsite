@@ -2,12 +2,13 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, ExternalLink, Users } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 import { getTidyCalUrl } from "@/lib/content";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { useConversation } from "@/components/conversion/ConversationContext";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function NetworkingOneToOnePage() {
+  const { openConversation } = useConversation();
   const tidyCalOneToOne = getTidyCalUrl("networkingOneToOne");
 
   return (
@@ -24,17 +25,21 @@ export function NetworkingOneToOnePage() {
             Solutions, and ReviewMitra.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
-            <Button variant="outline" asChild>
-              <a
-                href={buildWhatsAppUrl(
-                  "Hi Samiir, connecting from our business networking circle to set up a 1-to-1!"
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-                Message on WhatsApp
-              </a>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() =>
+                openConversation({
+                  defaultTab: "whatsapp",
+                  tidycalKey: "networkingOneToOne",
+                  contextTitle: "Networking 1-to-1",
+                  whatsappPrefill:
+                    "Hi Samiir, connecting from our business networking circle to set up a 1-to-1!",
+                })
+              }
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              Message on WhatsApp
             </Button>
             <Button variant="ghost" asChild>
               <a

@@ -20,7 +20,6 @@ import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { useConversation } from "@/components/conversion/ConversationContext";
 
 const WOBBLY_RADII = [142, 74, 134, 68, 148, 82, 126, 70, 138, 86];
@@ -638,15 +637,22 @@ export function RotatingWheel() {
                   <Calendar className="h-3.5 w-3.5 text-navy" />
                   Book Holistic Strategy Call
                 </Button>
-                <Button type="button" size="sm" variant="outline" asChild>
-                  <a
-                    href={buildWhatsAppUrl(activeSpoke.whatsappPrefill)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <WhatsAppIcon className="h-3.5 w-3.5" />
-                    Discuss Full Strategy on WhatsApp
-                  </a>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() =>
+                    openConversation({
+                      defaultTab: "whatsapp",
+                      tidycalKey: activeSpoke.tidycalKey,
+                      contextTitle:
+                        "Comprehensive Communication Strategy (Full Wheel)",
+                      whatsappPrefill: activeSpoke.whatsappPrefill,
+                    })
+                  }
+                >
+                  <WhatsAppIcon className="h-3.5 w-3.5" />
+                  Discuss Full Strategy on WhatsApp
                 </Button>
               </div>
             </div>

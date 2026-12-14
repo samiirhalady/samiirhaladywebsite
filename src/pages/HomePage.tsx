@@ -23,7 +23,6 @@ import {
   siteSettings,
   testimonials,
 } from "@/lib/content";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { useConversation } from "@/components/conversion/ConversationContext";
 import { RotatingWheel } from "@/components/wheel/RotatingWheel";
 import { InteractiveOfferingsGrid } from "@/components/offerings/InteractiveOfferingsGrid";
@@ -110,17 +109,21 @@ export function HomePage() {
                 <Button size="lg" variant="gold" asChild>
                   <Link to="/free-tools">Try Free Diagnostic Tools</Link>
                 </Button>
-                <Button size="lg" variant="outline" asChild>
-                  <a
-                    href={buildWhatsAppUrl(
-                      "Hi Samiir, I'm exploring Marketing & AI Solutions from your homepage."
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <WhatsAppIcon className="h-4 w-4" />
-                    WhatsApp
-                  </a>
+                <Button
+                  type="button"
+                  size="lg"
+                  variant="outline"
+                  onClick={() =>
+                    openConversation({
+                      defaultTab: "whatsapp",
+                      contextTitle: "Homepage Hero",
+                      whatsappPrefill:
+                        "Hi Samiir, I'm exploring Marketing & AI Solutions from your homepage.",
+                    })
+                  }
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  WhatsApp
                 </Button>
               </div>
             </div>

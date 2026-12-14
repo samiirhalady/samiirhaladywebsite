@@ -92,15 +92,18 @@ export function ContactPage() {
                   <Calendar className="h-4 w-4" />
                   Book Free 30-Min Discovery Call
                 </Button>
-                <Button variant="outline" asChild>
-                  <a
-                    href={buildWhatsAppUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <WhatsAppIcon className="h-4 w-4" />
-                    Chat on WhatsApp
-                  </a>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() =>
+                    openConversation({
+                      defaultTab: "whatsapp",
+                      contextTitle: "Contact Page",
+                    })
+                  }
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Chat on WhatsApp
                 </Button>
               </div>
               <div className="pt-2 border-t border-slate-200 space-y-2">

@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { SocialLinks, WhatsAppIcon } from "@/components/icons/BrandIcons";
 import { products, services, siteSettings } from "@/lib/content";
-import { buildWhatsAppUrl, getContextualWhatsAppMessage } from "@/lib/whatsapp";
+import { getContextualWhatsAppMessage } from "@/lib/whatsapp";
 import { useConversation } from "@/components/conversion/ConversationContext";
 import { Button } from "@/components/ui/button";
 import {
@@ -34,10 +34,6 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
   const searchParams = new URLSearchParams(location.search);
   const isAdsFocusMode = searchParams.get("ads") === "1";
-
-  const contextWhatsapp = buildWhatsAppUrl(
-    getContextualWhatsAppMessage(location.pathname)
-  );
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-navy-900">
@@ -133,15 +129,22 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {isAdsFocusMode ? (
               <>
-                <Button variant="outline" size="sm" asChild>
-                  <a
-                    href={contextWhatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <WhatsAppIcon className="h-4 w-4" />
-                    <span className="hidden sm:inline">WhatsApp</span>
-                  </a>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    openConversation({
+                      defaultTab: "whatsapp",
+                      contextTitle: "Header WhatsApp",
+                      whatsappPrefill: getContextualWhatsAppMessage(
+                        location.pathname
+                      ),
+                    })
+                  }
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  <span className="hidden sm:inline">WhatsApp</span>
                 </Button>
                 <Button
                   size="sm"
@@ -158,15 +161,22 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             ) : (
               <>
                 <div className="hidden lg:flex items-center gap-2.5">
-                  <Button variant="outline" size="sm" asChild>
-                    <a
-                      href={contextWhatsapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <WhatsAppIcon className="h-4 w-4" />
-                      WhatsApp
-                    </a>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      openConversation({
+                        defaultTab: "whatsapp",
+                        contextTitle: "Header WhatsApp",
+                        whatsappPrefill: getContextualWhatsAppMessage(
+                          location.pathname
+                        ),
+                      })
+                    }
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    WhatsApp
                   </Button>
                   <Button
                     size="sm"

@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, Calendar, ExternalLink, Video } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 import { useConversation } from "@/components/conversion/ConversationContext";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -104,19 +103,21 @@ export function ToolWrapperPage({ tool }: ToolWrapperPageProps) {
               Book Free 30-Min Result Walkthrough
             </Button>
             <Button
+              type="button"
               variant="outline"
               size="lg"
               className="bg-white text-navy hover:bg-slate-100"
-              asChild
+              onClick={() =>
+                openConversation({
+                  defaultTab: "whatsapp",
+                  tidycalKey: "generalInquiry",
+                  contextTitle: cfg.contextTitle,
+                  whatsappPrefill: cfg.whatsappPrefill,
+                })
+              }
             >
-              <a
-                href={buildWhatsAppUrl(cfg.whatsappPrefill)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-                Discuss Results on WhatsApp
-              </a>
+              <WhatsAppIcon className="h-4 w-4" />
+              Discuss Results on WhatsApp
             </Button>
             <Button
               variant="ghost"
