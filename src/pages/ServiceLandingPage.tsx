@@ -5,6 +5,7 @@ import {
   Calendar,
   CheckCircle2,
   CreditCard,
+  ExternalLink,
   Sparkles,
   Video,
 } from "lucide-react";
@@ -416,12 +417,21 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
               {products.map((p) => (
                 <Card key={p.slug}>
                   <CardHeader className="pb-2">
-                    <Badge
-                      variant={p.status === "live" ? "live" : "testing"}
-                      className="w-fit"
-                    >
-                      {p.status === "live" ? "Live" : "In Testing"}
-                    </Badge>
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge
+                        variant={p.status === "live" ? "live" : "testing"}
+                        className="w-fit"
+                      >
+                        {p.status === "live" ? "Live" : "In Testing"}
+                      </Badge>
+                      {p.logoUrl && (
+                        <img
+                          src={p.logoUrl}
+                          alt={`${p.name} logo`}
+                          className="h-10 w-auto max-w-[110px] rounded-lg bg-white p-1 border border-slate-200 object-contain shrink-0"
+                        />
+                      )}
+                    </div>
                     <CardTitle className="text-base pt-1">{p.name}</CardTitle>
                   </CardHeader>
                   <CardContent className="text-xs text-slate-600">
@@ -429,7 +439,18 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
                   </CardContent>
                   <CardFooter>
                     <Button size="sm" variant="outline" asChild>
-                      <Link to={`/products/${p.slug}`}>Explore {p.name}</Link>
+                      {p.directExternalLanding ? (
+                        <a
+                          href={p.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Visit {p.name}
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <Link to={`/products/${p.slug}`}>Explore {p.name}</Link>
+                      )}
                     </Button>
                   </CardFooter>
                 </Card>

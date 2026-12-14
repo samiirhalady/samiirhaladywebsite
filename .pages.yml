@@ -137,6 +137,8 @@ content:
           - { name: summary, label: Short Summary, type: text, required: true }
           - { name: description, label: Full Description, type: text }
           - { name: externalUrl, label: Live Product URL, type: string, required: true }
+          - { name: logoUrl, label: "Product Logo Image Path", type: string }
+          - { name: directExternalLanding, label: "Use External Website as Landing Page", type: boolean }
           - { name: highlights, label: Key Highlights, type: string, list: true }
           - { name: useCases, label: Ideal Use Cases, type: string, list: true }
           - { name: tidycalKey, label: TidyCal Key, type: string }

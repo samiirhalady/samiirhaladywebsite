@@ -8,6 +8,7 @@ import {
   Bot,
   Calendar,
   CheckCircle2,
+  ExternalLink,
   Pause,
   Play,
   Quote,
@@ -592,10 +593,21 @@ export function RotatingWheel() {
 
               <div className="pt-1 flex flex-wrap items-center gap-2.5">
                 <Button size="sm" asChild>
-                  <Link to={activeSpoke.ctaRoute}>
-                    {activeSpoke.ctaLabel}
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  {activeSpoke.ctaRoute.startsWith("http") ? (
+                    <a
+                      href={activeSpoke.ctaRoute}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {activeSpoke.ctaLabel}
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  ) : (
+                    <Link to={activeSpoke.ctaRoute}>
+                      {activeSpoke.ctaLabel}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
                 </Button>
                 <Button size="sm" variant="gold" asChild>
                   <Link to="/tools/media-balance">

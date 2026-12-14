@@ -307,14 +307,22 @@ export function HomePage() {
                   className="border-t-4 border-t-navy bg-white shadow-sm hover:-translate-y-1 hover:shadow-md transition-all"
                 >
                   <CardHeader>
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <div className="h-9 w-9 rounded-lg bg-navy-50 border border-navy-200 text-navy flex items-center justify-center">
-                          <ProductIcon className="h-4 w-4" />
-                        </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        {product.logoUrl ? (
+                          <img
+                            src={product.logoUrl}
+                            alt={`${product.name} logo`}
+                            className="h-14 w-auto max-w-[140px] rounded-xl bg-white p-1 border border-slate-200 object-contain shrink-0"
+                          />
+                        ) : (
+                          <div className="h-9 w-9 rounded-lg bg-navy-50 border border-navy-200 text-navy flex items-center justify-center shrink-0">
+                            <ProductIcon className="h-4 w-4" />
+                          </div>
+                        )}
                         <Badge variant="live">Live in Market</Badge>
                       </div>
-                      <span className="text-xs font-medium text-slate-600">
+                      <span className="text-xs font-medium text-slate-600 text-right">
                         {product.suite === "business"
                           ? "Business & Growth Suite"
                           : "Precision & Clarity Labs"}
@@ -339,21 +347,55 @@ export function HomePage() {
                     </ul>
                   </CardContent>
                   <CardFooter className="flex flex-wrap gap-2.5">
-                    <Button asChild>
-                      <Link to={`/products/${product.slug}`}>
-                        Product Details &amp; Demo
-                      </Link>
-                    </Button>
-                    <Button variant="outline" asChild>
-                      <a
-                        href={product.externalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Visit Site
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    </Button>
+                    {product.directExternalLanding ? (
+                      <>
+                        <Button asChild>
+                          <a
+                            href={product.externalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Visit {product.name}
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() =>
+                            openConversation({
+                              defaultTab: "book",
+                              tidycalKey: product.tidycalKey,
+                              contextTitle: product.name,
+                              whatsappPrefill: product.whatsappPrefill,
+                            })
+                          }
+                        >
+                          <Calendar className="h-3.5 w-3.5 text-navy" />
+                          {product.slug === "reviewmitra"
+                            ? "Book 15-Min Demo"
+                            : "Book Quick Call"}
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <Button asChild>
+                          <Link to={`/products/${product.slug}`}>
+                            Product Details &amp; Demo
+                          </Link>
+                        </Button>
+                        <Button variant="outline" asChild>
+                          <a
+                            href={product.externalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Visit Site
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        </Button>
+                      </>
+                    )}
                   </CardFooter>
                 </Card>
                 );

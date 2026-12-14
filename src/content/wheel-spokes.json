@@ -158,7 +158,7 @@
       ],
       "aiSynergy": "ReviewMitra automatically gathers and replies to customer reviews in 30+ languages across multiple branches and online stores, feeding real trust signals to Google and AI tools.",
       "ctaLabel": "Explore ReviewMitra & AI Visibility",
-      "ctaRoute": "/products/reviewmitra",
+      "ctaRoute": "https://reviewmitra.co.in",
       "tidycalKey": "reviewMitraDemo",
       "whatsappPrefill": "Hi Samiir, I want to strengthen AI Visibility, online reputation, and reviews as part of my comprehensive strategy."
     },

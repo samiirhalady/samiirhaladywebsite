@@ -347,15 +347,29 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
               <ul className="space-y-2 text-sm">
                 {products.map((p) => (
                   <li key={p.slug}>
-                    <Link
-                      to={`/products/${p.slug}`}
-                      className="text-slate-300 hover:text-white transition-colors"
-                    >
-                      {p.name}{" "}
-                      <span className="text-[11px] text-slate-400">
-                        ({p.status === "live" ? "Live" : "Testing"})
-                      </span>
-                    </Link>
+                    {p.directExternalLanding ? (
+                      <a
+                        href={p.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-slate-300 hover:text-white transition-colors"
+                      >
+                        {p.name}{" "}
+                        <span className="text-[11px] text-slate-400">
+                          ({p.status === "live" ? "Live" : "Testing"})
+                        </span>
+                      </a>
+                    ) : (
+                      <Link
+                        to={`/products/${p.slug}`}
+                        className="text-slate-300 hover:text-white transition-colors"
+                      >
+                        {p.name}{" "}
+                        <span className="text-[11px] text-slate-400">
+                          ({p.status === "live" ? "Live" : "Testing"})
+                        </span>
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

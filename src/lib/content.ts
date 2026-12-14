@@ -91,6 +91,8 @@ export interface ProductItem {
   summary: string;
   description: string;
   externalUrl: string;
+  logoUrl?: string;
+  directExternalLanding?: boolean;
   highlights: string[];
   useCases: string[];
   tidycalKey: TidyCalKey;

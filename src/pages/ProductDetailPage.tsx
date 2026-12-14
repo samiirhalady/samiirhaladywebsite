@@ -54,9 +54,18 @@ export function ProductDetailPage() {
             <Badge variant="outline">{product.category}</Badge>
           </div>
 
-          <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy">
-            {product.name}
-          </h1>
+          <div className="flex flex-wrap items-center gap-4">
+            {product.logoUrl && (
+              <img
+                src={product.logoUrl}
+                alt={`${product.name} logo`}
+                className="h-16 w-auto max-w-[180px] rounded-xl bg-white p-1.5 border border-slate-200 object-contain shadow-sm shrink-0"
+              />
+            )}
+            <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy">
+              {product.name}
+            </h1>
+          </div>
           <p className="text-lg sm:text-xl font-medium text-slate-700 max-w-3xl">
             {product.tagline}
           </p>

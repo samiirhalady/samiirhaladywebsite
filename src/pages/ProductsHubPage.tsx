@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
+import { ArrowRight, Calendar, CheckCircle2, ExternalLink } from "lucide-react";
 import { products } from "@/lib/content";
+import { useConversation } from "@/components/conversion/ConversationContext";
 import { EndToEndConversationBand } from "@/components/conversion/EndToEndConversationBand";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import {
 } from "@/components/ui/card";
 
 export function ProductsHubPage() {
+  const { openConversation } = useConversation();
   const [filter, setFilter] = useState<"all" | "live" | "testing">("all");
 
   const filtered = products.filter((p) =>
@@ -87,10 +89,21 @@ export function ProductsHubPage() {
                     {product.category}
                   </span>
                 </div>
-                <CardTitle className="text-2xl pt-2">{product.name}</CardTitle>
-                <CardDescription className="text-slate-700 font-medium">
-                  {product.tagline}
-                </CardDescription>
+                <div className="flex items-start justify-between gap-3 pt-2">
+                  <div className="space-y-1.5">
+                    <CardTitle className="text-2xl">{product.name}</CardTitle>
+                    <CardDescription className="text-slate-700 font-medium">
+                      {product.tagline}
+                    </CardDescription>
+                  </div>
+                  {product.logoUrl && (
+                    <img
+                      src={product.logoUrl}
+                      alt={`${product.name} logo`}
+                      className="h-14 w-auto max-w-[140px] rounded-xl bg-white p-1 border border-slate-200 object-contain shrink-0"
+                    />
+                  )}
+                </div>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-sm text-slate-600 leading-relaxed">
@@ -106,22 +119,54 @@ export function ProductsHubPage() {
                 </ul>
               </CardContent>
               <CardFooter className="flex flex-wrap gap-2.5">
-                <Button asChild>
-                  <Link to={`/products/${product.slug}`}>
-                    Explore {product.name}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button variant="outline" asChild>
-                  <a
-                    href={product.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open Live App
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </Button>
+                {product.directExternalLanding ? (
+                  <>
+                    <Button asChild>
+                      <a
+                        href={product.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Visit {product.name}
+                        <ExternalLink className="h-4 w-4" />
+                      </a>
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() =>
+                        openConversation({
+                          defaultTab: "book",
+                          tidycalKey: product.tidycalKey,
+                          contextTitle: product.name,
+                          whatsappPrefill: product.whatsappPrefill,
+                        })
+                      }
+                    >
+                      <Calendar className="h-4 w-4 text-navy" />
+                      Book Demo / Call
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button asChild>
+                      <Link to={`/products/${product.slug}`}>
+                        Explore {product.name}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                    <Button variant="outline" asChild>
+                      <a
+                        href={product.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Open Live App
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    </Button>
+                  </>
+                )}
               </CardFooter>
             </Card>
           ))}

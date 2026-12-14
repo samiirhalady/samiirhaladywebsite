@@ -10,6 +10,8 @@
       "summary": "Automatically requests Google reviews from happy customers, drafts AI replies in 30+ languages, manages multiple branches or outlets together, and supports online stores.",
       "description": "ReviewMitra helps local businesses, multi-branch chains, clinics, salons, restaurants, and online stores turn satisfied customers into steady Google reviews and authentic brand trust. That strengthens both local Google Maps ranking (Local SEO) and how AI tools like ChatGPT and Gemini recommend your business (AI Visibility).",
       "externalUrl": "https://reviewmitra.co.in",
+      "logoUrl": "/images/reviewmitra-logo.jpg",
+      "directExternalLanding": true,
       "highlights": [
         "Sends polite Google review requests automatically via WhatsApp and email after a visit or purchase",
         "Suggests natural AI replies in 30+ Indian and global languages plus Hinglish",
@@ -37,6 +39,8 @@
       "summary": "Calculates personalized favorable time windows for important personal and business milestones by matching local sunrise times with your birth star (Nakshatra) and Moon sign.",
       "description": "Unlike generic wall calendars or standard panchangs, Vedic Timing computes personalized auspicious timing windows tailored to your exact city sunrise and personal birth details.",
       "externalUrl": "https://vedictiming.in",
+      "logoUrl": "/images/vedictiming-logo.jpg",
+      "directExternalLanding": true,
       "highlights": [
         "Location-accurate sunrise and Vedic planetary timing calculations",
         "Tailored specifically to your birth Nakshatra and Moon sign",
@@ -63,6 +67,7 @@
       "summary": "Gives business associations, chapters, and networking groups a private, searchable digital 'Mitra List' so members make faster, warmer referrals.",
       "description": "Built for active networking communities, NetworkMitra replaces scattered PDF spreadsheets and buried WhatsApp messages with a clean, searchable member showcase built for genuine introductions.",
       "externalUrl": "https://networkmitra.com",
+      "directExternalLanding": false,
       "highlights": [
         "Private, branded digital member directory ('Mitra List')",
         "Clear member profiles highlighting ideal client referrals and expertise",
@@ -89,6 +94,7 @@
       "summary": "Lets optical shops and buyers preview eyeglass frames directly in their web browser, building buyer confidence and making in-store selection faster.",
       "description": "Spectacle Select shows how custom AI and web tools can upgrade everyday retail experiences by letting customers try and compare eyewear styles smoothly from any phone or computer.",
       "externalUrl": "https://spectacleselect.netlify.app",
+      "directExternalLanding": false,
       "highlights": [
         "Works directly in any web browser with no app download required",
         "Smooth frame browsing and side-by-side style comparison",
@@ -115,6 +121,7 @@
       "summary": "Uses a 1 to 249 number chosen at the exact moment you ask a question to compute planetary sub-lords and offer structured KP Prashna guidance without needing a birth chart.",
       "description": "Answer My Prashna brings structured Krishnamurti Paddhati Horary astrology calculations to the web, turning intricate timing math into a clear, guided experience.",
       "externalUrl": "https://answermyprashna.com",
+      "directExternalLanding": false,
       "highlights": [
         "Authentic 1 to 249 KP Horary number calculation engine",
         "Clear planetary sub-lord evaluation for time-sensitive questions",
