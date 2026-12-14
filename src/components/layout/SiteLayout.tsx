@@ -59,7 +59,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                 className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-contain bg-white border border-slate-200 shadow-sm group-hover:scale-105 transition-transform shrink-0"
               />
               <div>
-                <div className="font-heading text-base sm:text-lg font-extrabold tracking-tight text-navy-900 group-hover:text-navy">
+                <div className="font-heading text-base sm:text-lg font-extrabold tracking-tight text-navy group-hover:text-navy-600">
                   SAMIIR HALADY
                 </div>
                 <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-700">
@@ -212,7 +212,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                     </SheetTrigger>
                     <SheetContent>
                       <SheetHeader>
-                        <SheetTitle>{siteSettings.brandName}</SheetTitle>
+                        <SheetTitle className="text-navy">{siteSettings.brandName}</SheetTitle>
                       </SheetHeader>
                       <div className="mt-6 flex flex-col gap-2">
                         <Link
