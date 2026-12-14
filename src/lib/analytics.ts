@@ -43,6 +43,26 @@ export function initAnalytics(): void {
   if (win.__shAnalyticsInit) return;
   win.__shAnalyticsInit = true;
 
+  const existingScript = document.querySelector(
+    'script[src*="googletagmanager.com/gtag/js"]'
+  );
+
+  if (existingScript) {
+    win.dataLayer = win.dataLayer || [];
+    if (typeof win.gtag !== "function") {
+      win.gtag = function gtag(...args: unknown[]) {
+        win.dataLayer?.push(args);
+      };
+    }
+    if (ga4Id && ga4Id !== "G-KES8M0SSRC") {
+      win.gtag("config", ga4Id, { send_page_view: false });
+    }
+    if (adsId) {
+      win.gtag("config", adsId);
+    }
+    return;
+  }
+
   win.dataLayer = win.dataLayer || [];
   win.gtag = function gtag(...args: unknown[]) {
     win.dataLayer?.push(args);
