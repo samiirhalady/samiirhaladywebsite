@@ -66,16 +66,42 @@ export function ProductsHubPage() {
 
       <section className="py-14 bg-slate-50">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-2">
-          {filtered.map((product) => (
+          {filtered.map((product) => {
+            const isReviewMitra = product.slug === "reviewmitra";
+            const isVedicTiming = product.slug === "vedictiming";
+            const cardAccent = isReviewMitra
+              ? "border-t-4 border-t-[#E86A17]"
+              : isVedicTiming
+              ? "border-t-4 border-t-[#D98A16]"
+              : product.status === "live"
+              ? "border-t-4 border-t-navy"
+              : "border-t-4 border-t-gold";
+            const badgeAccent = isReviewMitra
+              ? "bg-[#EBF7EE] text-[#1F6E33] border-[#B7E1C2]"
+              : isVedicTiming
+              ? "bg-[#FEF5E7] text-[#9A5B0A] border-[#F4D39B]"
+              : "";
+            const checkAccent = isReviewMitra
+              ? "text-[#2F8F46]"
+              : isVedicTiming
+              ? "text-[#C27810]"
+              : "text-gold-600";
+            const primaryBtnAccent = isReviewMitra
+              ? "bg-[#E86A17] hover:bg-[#CF5C12] text-white"
+              : isVedicTiming
+              ? "bg-[#0D2448] hover:bg-[#163464] text-white"
+              : "";
+            return (
             <Card
               key={product.slug}
-              className="flex flex-col justify-between bg-white"
+              className={`flex flex-col justify-between bg-white ${cardAccent}`}
             >
               <CardHeader>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Badge
                       variant={product.status === "live" ? "live" : "testing"}
+                      className={badgeAccent}
                     >
                       {product.status === "live" ? "Live in Market" : "In Testing"}
                     </Badge>
@@ -112,7 +138,9 @@ export function ProductsHubPage() {
                 <ul className="space-y-1.5 text-xs text-slate-600">
                   {product.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-gold-600 shrink-0 mt-0.5" />
+                      <CheckCircle2
+                        className={`h-3.5 w-3.5 ${checkAccent} shrink-0 mt-0.5`}
+                      />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -121,7 +149,7 @@ export function ProductsHubPage() {
               <CardFooter className="flex flex-wrap gap-2.5">
                 {product.directExternalLanding ? (
                   <>
-                    <Button asChild>
+                    <Button asChild className={primaryBtnAccent}>
                       <a
                         href={product.externalUrl}
                         target="_blank"
@@ -169,7 +197,8 @@ export function ProductsHubPage() {
                 )}
               </CardFooter>
             </Card>
-          ))}
+            );
+          })}
         </div>
       </section>
 

@@ -311,10 +311,32 @@ export function HomePage() {
             <div className="grid gap-6 md:grid-cols-2">
               {liveProducts.map((product) => {
                 const ProductIcon = product.slug === "reviewmitra" ? Star : Clock;
+                const isReviewMitra = product.slug === "reviewmitra";
+                const isVedicTiming = product.slug === "vedictiming";
+                const cardAccent = isReviewMitra
+                  ? "border-t-4 border-t-[#E86A17]"
+                  : isVedicTiming
+                  ? "border-t-4 border-t-[#D98A16]"
+                  : "border-t-4 border-t-navy";
+                const badgeAccent = isReviewMitra
+                  ? "bg-[#EBF7EE] text-[#1F6E33] border-[#B7E1C2]"
+                  : isVedicTiming
+                  ? "bg-[#FEF5E7] text-[#9A5B0A] border-[#F4D39B]"
+                  : "";
+                const checkAccent = isReviewMitra
+                  ? "text-[#2F8F46]"
+                  : isVedicTiming
+                  ? "text-[#C27810]"
+                  : "text-navy";
+                const primaryBtnAccent = isReviewMitra
+                  ? "bg-[#E86A17] hover:bg-[#CF5C12] text-white"
+                  : isVedicTiming
+                  ? "bg-[#0D2448] hover:bg-[#163464] text-white"
+                  : "";
                 return (
                 <Card
                   key={product.slug}
-                  className="border-t-4 border-t-navy bg-white shadow-sm hover:-translate-y-1 hover:shadow-md transition-all"
+                  className={`${cardAccent} bg-white shadow-sm hover:-translate-y-1 hover:shadow-md transition-all`}
                 >
                   <CardHeader>
                     <div className="flex items-center justify-between gap-3">
@@ -330,7 +352,9 @@ export function HomePage() {
                             <ProductIcon className="h-4 w-4" />
                           </div>
                         )}
-                        <Badge variant="live">Live in Market</Badge>
+                        <Badge variant="live" className={badgeAccent}>
+                          Live in Market
+                        </Badge>
                       </div>
                       <span className="text-xs font-medium text-slate-600 text-right">
                         {product.suite === "business"
@@ -350,7 +374,9 @@ export function HomePage() {
                     <ul className="space-y-1.5 text-xs text-slate-700">
                       {product.highlights.slice(0, 3).map((h) => (
                         <li key={h} className="flex items-start gap-2">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-navy shrink-0 mt-0.5" />
+                          <CheckCircle2
+                            className={`h-3.5 w-3.5 ${checkAccent} shrink-0 mt-0.5`}
+                          />
                           <span>{h}</span>
                         </li>
                       ))}
@@ -359,7 +385,7 @@ export function HomePage() {
                   <CardFooter className="flex flex-wrap gap-2.5">
                     {product.directExternalLanding ? (
                       <>
-                        <Button asChild>
+                        <Button asChild className={primaryBtnAccent}>
                           <a
                             href={product.externalUrl}
                             target="_blank"
