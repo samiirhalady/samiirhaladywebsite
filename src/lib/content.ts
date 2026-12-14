@@ -27,6 +27,8 @@ export interface SiteSettings {
   whatsappNumber: string;
   whatsappDisplay: string;
   email: string;
+  ga4MeasurementId?: string;
+  googleAdsId?: string;
   tidycal: Record<TidyCalKey, string>;
   razorpay: {
     consultingFeeInr: number;

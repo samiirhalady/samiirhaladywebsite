@@ -42,6 +42,12 @@ content:
         label: Contact Email
         type: string
         required: true
+      - name: ga4MeasurementId
+        label: "Google Analytics 4 ID (e.g. G-XXXXXXXXXX)"
+        type: string
+      - name: googleAdsId
+        label: "Google Ads Tag ID (Optional, e.g. AW-XXXXXXXXX)"
+        type: string
       - name: tidycal
         label: TidyCal Booking URLs
         type: object

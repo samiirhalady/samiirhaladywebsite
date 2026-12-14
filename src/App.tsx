@@ -7,7 +7,8 @@ import {
   useLocation,
 } from "react-router-dom";
 import { Toaster } from "sonner";
-import { captureUtmParams } from "@/lib/analytics";
+import { captureUtmParams, initAnalytics, trackPageView } from "@/lib/analytics";
+import { applyRouteSeo } from "@/lib/seo";
 import { ConversationProvider } from "@/components/conversion/ConversationContext";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { HomePage } from "@/pages/HomePage";
@@ -26,12 +27,15 @@ function RouteEffects() {
   const { pathname, search } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    initAnalytics();
+  }, []);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+    const pageTitle = applyRouteSeo(pathname);
     captureUtmParams(search);
-  }, [search]);
+    trackPageView(pathname, search, pageTitle);
+  }, [pathname, search]);
 
   return null;
 }
