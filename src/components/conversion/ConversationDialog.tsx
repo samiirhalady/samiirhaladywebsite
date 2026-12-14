@@ -56,7 +56,8 @@ export function ConversationDialog() {
 
   // Async 2-Min Voice / Video Review form state
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
+  const [reviewEmail, setReviewEmail] = useState("");
+  const [reviewWhatsapp, setReviewWhatsapp] = useState("");
   const [websiteOrTopic, setWebsiteOrTopic] = useState("");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -150,18 +151,21 @@ export function ConversationDialog() {
 
   async function handleAsyncReviewSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !contact.trim()) {
-      toast.error("Please enter your name and WhatsApp or email.");
+    const cleanName = name.trim();
+    const cleanEmail = reviewEmail.trim();
+    if (!cleanName || !cleanEmail || !cleanEmail.includes("@")) {
+      toast.error(
+        "Please enter your name and a valid email address so Samiir can reply by email."
+      );
       return;
     }
 
     setSubmitting(true);
-    const isEmail = contact.includes("@");
     const res = await submitLead({
       formType: "async_2min_review",
-      name: name.trim(),
-      email: isEmail ? contact.trim() : undefined,
-      whatsapp: isEmail ? undefined : contact.trim(),
+      name: cleanName,
+      email: cleanEmail,
+      whatsapp: reviewWhatsapp.trim() || undefined,
       website: websiteOrTopic.trim(),
       message: notes.trim() || `Requested 2-min review from ${location.pathname}`,
       sourcePath: location.pathname,
@@ -173,7 +177,7 @@ export function ConversationDialog() {
 
     if (res.ok) {
       setSubmittedLeadId(res.leadId);
-      toast.success("Request received! Samiir will send your 2-minute review.");
+      toast.success("Request received! Samiir will email your 2-minute review.");
     }
   }
 
@@ -267,25 +271,24 @@ export function ConversationDialog() {
                   <span className="font-semibold tabular-nums">
                     {submittedLeadId}
                   </span>
-                  . Samiir reviews submissions personally and sends back a
-                  focused voice or screen-share review.
+                  . Samiir reviews submissions personally and will email your
+                  2-minute voice or video review to{" "}
+                  <span className="font-semibold text-navy-900">
+                    {reviewEmail}
+                  </span>
+                  .
                 </p>
                 <div className="pt-2 flex flex-wrap justify-center gap-3">
-                  <Button variant="default" asChild>
-                    <a
-                      href={buildWhatsAppUrl(
-                        `Hi Samiir, I just requested a 2-minute review (Ref: ${submittedLeadId}) for ${
-                          websiteOrTopic || "my business"
-                        }.`
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <WhatsAppIcon className="h-4 w-4" />
-                      Ping Samiir on WhatsApp Now
-                    </a>
+                  <Button
+                    type="button"
+                    variant="default"
+                    onClick={() => setActiveTab("book")}
+                  >
+                    <Calendar className="h-4 w-4" />
+                    Book a Live Call Instead
                   </Button>
                   <Button
+                    type="button"
                     variant="outline"
                     onClick={() => setSubmittedLeadId(null)}
                   >
@@ -296,9 +299,9 @@ export function ConversationDialog() {
             ) : (
               <form onSubmit={handleAsyncReviewSubmit} className="space-y-4">
                 <div className="rounded-lg bg-gold-50 border border-gold-200 p-3 text-xs text-slate-700">
-                  Not ready for a live meeting yet? Share your website or main
-                  bottleneck and receive a custom 2-minute Loom video or
-                  WhatsApp voice note from Samiir.
+                  Not ready for a live meeting yet? Share your email, website,
+                  or main bottleneck and Samiir will email you a personal
+                  2-minute voice or video review.
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
@@ -312,28 +315,41 @@ export function ConversationDialog() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="async-contact">
-                      WhatsApp Number or Email *
-                    </Label>
+                    <Label htmlFor="async-email">Email Address *</Label>
                     <Input
-                      id="async-contact"
+                      id="async-email"
+                      type="email"
                       required
-                      placeholder="+91 98... or name@company.com"
-                      value={contact}
-                      onChange={(e) => setContact(e.target.value)}
+                      placeholder="name@company.com"
+                      value={reviewEmail}
+                      onChange={(e) => setReviewEmail(e.target.value)}
                     />
                   </div>
                 </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="async-website">
-                    Website URL or Product / Topic
-                  </Label>
-                  <Input
-                    id="async-website"
-                    placeholder="https://yourbusiness.com"
-                    value={websiteOrTopic}
-                    onChange={(e) => setWebsiteOrTopic(e.target.value)}
-                  />
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="async-website">
+                      Website URL or Product / Topic
+                    </Label>
+                    <Input
+                      id="async-website"
+                      placeholder="https://yourbusiness.com"
+                      value={websiteOrTopic}
+                      onChange={(e) => setWebsiteOrTopic(e.target.value)}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="async-whatsapp">
+                      WhatsApp Number (Optional)
+                    </Label>
+                    <Input
+                      id="async-whatsapp"
+                      type="tel"
+                      placeholder="+91 98..."
+                      value={reviewWhatsapp}
+                      onChange={(e) => setReviewWhatsapp(e.target.value)}
+                    />
+                  </div>
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="async-notes">

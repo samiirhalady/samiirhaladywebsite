@@ -145,7 +145,14 @@ export interface RazorpayLinkItem {
   active: boolean;
 }
 
-export const siteSettings = siteSettingsRaw as SiteSettings;
+const parsedSettings = siteSettingsRaw as Partial<SiteSettings>;
+export const siteSettings: SiteSettings = {
+  ...(parsedSettings as SiteSettings),
+  metrics: parsedSettings.metrics ?? [],
+  awards: parsedSettings.awards ?? [],
+  legacyBrands: parsedSettings.legacyBrands ?? [],
+  industries: parsedSettings.industries ?? [],
+};
 export const wheelSpokes = (wheelSpokesRaw as { items: WheelSpoke[] }).items;
 export const services = [...(servicesRaw as { items: ServiceOffering[] }).items].sort(
   (a, b) => a.sortOrder - b.sortOrder

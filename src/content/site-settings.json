@@ -1,5 +1,5 @@
 {
-  "brandName": "Samiir Halady ",
+  "brandName": "Samiir Halady",
   "brandArc": "From Known to Icon.",
   "brandSubline": "One Central Message. Powered by AI.",
   "positioning": "Marketing & AI Solutions",
@@ -29,5 +29,48 @@
     "facebook": "https://www.facebook.com/SamiirHaladyMarketing",
     "x": "https://x.com/SamiirHalady",
     "instagram": "https://www.instagram.com/samiir_halady_consulting/"
-  }
+  },
+  "metrics": [
+    { "value": "29+", "label": "Years in Marketing (Since 1997)" },
+    { "value": "18+", "label": "Years in Digital Strategy (Since 2006)" },
+    { "value": "50+", "label": "Top Brands Influenced" },
+    { "value": "10", "label": "Spokes in the Marketing & AI Wheel" }
+  ],
+  "awards": [
+    "2x World Star Award Winner (Team) in Packaging Excellence",
+    "International Competition Winner (Team) for Website Strategy & Campaign Strategy",
+    "Marketing Since 1997 | Digital Strategy Pioneer Since 2006"
+  ],
+  "legacyBrands": [
+    "Asian Paints",
+    "Cadbury",
+    "NSE",
+    "Mahindra Finance",
+    "Saankhya Labs",
+    "Tara Jewels",
+    "Olivia",
+    "Bedekar",
+    "Ponds",
+    "Autobake",
+    "IDBI Federal",
+    "HDFC Mutual Fund",
+    "Hyngo",
+    "Amar Gandhi Foundation",
+    "Amul",
+    "HDFC Bank",
+    "HSBC",
+    "Taj Mahal"
+  ],
+  "industries": [
+    "BFSI (Banking & Finance)",
+    "Real Estate",
+    "FMCG",
+    "Retail",
+    "Education",
+    "Healthcare",
+    "Manufacturing",
+    "E-Commerce",
+    "Tech & Software",
+    "Advertising"
+  ]
 }

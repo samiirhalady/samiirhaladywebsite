@@ -69,6 +69,25 @@ content:
           - { name: facebook, label: Facebook URL, type: string }
           - { name: x, label: X (Twitter) URL, type: string }
           - { name: instagram, label: Instagram URL, type: string }
+      - name: metrics
+        label: "Credibility Metrics"
+        type: object
+        list: true
+        fields:
+          - { name: value, label: "Metric Value (e.g. 29+)", type: string, required: true }
+          - { name: label, label: "Metric Label", type: string, required: true }
+      - name: awards
+        label: "Awards & Milestones"
+        type: string
+        list: true
+      - name: legacyBrands
+        label: "Brands Influenced"
+        type: string
+        list: true
+      - name: industries
+        label: "Industries Served"
+        type: string
+        list: true
 
   - name: razorpay-links
     label: Razorpay Payment Links
