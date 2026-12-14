@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HighlightedText } from "@/components/ui/HighlightedText";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { IconicWheelDiagnostic } from "@/components/tools/IconicWheelDiagnostic";
 
 interface ToolWrapperPageProps {
   tool: "media-balance" | "automation-audit";
@@ -16,9 +17,8 @@ const TOOL_CONFIG = {
     badge: "Free Tool 1 | 10-Spoke Scorecard",
     title: "The Iconic Wheel Diagnostic",
     subtitle:
-      "Discover your ideal channel balance across the Wheel of Communication, then book your complimentary walkthrough below.",
-    iframeUrl:
-      "https://rdarpzw47w.zite.so/?fillout-embed-id=20048708259823&fillout-embed-type=standard",
+      "Answer a few quick questions across all 10 spokes of the Wheel of Communication (including AI Visibility and AI Automation & Apps) to get your custom ideal media mix.",
+    iframeUrl: "",
     whatsappPrefill:
       "Hi Samiir, I just completed The Iconic Wheel Diagnostic and would like to discuss my media mix.",
     contextTitle: "The Iconic Wheel Diagnostic",
@@ -39,6 +39,7 @@ const TOOL_CONFIG = {
 export function ToolWrapperPage({ tool }: ToolWrapperPageProps) {
   const cfg = TOOL_CONFIG[tool];
   const { openConversation } = useConversation();
+  const isNativeWheel = tool === "media-balance";
 
   return (
     <div className="bg-slate-50 py-10 sm:py-14">
@@ -70,82 +71,89 @@ export function ToolWrapperPage({ tool }: ToolWrapperPageProps) {
             </p>
           </div>
 
-          <Button variant="outline" size="sm" asChild>
-            <a href={cfg.iframeUrl} target="_blank" rel="noopener noreferrer">
-              Open Tool in New Tab
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </Button>
+          {!isNativeWheel && cfg.iframeUrl && (
+            <Button variant="outline" size="sm" asChild>
+              <a href={cfg.iframeUrl} target="_blank" rel="noopener noreferrer">
+                Open Tool in New Tab
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </Button>
+          )}
         </div>
 
-        {/* Live Embedded Tool (Phase 2 replaces this with the native 10-spoke & executive non-technical audit) */}
-        <Card className="overflow-hidden bg-white shadow-md">
-          <iframe
-            src={cfg.iframeUrl}
-            title={cfg.title}
-            className="w-full h-[760px] border-0"
-          />
-        </Card>
+        {isNativeWheel ? (
+          <IconicWheelDiagnostic />
+        ) : (
+          <Card className="overflow-hidden bg-white shadow-md">
+            <iframe
+              src={cfg.iframeUrl}
+              title={cfg.title}
+              className="w-full h-[760px] border-0"
+            />
+          </Card>
+        )}
 
-        {/* End-to-End Conversion Bar */}
-        <Card className="border-navy-200 border-t-4 border-t-gold bg-navy-50 shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-navy text-xl">
-              Finished Your Diagnostic? Let&apos;s Turn Your Results Into an{" "}
-              <span className="text-gold">Action Plan</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-wrap items-center gap-3">
-            <Button
-              variant="default"
-              size="lg"
-              onClick={() =>
-                openConversation({
-                  defaultTab: "book",
-                  tidycalKey: "generalInquiry",
-                  contextTitle: cfg.contextTitle,
-                  whatsappPrefill: cfg.whatsappPrefill,
-                })
-              }
-            >
-              <Calendar className="h-4 w-4" />
-              Book Free 30-Min Result Walkthrough
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="lg"
-              className="bg-white text-navy hover:bg-white/80"
-              onClick={() =>
-                openConversation({
-                  defaultTab: "whatsapp",
-                  tidycalKey: "generalInquiry",
-                  contextTitle: cfg.contextTitle,
-                  whatsappPrefill: cfg.whatsappPrefill,
-                })
-              }
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              Discuss Results on WhatsApp
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="bg-white text-navy hover:bg-white/80"
-              onClick={() =>
-                openConversation({
-                  defaultTab: "review",
-                  tidycalKey: "generalInquiry",
-                  contextTitle: cfg.contextTitle,
-                  whatsappPrefill: cfg.whatsappPrefill,
-                })
-              }
-            >
-              <Video className="h-4 w-4 text-gold-600" />
-              Request 2-Min Voice / Video Review
-            </Button>
-          </CardContent>
-        </Card>
+        {/* End-to-End Conversion Bar (native wheel includes its own tailored results bar) */}
+        {!isNativeWheel && (
+          <Card className="border-navy-200 border-t-4 border-t-gold bg-navy-50 shadow-sm">
+            <CardHeader>
+              <CardTitle className="text-navy text-xl">
+                Finished Your Diagnostic? Let&apos;s Turn Your Results Into an{" "}
+                <span className="text-gold">Action Plan</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-wrap items-center gap-3">
+              <Button
+                variant="default"
+                size="lg"
+                onClick={() =>
+                  openConversation({
+                    defaultTab: "book",
+                    tidycalKey: "generalInquiry",
+                    contextTitle: cfg.contextTitle,
+                    whatsappPrefill: cfg.whatsappPrefill,
+                  })
+                }
+              >
+                <Calendar className="h-4 w-4" />
+                Book Free 30-Min Result Walkthrough
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                className="bg-white text-navy hover:bg-white/80"
+                onClick={() =>
+                  openConversation({
+                    defaultTab: "whatsapp",
+                    tidycalKey: "generalInquiry",
+                    contextTitle: cfg.contextTitle,
+                    whatsappPrefill: cfg.whatsappPrefill,
+                  })
+                }
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                Discuss Results on WhatsApp
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                className="bg-white text-navy hover:bg-white/80"
+                onClick={() =>
+                  openConversation({
+                    defaultTab: "review",
+                    tidycalKey: "generalInquiry",
+                    contextTitle: cfg.contextTitle,
+                    whatsappPrefill: cfg.whatsappPrefill,
+                  })
+                }
+              >
+                <Video className="h-4 w-4 text-gold-600" />
+                Request 2-Min Voice / Video Review
+              </Button>
+            </CardContent>
+          </Card>
+        )}
       </div>
     </div>
   );
