@@ -38,6 +38,7 @@ import {
 } from "@/lib/wheelDiagnostic";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { AscendingRedBrush } from "@/components/ui/AscendingRedBrush";
 import {
   Card,
   CardContent,
@@ -1144,6 +1145,7 @@ export function IconicWheelDiagnostic() {
                   Focus Split)
                 </CardTitle>
               </div>
+              <AscendingRedBrush size="sm" className="pt-1" />
               <CardDescription>
                 Hover or click any slice of the donut chart or any channel bar
                 to inspect how your ideal 100% effort splits across Marketing and

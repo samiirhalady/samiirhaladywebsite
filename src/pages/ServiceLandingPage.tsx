@@ -25,6 +25,7 @@ import {
 } from "@/components/offerings/ServiceIcon";
 import { Button } from "@/components/ui/button";
 import { HighlightedText } from "@/components/ui/HighlightedText";
+import { AscendingRedBrush } from "@/components/ui/AscendingRedBrush";
 import {
   Card,
   CardContent,
@@ -105,6 +106,7 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
               highlights={SERVICE_TITLE_HIGHLIGHTS[service.slug] ?? []}
             />
           </h1>
+          <AscendingRedBrush size="md" className="-mt-2" />
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
             {service.summary}

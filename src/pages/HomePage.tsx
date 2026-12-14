@@ -29,6 +29,7 @@ import { InteractiveOfferingsGrid } from "@/components/offerings/InteractiveOffe
 import { EndToEndConversationBand } from "@/components/conversion/EndToEndConversationBand";
 import { Button } from "@/components/ui/button";
 import { HighlightedText } from "@/components/ui/HighlightedText";
+import { AscendingRedBrush } from "@/components/ui/AscendingRedBrush";
 import {
   Card,
   CardContent,
@@ -72,6 +73,7 @@ export function HomePage() {
               <p className="text-sm sm:text-base font-bold uppercase tracking-wider text-gold-700">
                 {siteSettings.brandSubline}
               </p>
+              <AscendingRedBrush size="lg" className="-mt-2" />
 
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
                 {siteSettings.heroSubheadline}
@@ -235,6 +237,7 @@ export function HomePage() {
               The Wheel of{" "}
               <span className="text-gold">Marketing Communication</span>
             </h2>
+            <AscendingRedBrush size="md" align="center" className="pt-1" />
           </div>
 
           <RotatingWheel />
@@ -251,6 +254,7 @@ export function HomePage() {
                 Choose the Right{" "}
                 <span className="text-gold">Entry Point</span> for Your Stage
               </h2>
+              <AscendingRedBrush size="sm" />
               <p className="text-slate-600 text-sm sm:text-base">
                 Every offering connects back to one unified communication
                 strategy, never fragmented tactics.

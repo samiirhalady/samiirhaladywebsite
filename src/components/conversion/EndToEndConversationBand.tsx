@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { HighlightedText } from "@/components/ui/HighlightedText";
+import { AscendingRedBrush } from "@/components/ui/AscendingRedBrush";
 import { TidyCalKey } from "@/lib/content";
 import { useConversation } from "@/components/conversion/ConversationContext";
 
@@ -41,6 +42,7 @@ export function EndToEndConversationBand({
               highlightClassName="text-gold"
             />
           </h2>
+          <AscendingRedBrush size="md" align="center" className="pt-1" />
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             {subtitle}
           </p>

@@ -16,6 +16,7 @@ import { submitLead } from "@/lib/leads";
 import { trackConversion } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { AscendingRedBrush } from "@/components/ui/AscendingRedBrush";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -185,6 +186,7 @@ export function SolopreneurOfferPage() {
                 <span className="text-gold">Getting You Leads</span>, or Just
                 Sitting Like a Quiet Visiting Card?
               </CardTitle>
+              <AscendingRedBrush size="md" align="center" className="pt-1" />
               <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
                 Answer 4 quick questions in 45 seconds to find the right
                 website setup to bring you regular inquiries. Spin the wheel at

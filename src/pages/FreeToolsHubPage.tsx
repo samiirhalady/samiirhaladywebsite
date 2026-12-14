@@ -3,6 +3,7 @@ import { ArrowRight, BarChart3, Bot, Sparkles } from "lucide-react";
 import { EndToEndConversationBand } from "@/components/conversion/EndToEndConversationBand";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { AscendingRedBrush } from "@/components/ui/AscendingRedBrush";
 import {
   Card,
   CardContent,
@@ -21,6 +22,7 @@ export function FreeToolsHubPage() {
           <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy">
             Diagnose <span className="text-gold">Before You Spend</span>
           </h1>
+          <AscendingRedBrush size="md" className="-mt-1" />
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
             Run either diagnostic below to uncover gaps across your Wheel of
             Communication or calculate how many weekly hours your team can
