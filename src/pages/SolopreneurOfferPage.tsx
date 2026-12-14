@@ -64,6 +64,7 @@ export function SolopreneurOfferPage() {
   const [email, setEmail] = useState("");
   const [network, setNetwork] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [unlockedLeadId, setUnlockedLeadId] = useState<string | null>(null);
 
   // Spin-the-Wheel state (strictly capped at solopreneurOffer.maxDiscountPercent = 12%)
   const [spinning, setSpinning] = useState(false);
@@ -113,7 +114,7 @@ export function SolopreneurOfferPage() {
     }
 
     setSubmitting(true);
-    await submitLead({
+    const res = await submitLead({
       formType: "solopreneur_24x7_offer",
       name: fullName.trim(),
       email: email.trim(),
@@ -121,13 +122,16 @@ export function SolopreneurOfferPage() {
       sourcePath: "/solopreneur-website-offer",
       metadata: {
         professionKey,
+        professionLabel: selectedPkg.professionLabel,
         packageName: selectedPkg.packageName,
+        basePriceInr: selectedPkg.basePriceInr,
         assets,
         goals,
         timeline,
         network,
       },
     });
+    setUnlockedLeadId(res.leadId);
     setSubmitting(false);
     toast.success("Plan unlocked! Spin the wheel for your privilege rate.");
     setPhase("unlocked");
@@ -151,6 +155,29 @@ export function SolopreneurOfferPage() {
     window.setTimeout(() => {
       setSpinning(false);
       setWonDiscount(chosenDiscount);
+      const finalPriceInr = Math.round(
+        selectedPkg.basePriceInr * (1 - chosenDiscount / 100)
+      );
+      void submitLead({
+        formType: "solopreneur_wheel_spin_update",
+        name: fullName.trim(),
+        email: email.trim(),
+        whatsapp: phone.trim(),
+        sourcePath: "/solopreneur-website-offer",
+        metadata: {
+          parentLeadId: unlockedLeadId || "",
+          professionKey,
+          professionLabel: selectedPkg.professionLabel,
+          packageName: selectedPkg.packageName,
+          basePriceInr: selectedPkg.basePriceInr,
+          discountPercent: chosenDiscount,
+          finalPriceInr,
+          assets,
+          goals,
+          timeline,
+          network,
+        },
+      });
       trackConversion("solopreneur_wheel_spin", {
         discount_percent: chosenDiscount,
         package_name: selectedPkg.packageName,

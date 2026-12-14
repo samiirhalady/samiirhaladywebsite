@@ -293,11 +293,12 @@ export async function handler(event: {
   const fromAddress =
     process.env.SMTP_FROM || "Samiir Halady <samiir@samiirhalady.com>";
 
-  // Send admin alert + user confirmation emails (skip wheel diagnostic which sends its own graphical report)
+  // Send admin alert + user confirmation emails (skip wheel diagnostic & silent spin updates)
   if (
     smtpUser &&
     smtpPass &&
-    formType !== "iconic_wheel_10_spoke_diagnostic"
+    formType !== "iconic_wheel_10_spoke_diagnostic" &&
+    formType !== "solopreneur_wheel_spin_update"
   ) {
     try {
       const port = Number(process.env.SMTP_PORT || 465);
