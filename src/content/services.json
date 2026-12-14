@@ -173,7 +173,7 @@
         "Share brief context ahead of the call so every minute focuses on practical answers",
         "Leave with clear action steps, or continue with ongoing monthly guidance"
       ],
-      "tidycalKey": "consultingSession",
+      "tidycalKey": "generalInquiry",
       "ctaLabel": "Book Consulting Session",
       "whatsappPrefill": "Hi Samiir, I'd like to discuss a 1-on-1 consulting session or monthly partnership.",
       "featured": true,

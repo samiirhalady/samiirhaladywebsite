@@ -63,12 +63,22 @@ export function RazorpayConsultModal({
   const [topic, setTopic] = useState("");
   const [loading, setLoading] = useState(false);
   const [unlockedBooking, setUnlockedBooking] = useState(false);
+  const [redirectedToRazorpay, setRedirectedToRazorpay] = useState(false);
   const [paymentRef, setPaymentRef] = useState<string | null>(null);
 
   const feeInr = siteSettings.razorpay.consultingFeeInr;
+  const gstInr = Math.round(feeInr * 0.18);
+  const totalInr = feeInr + gstInr;
   const consultingTidyCalUrl = getTidyCalUrl("consultingSession");
   const cmsRazorpayLink = getRazorpayLinkById("consulting-session");
   const livePaymentLinkUrl = cmsRazorpayLink?.razorpayUrl?.trim() || "";
+
+  function handleDialogOpenChange(nextOpen: boolean) {
+    if (!nextOpen) {
+      setRedirectedToRazorpay(false);
+    }
+    onOpenChange(nextOpen);
+  }
 
   async function handleStartCheckout(e: React.FormEvent) {
     e.preventDefault();
@@ -85,8 +95,30 @@ export function RazorpayConsultModal({
       whatsapp: whatsapp.trim(),
       message: topic.trim(),
       sourcePath: "/consulting",
-      metadata: { feeInr },
+      metadata: {
+        feeInr,
+        gstPercent: 18,
+        totalPayableInr: totalInr,
+        paymentStatus: livePaymentLinkUrl
+          ? "Redirected to Razorpay Payment Page"
+          : "Checkout Initiated",
+        razorpayUrl: livePaymentLinkUrl || undefined,
+      },
     });
+
+    if (livePaymentLinkUrl) {
+      trackConversion("begin_checkout", {
+        value: totalInr,
+        currency: siteSettings.razorpay.currency,
+      });
+      window.open(livePaymentLinkUrl, "_blank", "noopener,noreferrer");
+      setRedirectedToRazorpay(true);
+      setLoading(false);
+      toast.success(
+        "Details saved! Complete payment on Razorpay to unlock your booking calendar automatically."
+      );
+      return;
+    }
 
     const keyId = import.meta.env.VITE_RAZORPAY_KEY_ID as string | undefined;
 
@@ -159,13 +191,14 @@ export function RazorpayConsultModal({
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleDialogOpenChange}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <div className="flex items-center gap-2">
             <Badge variant="gold">Razorpay + TidyCal</Badge>
             <span className="text-xs font-semibold text-slate-600 tabular-nums">
-              ₹{feeInr.toLocaleString("en-IN")} ·{" "}
+              ₹{feeInr.toLocaleString("en-IN")} + 18% GST (₹
+              {totalInr.toLocaleString("en-IN")}) ·{" "}
               {siteSettings.razorpay.consultingDurationMinutes} Minutes
             </span>
           </div>
@@ -179,7 +212,48 @@ export function RazorpayConsultModal({
           </DialogDescription>
         </DialogHeader>
 
-        {unlockedBooking ? (
+        {redirectedToRazorpay ? (
+          <div className="space-y-4">
+            <div className="rounded-lg border border-navy-200 bg-navy-50 p-4 flex items-start gap-3">
+              <CheckCircle2 className="h-5 w-5 text-navy shrink-0 mt-0.5" />
+              <div className="text-sm space-y-1">
+                <p className="font-semibold text-navy-900">
+                  Complete Payment on Razorpay to Unlock Your Slot
+                </p>
+                <p className="text-slate-600 leading-relaxed">
+                  Your details have been saved. As soon as your ₹
+                  {totalInr.toLocaleString("en-IN")} payment succeeds on
+                  Razorpay, you will be redirected automatically to Samiir's
+                  private TidyCal calendar to choose your preferred date and
+                  time.
+                </p>
+              </div>
+            </div>
+
+            <Button size="lg" className="w-full" asChild>
+              <a
+                href={livePaymentLinkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <CreditCard className="h-4 w-4" />
+                Open Razorpay Payment Page
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </Button>
+
+            <p className="text-xs text-slate-500 text-center">
+              Need help after paying? Email{" "}
+              <a
+                href={`mailto:${siteSettings.email}`}
+                className="font-medium text-navy hover:underline"
+              >
+                {siteSettings.email}
+              </a>{" "}
+              with your Razorpay receipt.
+            </p>
+          </div>
+        ) : unlockedBooking ? (
           <div className="space-y-4">
             <div className="rounded-lg border border-navy-200 bg-navy-50 p-4 flex items-start gap-3">
               <CheckCircle2 className="h-5 w-5 text-navy shrink-0 mt-0.5" />
@@ -277,47 +351,17 @@ export function RazorpayConsultModal({
               </span>
             </div>
 
-            {livePaymentLinkUrl ? (
-              <div className="space-y-3 pt-1">
-                <Button type="button" size="lg" className="w-full" asChild>
-                  <a
-                    href={livePaymentLinkUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <CreditCard className="h-4 w-4" />
-                    <span className="tabular-nums">
-                      Pay {cmsRazorpayLink?.amountLabel || `₹${feeInr.toLocaleString("en-IN")}`} via Razorpay Link
-                    </span>
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                </Button>
-                <Button
-                  type="button"
-                  size="lg"
-                  variant="outline"
-                  className="w-full"
-                  onClick={() => {
-                    setPaymentRef("PAID-RAZORPAY-LINK");
-                    setUnlockedBooking(true);
-                    toast.success("Pick your consulting slot below.");
-                  }}
-                >
-                  I Have Completed Payment | Pick My Slot
-                </Button>
-              </div>
-            ) : (
-              <Button type="submit" size="lg" className="w-full" disabled={loading}>
-                {loading ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <CreditCard className="h-4 w-4" />
-                )}
-                <span className="tabular-nums">
-                  Pay ₹{feeInr.toLocaleString("en-IN")} &amp; Book Slot
-                </span>
-              </Button>
-            )}
+            <Button type="submit" size="lg" className="w-full" disabled={loading}>
+              {loading ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <CreditCard className="h-4 w-4" />
+              )}
+              <span className="tabular-nums">
+                Pay ₹{totalInr.toLocaleString("en-IN")} (₹
+                {feeInr.toLocaleString("en-IN")} + GST) via Razorpay
+              </span>
+            </Button>
           </form>
         )}
       </DialogContent>

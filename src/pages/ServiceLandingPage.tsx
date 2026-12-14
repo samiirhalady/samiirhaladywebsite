@@ -136,8 +136,8 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
                   Book Paid 1-on-1 Consulting (₹
                   {siteSettings.razorpay.consultingFeeInr.toLocaleString(
                     "en-IN"
-                  )}
-                  )
+                  )}{" "}
+                  + GST)
                 </span>
               </Button>
             ) : (
@@ -312,7 +312,8 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
               <Card className="border-gold-200 bg-gold-50/40">
                 <CardHeader>
                   <Badge variant="gold" className="w-fit tabular-nums">
-                    ₹{siteSettings.razorpay.consultingFeeInr.toLocaleString("en-IN")} · 60 Minutes
+                    ₹{siteSettings.razorpay.consultingFeeInr.toLocaleString("en-IN")}{" "}
+                    + GST · 60 Minutes
                   </Badge>
                   <CardTitle>Paid 1-on-1 Strategic Consulting</CardTitle>
                   <CardDescription>
@@ -591,7 +592,7 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
       <EndToEndConversationBand
         title={`Ready to Move Forward With ${service.title}?`}
         contextTitle={service.title}
-        tidycalKey={service.tidycalKey}
+        tidycalKey={isConsulting ? "generalInquiry" : service.tidycalKey}
         whatsappPrefill={service.whatsappPrefill}
       />
 

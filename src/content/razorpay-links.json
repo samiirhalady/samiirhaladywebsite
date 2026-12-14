@@ -3,10 +3,10 @@
     {
       "id": "consulting-session",
       "title": "1-on-1 Paid Consulting Session (60 Min)",
-      "description": "Focused 60-minute strategy and AI working session with Samiir Halady, unlocking direct consulting calendar booking.",
+      "description": "Focused 60-minute strategy and AI working session with Samiir Halady (Rs. 5,000 + 18% GST = Rs. 5,900). Automatically redirects to TidyCal booking after payment.",
       "amountInr": 5000,
-      "amountLabel": "₹5,000",
-      "razorpayUrl": "https://rzp.io/rzp/GzyIwZ5",
+      "amountLabel": "₹5,000 + GST (₹5,900)",
+      "razorpayUrl": "https://rzp.io/rzp/37uVXMUl",
       "tidycalKey": "consultingSession",
       "whatsappPrefill": "Hi Samiir, please share the Razorpay payment link for a 60-minute 1-on-1 Paid Consulting Session.",
       "active": true

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  Calendar,
   Check,
   Copy,
   CreditCard,
@@ -8,7 +7,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { toast } from "sonner";
-import { getTidyCalUrl, razorpayLinks, siteSettings } from "@/lib/content";
+import { razorpayLinks, siteSettings } from "@/lib/content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 import { EndToEndConversationBand } from "@/components/conversion/EndToEndConversationBand";
@@ -72,7 +71,6 @@ export function PaymentsPage() {
               {liveLinks.map((item, idx) => {
                 const liveUrl = (item.razorpayUrl || "").trim();
                 const isCopied = copiedId === item.id;
-                const tidycalUrl = getTidyCalUrl(item.tidycalKey);
                 const whatsappShareMessage = `Hi, here is the Razorpay payment link for ${item.title} (${item.amountLabel}): ${liveUrl}`;
 
                 return (
@@ -142,22 +140,10 @@ export function PaymentsPage() {
                         </Button>
                       </div>
 
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="w-full text-navy"
-                        asChild
-                      >
-                        <a
-                          href={tidycalUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <Calendar className="h-3.5 w-3.5" />
-                          Already Paid? Book Your Slot
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      </Button>
+                      <p className="text-xs text-slate-500 text-center pt-1">
+                        You will be redirected automatically to book your slot
+                        right after payment.
+                      </p>
                     </CardFooter>
                   </Card>
                 );
