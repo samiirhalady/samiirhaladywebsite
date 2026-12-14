@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ExternalLink,
   Loader2,
+  Mail,
   Printer,
   RotateCcw,
   Sparkles,
@@ -48,6 +49,69 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 type Stage = "profile" | "spokes" | "unlock" | "report";
+type EmailStatus = "idle" | "sending" | "sent" | "pending_config";
+
+const SPOKE_SLICE_COLORS: Record<SpokeId, string> = {
+  "website-seo": "#1B4264",
+  search: "#22537D",
+  "online-ads": "#2B6495",
+  "content-marketing": "#3B77AA",
+  "pr-influencers": "#4E8CBF",
+  "offline-ads": "#6AA2D0",
+  "social-media": "#88B8DF",
+  events: "#A8CCE9",
+  "ai-visibility": "#B39252",
+  "ai-automation-apps": "#D98A16",
+};
+
+function polarToCartesian(cx: number, cy: number, radius: number, angleDeg: number) {
+  const rad = ((angleDeg - 90) * Math.PI) / 180;
+  return {
+    x: cx + radius * Math.cos(rad),
+    y: cy + radius * Math.sin(rad),
+  };
+}
+
+function describeDonutArc(
+  cx: number,
+  cy: number,
+  outerR: number,
+  innerR: number,
+  startAngleDeg: number,
+  endAngleDeg: number
+): string {
+  const outerStart = polarToCartesian(cx, cy, outerR, endAngleDeg);
+  const outerEnd = polarToCartesian(cx, cy, outerR, startAngleDeg);
+  const innerStart = polarToCartesian(cx, cy, innerR, endAngleDeg);
+  const innerEnd = polarToCartesian(cx, cy, innerR, startAngleDeg);
+  const largeArcFlag = endAngleDeg - startAngleDeg <= 180 ? "0" : "1";
+
+  return [
+    "M",
+    outerStart.x.toFixed(2),
+    outerStart.y.toFixed(2),
+    "A",
+    outerR,
+    outerR,
+    0,
+    largeArcFlag,
+    0,
+    outerEnd.x.toFixed(2),
+    outerEnd.y.toFixed(2),
+    "L",
+    innerEnd.x.toFixed(2),
+    innerEnd.y.toFixed(2),
+    "A",
+    innerR,
+    innerR,
+    0,
+    largeArcFlag,
+    1,
+    innerStart.x.toFixed(2),
+    innerStart.y.toFixed(2),
+    "Z",
+  ].join(" ");
+}
 
 function ringPoint(
   index: number,
@@ -97,6 +161,7 @@ export function IconicWheelDiagnostic() {
   const [businessName, setBusinessName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<EmailStatus>("idle");
 
   const [selectedSpokeId, setSelectedSpokeId] =
     useState<SpokeId>("website-seo");
@@ -130,6 +195,86 @@ export function IconicWheelDiagnostic() {
   const inspectedSpoke =
     result.spokes.find((s) => s.id === selectedSpokeId) ?? result.spokes[0];
   const inspectedCopy = wheelSpokes.find((s) => s.id === inspectedSpoke.id);
+
+  const marketingTotal = useMemo(
+    () =>
+      result.spokes
+        .filter((s) => s.pillar === "marketing")
+        .reduce((sum, s) => sum + s.recommendedPercent, 0),
+    [result.spokes]
+  );
+  const aiTotal = Math.max(0, 100 - marketingTotal);
+
+  const donutSlices = useMemo(() => {
+    let cumulative = 0;
+    return result.spokes.map((spoke) => {
+      const sweep = (spoke.recommendedPercent / 100) * 360;
+      const startDeg = cumulative;
+      const endDeg = cumulative + sweep;
+      cumulative = endDeg;
+      const midDeg = (startDeg + endDeg) / 2;
+      const rad = ((midDeg - 90) * Math.PI) / 180;
+      const pad = sweep > 3 ? 0.7 : 0.2;
+      return {
+        spoke,
+        color: SPOKE_SLICE_COLORS[spoke.id],
+        path: describeDonutArc(160, 160, 126, 72, startDeg + pad, endDeg - pad),
+        popX: Math.cos(rad) * 7,
+        popY: Math.sin(rad) * 7,
+      };
+    });
+  }, [result.spokes]);
+
+  async function sendReportEmail(
+    recipientNameVal: string,
+    recipientEmailVal: string,
+    businessVal: string,
+    showManualToast = false
+  ): Promise<void> {
+    if (!recipientEmailVal || !recipientEmailVal.includes("@")) return;
+
+    setEmailStatus("sending");
+    try {
+      const res = await fetch("/.netlify/functions/send-wheel-report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          recipientName: recipientNameVal,
+          recipientEmail: recipientEmailVal,
+          businessName: businessVal,
+          overallScore: result.overallScore,
+          aiReadinessScore: result.aiReadinessScore,
+          wheelStatus: result.wheelStatus,
+          themeStatusLabel: result.themeStatusLabel,
+          spokes: result.spokes,
+          topPriorities: result.topPriorities,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { ok?: boolean; sent?: boolean };
+        if (data.sent) {
+          setEmailStatus("sent");
+          if (showManualToast) {
+            toast.success(
+              `Graphical report emailed to ${recipientEmailVal} from samiir@samiirhalady.com.`
+            );
+          }
+          return;
+        }
+      }
+      setEmailStatus("pending_config");
+      if (showManualToast) {
+        toast.info(
+          "Your report is ready on screen. Live SMTP email sending activates once SMTP settings are added in Netlify."
+        );
+      }
+    } catch {
+      setEmailStatus("pending_config");
+      if (showManualToast) {
+        toast.info("Preview mode: email delivery runs once deployed with SMTP configured.");
+      }
+    }
+  }
 
   function setSpokeRating(id: SpokeId, val: number) {
     setRatings((prev) => ({ ...prev, [id]: val }));
@@ -165,27 +310,30 @@ export function IconicWheelDiagnostic() {
       .filter((s) => s.priority === "Fix First")
       .map((s) => `${s.name} (${s.recommendedPercent}% ideal)`);
 
-    await submitLead({
-      formType: "iconic_wheel_10_spoke_diagnostic",
-      name: cleanName,
-      email: cleanEmail,
-      whatsapp: whatsapp.trim() || undefined,
-      website: cleanBusiness,
-      message: `10-Spoke Wheel Score: ${result.overallScore}/100 (${result.wheelStatus}), AI Readiness: ${result.aiReadinessScore}/100, Theme: ${result.themeStatusLabel}. Top Gaps: ${
-        fixFirstList.join(", ") || "Well Balanced"
-      }.`,
-      sourcePath: "/tools/media-balance",
-      metadata: {
-        businessModel,
-        growthStage,
-        primaryGoal,
-        themeClarity,
-        overallScore: result.overallScore,
-        aiReadinessScore: result.aiReadinessScore,
-        wheelStatus: result.wheelStatus,
-        ratings: completeRatings,
-      },
-    });
+    const [, ] = await Promise.all([
+      submitLead({
+        formType: "iconic_wheel_10_spoke_diagnostic",
+        name: cleanName,
+        email: cleanEmail,
+        whatsapp: whatsapp.trim() || undefined,
+        website: cleanBusiness,
+        message: `10-Spoke Wheel Score: ${result.overallScore}/100 (${result.wheelStatus}), AI Readiness: ${result.aiReadinessScore}/100, Theme: ${result.themeStatusLabel}. Top Gaps: ${
+          fixFirstList.join(", ") || "Well Balanced"
+        }.`,
+        sourcePath: "/tools/media-balance",
+        metadata: {
+          businessModel,
+          growthStage,
+          primaryGoal,
+          themeClarity,
+          overallScore: result.overallScore,
+          aiReadinessScore: result.aiReadinessScore,
+          wheelStatus: result.wheelStatus,
+          ratings: completeRatings,
+        },
+      }),
+      sendReportEmail(cleanName, cleanEmail, cleanBusiness, false),
+    ]);
     setSubmitting(false);
 
     const firstGap = result.spokes.find((s) => s.gap >= 1);
@@ -199,6 +347,7 @@ export function IconicWheelDiagnostic() {
 
   function handleReset() {
     setRatings({});
+    setEmailStatus("idle");
     setStage("profile");
   }
 
@@ -960,7 +1109,31 @@ export function IconicWheelDiagnostic() {
             </CardContent>
           </Card>
 
-          {/* Complete 10-Spoke Media Mix Breakdown (100% Normalized) */}
+          {/* Email Delivery Confirmation Banner */}
+          {emailStatus === "sent" && (
+            <div className="rounded-xl border border-navy-200 bg-navy-50 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-navy-900">
+              <div className="flex items-center gap-2 font-medium">
+                <Mail className="h-4 w-4 text-navy shrink-0" />
+                <span>
+                  Graphical 10-Spoke report emailed to{" "}
+                  <strong className="text-navy">{email}</strong> from{" "}
+                  <strong className="text-navy">samiir@samiirhalady.com</strong>.
+                </span>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  void sendReportEmail(name.trim(), email.trim(), businessName.trim(), true)
+                }
+              >
+                Resend Email
+              </Button>
+            </div>
+          )}
+
+          {/* Complete 10-Spoke Media Mix Breakdown (100% Graphical + Interactive) */}
           <Card className="bg-white border-slate-200 shadow-sm">
             <CardHeader>
               <div className="flex items-center gap-2">
@@ -972,68 +1145,173 @@ export function IconicWheelDiagnostic() {
                 </CardTitle>
               </div>
               <CardDescription>
-                Click any row to inspect that spoke on the wheel above.
+                Hover or click any slice of the donut chart or any channel bar
+                to inspect how your ideal 100% effort splits across Marketing and
+                AI.
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
-              {result.spokes.map((spoke) => {
-                const isAi = spoke.pillar === "ai";
-                return (
-                  <button
-                    key={spoke.id}
-                    type="button"
-                    onClick={() => setSelectedSpokeId(spoke.id)}
-                    className={`w-full text-left rounded-lg border p-3 transition-colors ${
-                      selectedSpokeId === spoke.id
-                        ? "border-navy bg-navy-50/70"
-                        : "border-slate-200 bg-white hover:bg-slate-50"
-                    }`}
+            <CardContent className="grid gap-8 lg:grid-cols-12 items-center">
+              {/* Left: Interactive 10-Slice SVG Donut Chart + Marketing vs. AI Split */}
+              <div className="lg:col-span-5 flex flex-col items-center space-y-5">
+                <svg
+                  viewBox="0 0 320 320"
+                  className="w-full max-w-[300px] select-none"
+                  role="img"
+                  aria-label="Recommended 10-Spoke Media Mix Donut Chart"
+                >
+                  {donutSlices.map((slice) => {
+                    const isActive = slice.spoke.id === inspectedSpoke.id;
+                    return (
+                      <g
+                        key={slice.spoke.id}
+                        transform={
+                          isActive
+                            ? `translate(${slice.popX.toFixed(1)}, ${slice.popY.toFixed(1)})`
+                            : undefined
+                        }
+                        onMouseEnter={() => setSelectedSpokeId(slice.spoke.id)}
+                        onClick={() => setSelectedSpokeId(slice.spoke.id)}
+                        className="cursor-pointer transition-transform duration-200"
+                      >
+                        <path
+                          d={slice.path}
+                          fill={slice.color}
+                          opacity={isActive ? 1 : 0.88}
+                          stroke="#FFFFFF"
+                          strokeWidth={isActive ? "2.5" : "1.5"}
+                        />
+                        <title>{`${slice.spoke.name}: ${slice.spoke.recommendedPercent}%`}</title>
+                      </g>
+                    );
+                  })}
+
+                  {/* Center Donut Readout */}
+                  <circle cx="160" cy="160" r="64" fill="#FFFFFF" />
+                  <text
+                    x="160"
+                    y="153"
+                    textAnchor="middle"
+                    fontSize="26"
+                    fontWeight="800"
+                    fill={SPOKE_SLICE_COLORS[inspectedSpoke.id]}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                      <div className="flex items-center gap-2">
-                        <span className="font-heading text-sm font-bold text-navy-900">
-                          {spoke.name}
-                        </span>
-                        <Badge
-                          variant={isAi ? "gold" : "outline"}
-                          className="text-[10px]"
-                        >
-                          {isAi ? "AI Arm" : "Marketing"}
-                        </Badge>
+                    {inspectedSpoke.recommendedPercent}%
+                  </text>
+                  <text
+                    x="160"
+                    y="174"
+                    textAnchor="middle"
+                    fontSize="11.5"
+                    fontWeight="700"
+                    fill="#0F1722"
+                  >
+                    {inspectedSpoke.shortLabel}
+                  </text>
+                  <text
+                    x="160"
+                    y="191"
+                    textAnchor="middle"
+                    fontSize="10"
+                    fontWeight="600"
+                    fill="#64748B"
+                  >
+                    Recommended Share
+                  </text>
+                </svg>
+
+                {/* Marketing vs. AI Stacked Summary Ribbon */}
+                <div className="w-full rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-bold tabular-nums">
+                    <span className="text-navy">
+                      8 Marketing Arms: {marketingTotal}%
+                    </span>
+                    <span className="text-gold-700">
+                      2 AI Growth Arms: {aiTotal}%
+                    </span>
+                  </div>
+                  <div className="h-3.5 w-full rounded-full overflow-hidden flex border border-slate-200">
+                    <div
+                      className="h-full bg-navy"
+                      style={{ width: `${marketingTotal}%` }}
+                    />
+                    <div
+                      className="h-full bg-gold"
+                      style={{ width: `${aiTotal}%` }}
+                    />
+                  </div>
+                  <p className="text-[11px] text-slate-600 text-center">
+                    All 10 slices work together as ONE balanced 100% plan.
+                  </p>
+                </div>
+              </div>
+
+              {/* Right: Synced 10-Spoke Horizontal Color Bar Breakdown */}
+              <div className="lg:col-span-7 space-y-2.5">
+                {result.spokes.map((spoke) => {
+                  const isAi = spoke.pillar === "ai";
+                  const sliceColor = SPOKE_SLICE_COLORS[spoke.id];
+                  const isSelected = selectedSpokeId === spoke.id;
+                  return (
+                    <button
+                      key={spoke.id}
+                      type="button"
+                      onMouseEnter={() => setSelectedSpokeId(spoke.id)}
+                      onClick={() => setSelectedSpokeId(spoke.id)}
+                      className={`w-full text-left rounded-lg border p-3 transition-colors ${
+                        isSelected
+                          ? "border-navy bg-navy-50/70"
+                          : "border-slate-200 bg-white hover:bg-slate-50"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="h-3 w-3 rounded-full shrink-0"
+                            style={{ backgroundColor: sliceColor }}
+                          />
+                          <span className="font-heading text-sm font-bold text-navy-900">
+                            {spoke.name}
+                          </span>
+                          <Badge
+                            variant={isAi ? "gold" : "outline"}
+                            className="text-[10px]"
+                          >
+                            {isAi ? "AI Arm" : "Marketing"}
+                          </Badge>
+                        </div>
+                        <div className="flex items-center gap-3 text-xs font-semibold tabular-nums">
+                          <span className="text-slate-600">
+                            Current: {spoke.currentRating}/4
+                          </span>
+                          <span className="text-navy font-bold">
+                            Ideal Mix: {spoke.recommendedPercent}%
+                          </span>
+                          <Badge
+                            variant={
+                              spoke.priority === "Fix First"
+                                ? "testing"
+                                : spoke.priority === "Strengthen"
+                                ? "gold"
+                                : "live"
+                            }
+                          >
+                            {spoke.priority}
+                          </Badge>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-3 text-xs font-semibold tabular-nums">
-                        <span className="text-slate-600">
-                          Current: {spoke.currentRating}/4
-                        </span>
-                        <span className="text-navy font-bold">
-                          Ideal Mix: {spoke.recommendedPercent}%
-                        </span>
-                        <Badge
-                          variant={
-                            spoke.priority === "Fix First"
-                              ? "testing"
-                              : spoke.priority === "Strengthen"
-                              ? "gold"
-                              : "live"
-                          }
-                        >
-                          {spoke.priority}
-                        </Badge>
+                      <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all"
+                          style={{
+                            width: `${Math.min(100, spoke.recommendedPercent * 4)}%`,
+                            backgroundColor: sliceColor,
+                          }}
+                        />
                       </div>
-                    </div>
-                    <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                      <div
-                        className={`h-full rounded-full ${
-                          isAi ? "bg-gold" : "bg-navy"
-                        }`}
-                        style={{
-                          width: `${Math.min(100, spoke.recommendedPercent * 4)}%`,
-                        }}
-                      />
-                    </div>
-                  </button>
-                );
-              })}
+                    </button>
+                  );
+                })}
+              </div>
             </CardContent>
           </Card>
 
@@ -1149,6 +1427,23 @@ export function IconicWheelDiagnostic() {
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 Discuss Results on WhatsApp
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="bg-white text-navy hover:bg-white/80"
+                disabled={emailStatus === "sending"}
+                onClick={() =>
+                  void sendReportEmail(name.trim(), email.trim(), businessName.trim(), true)
+                }
+              >
+                {emailStatus === "sending" ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Mail className="h-4 w-4 text-navy" />
+                )}
+                {emailStatus === "sent" ? "Resend Email" : "Email Report"}
               </Button>
               <Button
                 type="button"
