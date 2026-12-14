@@ -16,8 +16,10 @@ export function AboutPage() {
               <Badge variant="default">About Samiir Halady</Badge>
               <Badge variant="goldSolid">{siteSettings.brandArc}</Badge>
             </div>
-            <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy-900 leading-tight">
-              From Marketing Strategist Since 1997 to Marketing &amp; AI Solutions
+            <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy leading-tight">
+              From Marketing Strategist{" "}
+              <span className="text-gold">Since 1997</span> to{" "}
+              <span className="text-gold">Marketing &amp; AI Solutions</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
               I started in marketing in 1997 and pioneered digital marketing

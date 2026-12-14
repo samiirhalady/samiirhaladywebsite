@@ -4,6 +4,7 @@ import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 import { useConversation } from "@/components/conversion/ConversationContext";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { HighlightedText } from "@/components/ui/HighlightedText";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface ToolWrapperPageProps {
@@ -55,7 +56,14 @@ export function ToolWrapperPage({ tool }: ToolWrapperPageProps) {
               <Badge variant="gold">{cfg.badge}</Badge>
             </div>
             <h1 className="font-heading text-2xl sm:text-4xl font-extrabold text-navy">
-              {cfg.title}
+              <HighlightedText
+                text={cfg.title}
+                highlights={[
+                  "Iconic Wheel",
+                  "Time & Profit Audit",
+                  "Automation Audit",
+                ]}
+              />
             </h1>
             <p className="text-sm sm:text-base text-slate-600 max-w-3xl">
               {cfg.subtitle}

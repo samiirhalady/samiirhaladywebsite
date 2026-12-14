@@ -49,8 +49,8 @@ export function PaymentsPage() {
             <Badge variant="default">Quick &amp; Secure Payments</Badge>
             <Badge variant="goldSolid">Razorpay Verified</Badge>
           </div>
-          <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy-900">
-            Secure Payment Links
+          <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy">
+            Secure <span className="text-gold">Payment Links</span>
           </h1>
           <p className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
             Pay securely via UPI, card, or netbanking, and book your calendar

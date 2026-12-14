@@ -17,7 +17,7 @@ export function NetworkingOneToOnePage() {
         <div className="space-y-3">
           <Badge variant="gold">Business Networking Colleagues</Badge>
           <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-navy">
-            Book a 1-to-1 Networking Meeting
+            Book a <span className="text-gold">1-to-1 Networking</span> Meeting
           </h1>
           <p className="text-base text-slate-600 max-w-2xl">
             Let&apos;s connect, understand each other&apos;s ideal client

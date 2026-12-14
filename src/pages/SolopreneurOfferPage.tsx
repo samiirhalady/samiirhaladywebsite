@@ -181,8 +181,9 @@ export function SolopreneurOfferPage() {
                 <Badge variant="outline">For Solo Practitioners</Badge>
               </div>
               <CardTitle className="text-2xl sm:text-4xl font-extrabold text-navy leading-tight">
-                Is Your Website Getting You Leads, or Just Sitting Like a Quiet
-                Visiting Card?
+                Is Your Website{" "}
+                <span className="text-gold">Getting You Leads</span>, or Just
+                Sitting Like a Quiet Visiting Card?
               </CardTitle>
               <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
                 Answer 4 quick questions in 45 seconds to find the right

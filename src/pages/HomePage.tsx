@@ -28,6 +28,7 @@ import { RotatingWheel } from "@/components/wheel/RotatingWheel";
 import { InteractiveOfferingsGrid } from "@/components/offerings/InteractiveOfferingsGrid";
 import { EndToEndConversationBand } from "@/components/conversion/EndToEndConversationBand";
 import { Button } from "@/components/ui/button";
+import { HighlightedText } from "@/components/ui/HighlightedText";
 import {
   Card,
   CardContent,
@@ -61,8 +62,11 @@ export function HomePage() {
                 <Badge variant="goldSolid">{siteSettings.brandArc}</Badge>
               </div>
 
-              <h1 className="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight text-navy-900 leading-tight">
-                {siteSettings.heroHeadline}
+              <h1 className="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight text-navy leading-tight">
+                <HighlightedText
+                  text={siteSettings.heroHeadline}
+                  highlights={["Icon", "Communication & AI"]}
+                />
               </h1>
 
               <p className="text-sm sm:text-base font-bold uppercase tracking-wider text-gold-700">
@@ -227,8 +231,9 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-10">
             <Badge variant="goldSolid">Core Philosophy · Before &amp; After</Badge>
-            <h2 className="font-heading text-2xl sm:text-4xl font-bold text-navy-900">
-              The Wheel of Marketing Communication
+            <h2 className="font-heading text-2xl sm:text-4xl font-bold text-navy">
+              The Wheel of{" "}
+              <span className="text-gold">Marketing Communication</span>
             </h2>
           </div>
 
@@ -242,8 +247,9 @@ export function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div className="space-y-2 max-w-2xl">
               <Badge variant="default">Marketing &amp; AI Offerings</Badge>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy-900">
-                Choose the Right Entry Point for Your Stage
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy">
+                Choose the Right{" "}
+                <span className="text-gold">Entry Point</span> for Your Stage
               </h2>
               <p className="text-slate-600 text-sm sm:text-base">
                 Every offering connects back to one unified communication
@@ -280,8 +286,9 @@ export function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <Badge variant="goldSolid">Built &amp; Shipped Products</Badge>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy-900">
-                I Don&apos;t Just Advise on AI: I Build Real Products
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy">
+                I Don&apos;t Just Advise on AI: I Build{" "}
+                <span className="text-gold">Real Products</span>
               </h2>
               <p className="text-slate-600 text-sm sm:text-base">
                 Two commercial platforms already in market, plus three active
@@ -473,8 +480,10 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto space-y-2 mb-10">
             <Badge variant="default">Free Diagnostic Tools</Badge>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy-900">
-              Diagnose Your Marketing Balance &amp; Automation ROI in Minutes
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy">
+              Diagnose Your{" "}
+              <span className="text-gold">Marketing Balance</span> &amp;{" "}
+              <span className="text-gold">Automation ROI</span> in Minutes
             </h2>
           </div>
 
@@ -540,8 +549,9 @@ export function HomePage() {
           <div className="grid gap-8 lg:grid-cols-12 items-start">
             <div className="lg:col-span-5 space-y-4">
               <Badge variant="dark">Experience Matters · Since 1997</Badge>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy-900">
-                A 29+ Year Legacy Across Leading Brands
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy">
+                A <span className="text-gold">29+ Year Legacy</span> Across
+                Leading Brands
               </h2>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
                 Into marketing since 1997 and pioneering digital marketing
@@ -602,8 +612,8 @@ export function HomePage() {
           {/* Optional Testimonials (auto-hidden until added in CMS) */}
           {testimonials.length > 0 && (
             <div className="pt-6 space-y-6">
-              <h3 className="font-heading text-2xl font-bold text-navy-900 text-center">
-                What Leaders &amp; Founders Say
+              <h3 className="font-heading text-2xl font-bold text-navy text-center">
+                What <span className="text-gold">Leaders &amp; Founders</span> Say
               </h3>
               <div className="grid gap-6 md:grid-cols-3">
                 {testimonials.map((t, idx) => (
@@ -629,8 +639,8 @@ export function HomePage() {
 
           {/* Executive FAQs */}
           <div className="pt-4 max-w-3xl mx-auto">
-            <h3 className="font-heading text-2xl font-bold text-navy-900 text-center mb-6">
-              Frequently Asked Questions
+            <h3 className="font-heading text-2xl font-bold text-navy text-center mb-6">
+              Frequently Asked <span className="text-gold">Questions</span>
             </h3>
             <Card>
               <CardContent className="px-6 py-2">

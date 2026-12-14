@@ -24,6 +24,7 @@ import {
   ServiceIconBadge,
 } from "@/components/offerings/ServiceIcon";
 import { Button } from "@/components/ui/button";
+import { HighlightedText } from "@/components/ui/HighlightedText";
 import {
   Card,
   CardContent,
@@ -43,6 +44,15 @@ import {
 interface ServiceLandingPageProps {
   forcedSlug?: string;
 }
+
+const SERVICE_TITLE_HIGHLIGHTS: Record<string, string[]> = {
+  "gps-for-growth": ["Marketing & AI Roadmap"],
+  websites: ["Real Inquiries"],
+  "ai-agents-automations": ["Dependable 24x7 Systems"],
+  "custom-ai-builds": ["Working Software Product", "AI & Marketing Clarity"],
+  "ai-training": ["Actually Use AI"],
+  consulting: ["29+ Years", "Marketing & AI Guidance"],
+};
 
 export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
   const params = useParams();
@@ -90,7 +100,10 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
           </div>
 
           <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy leading-tight">
-            {service.tagline}
+            <HighlightedText
+              text={service.tagline}
+              highlights={SERVICE_TITLE_HIGHLIGHTS[service.slug] ?? []}
+            />
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
@@ -205,7 +218,7 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid gap-8 md:grid-cols-12">
           <div className="md:col-span-7 space-y-4">
             <h2 className="font-heading text-2xl font-bold text-navy">
-              What You Get
+              What You <span className="text-gold">Get</span>
             </h2>
             <Card>
               <CardContent className="p-6 space-y-3">
@@ -223,7 +236,7 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
 
           <div className="md:col-span-5 space-y-4">
             <h2 className="font-heading text-2xl font-bold text-navy">
-              How We Execute
+              How We <span className="text-gold">Execute</span>
             </h2>
             <Card className="bg-slate-50">
               <CardContent className="p-6 space-y-4">
@@ -250,7 +263,7 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
             <div className="text-center space-y-2">
               <Badge variant="gold">Engagement Tiers</Badge>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy">
-                4 Ways to Work Together
+                4 Ways to <span className="text-gold">Work Together</span>
               </h2>
             </div>
 
@@ -422,7 +435,8 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
         <section className="py-14 bg-slate-50 border-b border-slate-200">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
             <h2 className="font-heading text-2xl font-bold text-navy">
-              Proof of Execution: 5 Products Built &amp; Shipped
+              Proof of Execution:{" "}
+              <span className="text-gold">5 Products Built &amp; Shipped</span>
             </h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {products.map((p) => (
@@ -475,7 +489,7 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
       <section className="py-14 bg-slate-50">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold text-navy text-center mb-6">
-            Common Questions
+            Common <span className="text-gold">Questions</span>
           </h2>
           <Card>
             <CardContent className="px-6 py-2">

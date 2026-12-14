@@ -61,7 +61,7 @@ export function ContactPage() {
         <div className="lg:col-span-5 space-y-6">
           <Badge variant="gold">Get Started</Badge>
           <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-navy">
-            Start a Conversation
+            Start a <span className="text-gold">Conversation</span>
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             Reach out directly for Marketing Strategy (Your GPS for Growth),

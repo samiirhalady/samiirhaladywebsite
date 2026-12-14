@@ -30,7 +30,7 @@ export function ProductsHubPage() {
           <div className="space-y-3 max-w-3xl">
             <Badge variant="gold">Built &amp; Shipped by Samiir Halady</Badge>
             <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy">
-              Products &amp; AI Labs
+              Products &amp; <span className="text-gold">AI Labs</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
               Practical commercial SaaS platforms already in market, alongside

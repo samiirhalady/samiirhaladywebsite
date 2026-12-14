@@ -3,6 +3,7 @@ import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { HighlightedText } from "@/components/ui/HighlightedText";
 import { TidyCalKey } from "@/lib/content";
 import { useConversation } from "@/components/conversion/ConversationContext";
 
@@ -29,7 +30,16 @@ export function EndToEndConversationBand({
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
           <Badge variant="goldSolid">End-to-End Conversation Ladder</Badge>
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
-            {title}
+            <HighlightedText
+              text={title}
+              highlights={[
+                "From Known to Icon",
+                "Start the Conversation",
+                "Custom AI Build",
+                "Completing Payment",
+              ]}
+              highlightClassName="text-gold-200"
+            />
           </h2>
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
             {subtitle}
