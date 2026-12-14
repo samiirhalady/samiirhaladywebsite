@@ -412,9 +412,6 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                     Contact
                   </Link>
                 </li>
-                <li className="pt-1 text-xs text-slate-400 tabular-nums">
-                  {siteSettings.whatsappDisplay}
-                </li>
               </ul>
             </div>
           </div>

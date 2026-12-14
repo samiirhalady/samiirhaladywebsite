@@ -73,14 +73,6 @@ export function ContactPage() {
             <CardContent className="p-6 space-y-4">
               <div>
                 <div className="text-xs font-bold uppercase text-slate-400">
-                  Direct WhatsApp
-                </div>
-                <div className="text-base font-bold text-navy tabular-nums">
-                  {siteSettings.whatsappDisplay}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs font-bold uppercase text-slate-400">
                   Email
                 </div>
                 <div className="text-sm font-medium text-navy">

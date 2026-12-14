@@ -22,7 +22,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { getTidyCalUrl, siteSettings, TidyCalKey } from "@/lib/content";
+import { getTidyCalUrl, TidyCalKey } from "@/lib/content";
 import { buildWhatsAppUrl, getContextualWhatsAppMessage } from "@/lib/whatsapp";
 import { submitLead } from "@/lib/leads";
 import {
@@ -281,11 +281,7 @@ export function ConversationDialog() {
                     Direct WhatsApp Conversation
                   </h4>
                   <p className="text-sm text-slate-600 mt-1">
-                    Connected directly to{" "}
-                    <span className="font-semibold text-navy tabular-nums">
-                      {siteSettings.whatsappDisplay}
-                    </span>
-                    . Your current page context is pre-filled so you don&apos;t
+                    Your current page context is pre-filled so you don&apos;t
                     have to explain from scratch.
                   </p>
                 </div>

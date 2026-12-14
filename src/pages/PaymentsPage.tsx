@@ -195,11 +195,13 @@ export function PaymentsPage() {
           )}
 
           <div className="mt-8 text-center text-xs text-slate-500">
-            Questions about an invoice or custom proposal? Message Samiir
-            directly at{" "}
-            <span className="font-semibold text-navy-900 tabular-nums">
-              {siteSettings.whatsappDisplay}
-            </span>
+            Questions about an invoice or custom proposal? Email{" "}
+            <a
+              href={`mailto:${siteSettings.email}`}
+              className="font-semibold text-navy-900 hover:underline"
+            >
+              {siteSettings.email}
+            </a>
             .
           </div>
         </div>
