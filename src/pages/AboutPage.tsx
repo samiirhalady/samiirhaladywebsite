@@ -55,11 +55,11 @@ export function AboutPage() {
                   className="w-full max-w-[300px] h-auto object-contain"
                 />
               </div>
-              <div className="bg-navy-900 text-white px-5 py-3.5 border-t-2 border-t-gold text-center">
-                <div className="font-heading font-bold text-sm">
+              <div className="bg-navy-50 text-navy-900 px-5 py-3.5 border-t-2 border-t-gold text-center">
+                <div className="font-heading font-bold text-sm text-navy">
                   {siteSettings.brandName}
                 </div>
-                <div className="text-xs text-gold-200">
+                <div className="text-xs text-gold-700 font-medium">
                   {siteSettings.brandSubline}
                 </div>
               </div>

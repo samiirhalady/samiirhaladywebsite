@@ -153,14 +153,14 @@ export function HomePage() {
                   </div>
                 </div>
 
-                {/* Black + Gold Executive Caption Bar */}
-                <div className="bg-navy-900 text-white px-6 py-4 border-t-2 border-t-gold">
+                {/* Light Brand Blue + Gold Executive Caption Bar */}
+                <div className="bg-navy-50 text-navy-900 px-6 py-4 border-t-2 border-t-gold">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <div className="font-heading text-base font-bold text-white">
+                      <div className="font-heading text-base font-bold text-navy">
                         {siteSettings.brandName}
                       </div>
-                      <div className="text-xs text-gold-200 font-medium mt-0.5">
+                      <div className="text-xs text-gold-700 font-medium mt-0.5">
                         29+ Yrs Marketing · Digital Pioneer Since 2006
                       </div>
                     </div>
@@ -548,7 +548,7 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="grid gap-8 lg:grid-cols-12 items-start">
             <div className="lg:col-span-5 space-y-4">
-              <Badge variant="dark">Experience Matters · Since 1997</Badge>
+              <Badge variant="default">Experience Matters · Since 1997</Badge>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy">
                 A <span className="text-gold">29+ Year Legacy</span> Across
                 Leading Brands

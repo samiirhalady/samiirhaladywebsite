@@ -293,7 +293,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       <main className="flex-1">{children}</main>
 
       {/* Footer */}
-      <footer className="bg-navy-900 text-slate-200">
+      <footer className="bg-gradient-to-b from-navy-50/90 to-navy-100/70 text-slate-700 border-t border-navy-200">
         <div className="grid grid-cols-2 h-1 w-full">
           <div className="bg-navy" />
           <div className="bg-gold" />
@@ -309,23 +309,23 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                   className="h-14 w-14 rounded-full object-contain bg-white p-0.5 shadow-sm shrink-0"
                 />
                 <div>
-                  <div className="font-heading text-lg font-bold text-white">
+                  <div className="font-heading text-lg font-bold text-navy">
                     {siteSettings.brandName}
                   </div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-gold-200 mt-0.5">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-gold-700 mt-0.5">
                     {siteSettings.positioning} · {siteSettings.brandArc}
                   </div>
                 </div>
               </div>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 Unifying 29+ years of strategic marketing authority with AI
                 Agents, Automations, Custom AI Builds, and Bespoke AI Training.
               </p>
-              <SocialLinks variant="dark" />
+              <SocialLinks variant="light" />
             </div>
 
             <div className="md:col-span-3 space-y-3">
-              <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-gold-200">
+              <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-navy">
                 Offerings
               </h4>
               <ul className="space-y-2 text-sm">
@@ -333,7 +333,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                   <li key={s.slug}>
                     <Link
                       to={s.routePath}
-                      className="text-slate-300 hover:text-white transition-colors"
+                      className="text-slate-700 hover:text-navy transition-colors"
                     >
                       {s.title}
                     </Link>
@@ -342,7 +342,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                 <li>
                   <Link
                     to="/solopreneur-website-offer"
-                    className="text-gold-200 hover:text-white transition-colors"
+                    className="text-gold-700 font-semibold hover:text-navy transition-colors"
                   >
                     Solopreneur 24x7 Offer
                   </Link>
@@ -351,7 +351,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="md:col-span-3 space-y-3">
-              <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-gold-200">
+              <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-navy">
                 Products &amp; AI Labs
               </h4>
               <ul className="space-y-2 text-sm">
@@ -362,20 +362,20 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                         href={p.externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-slate-300 hover:text-white transition-colors"
+                        className="text-slate-700 hover:text-navy transition-colors"
                       >
                         {p.name}{" "}
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-slate-500">
                           ({p.status === "live" ? "Live" : "Testing"})
                         </span>
                       </a>
                     ) : (
                       <Link
                         to={`/products/${p.slug}`}
-                        className="text-slate-300 hover:text-white transition-colors"
+                        className="text-slate-700 hover:text-navy transition-colors"
                       >
                         {p.name}{" "}
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-slate-500">
                           ({p.status === "live" ? "Live" : "Testing"})
                         </span>
                       </Link>
@@ -386,14 +386,14 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="md:col-span-2 space-y-3">
-              <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-gold-200">
+              <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-navy">
                 Connect
               </h4>
               <ul className="space-y-2 text-sm">
                 <li>
                   <Link
                     to="/free-tools"
-                    className="text-slate-300 hover:text-white"
+                    className="text-slate-700 hover:text-navy transition-colors"
                   >
                     Free Diagnostics
                   </Link>
@@ -401,7 +401,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                 <li>
                   <Link
                     to="/networking-1-to-1"
-                    className="text-slate-300 hover:text-white"
+                    className="text-slate-700 hover:text-navy transition-colors"
                   >
                     Networking 1-to-1
                   </Link>
@@ -409,7 +409,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                 <li>
                   <Link
                     to="/about"
-                    className="text-slate-300 hover:text-white"
+                    className="text-slate-700 hover:text-navy transition-colors"
                   >
                     About Samiir
                   </Link>
@@ -417,7 +417,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                 <li>
                   <Link
                     to="/contact"
-                    className="text-slate-300 hover:text-white"
+                    className="text-slate-700 hover:text-navy transition-colors"
                   >
                     Contact
                   </Link>
@@ -426,12 +426,12 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="mt-10 border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="mt-10 border-t border-navy-200/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
             <p>
               © {new Date().getFullYear()} {siteSettings.brandName} ·{" "}
               {siteSettings.positioning}. All rights reserved.
             </p>
-            <p>{siteSettings.brandArc}</p>
+            <p className="font-semibold text-gold-700">{siteSettings.brandArc}</p>
           </div>
         </div>
       </footer>

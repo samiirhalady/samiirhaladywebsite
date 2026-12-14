@@ -25,11 +25,11 @@ export function EndToEndConversationBand({
   const { openConversation } = useConversation();
 
   return (
-    <section className="py-16 bg-navy-900 text-white border-t-4 border-t-gold">
+    <section className="py-16 bg-navy-50 text-navy-900 border-t-4 border-t-gold border-b border-navy-200/70">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
           <Badge variant="goldSolid">End-to-End Conversation Ladder</Badge>
-          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy">
             <HighlightedText
               text={title}
               highlights={[
@@ -38,17 +38,17 @@ export function EndToEndConversationBand({
                 "Custom AI Build",
                 "Completing Payment",
               ]}
-              highlightClassName="text-gold-200"
+              highlightClassName="text-gold"
             />
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             {subtitle}
           </p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
           {/* Option 1: Live Call */}
-          <Card className="border-slate-200 border-t-4 border-t-navy bg-white">
+          <Card className="border-slate-200 border-t-4 border-t-navy bg-white shadow-sm">
             <CardContent className="p-6 flex flex-col justify-between h-full space-y-5">
               <div className="space-y-2">
                 <div className="h-10 w-10 rounded-lg bg-navy-50 text-navy flex items-center justify-center">
@@ -80,7 +80,7 @@ export function EndToEndConversationBand({
           </Card>
 
           {/* Option 2: Async 2-Min Review */}
-          <Card className="border-slate-200 border-t-4 border-t-gold bg-white">
+          <Card className="border-slate-200 border-t-4 border-t-gold bg-white shadow-sm">
             <CardContent className="p-6 flex flex-col justify-between h-full space-y-5">
               <div className="space-y-2">
                 <div className="h-10 w-10 rounded-lg bg-gold-50 text-gold-700 flex items-center justify-center">
@@ -114,10 +114,10 @@ export function EndToEndConversationBand({
           </Card>
 
           {/* Option 3: WhatsApp */}
-          <Card className="border-slate-200 border-t-4 border-t-navy-900 bg-white">
+          <Card className="border-slate-200 border-t-4 border-t-navy bg-white shadow-sm">
             <CardContent className="p-6 flex flex-col justify-between h-full space-y-5">
               <div className="space-y-2">
-                <div className="h-10 w-10 rounded-lg bg-navy-900 text-white flex items-center justify-center">
+                <div className="h-10 w-10 rounded-lg bg-navy-50 border border-navy-200 text-navy flex items-center justify-center">
                   <WhatsAppIcon className="h-6 w-6" />
                 </div>
                 <h3 className="font-heading text-lg font-bold text-navy-900">

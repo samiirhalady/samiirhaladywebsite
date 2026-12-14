@@ -87,16 +87,17 @@ export function ToolWrapperPage({ tool }: ToolWrapperPageProps) {
           />
         </Card>
 
-        {/* End-to-End Conversion Bar (fixes the dead-end gap on both tools!) */}
-        <Card className="border-navy bg-navy text-white shadow-lg">
+        {/* End-to-End Conversion Bar */}
+        <Card className="border-navy-200 border-t-4 border-t-gold bg-navy-50 shadow-sm">
           <CardHeader>
-            <CardTitle className="text-white text-xl">
-              Finished Your Diagnostic? Let&apos;s Turn Your Results Into an Action Plan
+            <CardTitle className="text-navy text-xl">
+              Finished Your Diagnostic? Let&apos;s Turn Your Results Into an{" "}
+              <span className="text-gold">Action Plan</span>
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-wrap items-center gap-3">
             <Button
-              variant="gold"
+              variant="default"
               size="lg"
               onClick={() =>
                 openConversation({
@@ -114,7 +115,7 @@ export function ToolWrapperPage({ tool }: ToolWrapperPageProps) {
               type="button"
               variant="outline"
               size="lg"
-              className="bg-white text-navy hover:bg-slate-100"
+              className="bg-white text-navy hover:bg-white/80"
               onClick={() =>
                 openConversation({
                   defaultTab: "whatsapp",
@@ -128,9 +129,9 @@ export function ToolWrapperPage({ tool }: ToolWrapperPageProps) {
               Discuss Results on WhatsApp
             </Button>
             <Button
-              variant="ghost"
+              variant="outline"
               size="lg"
-              className="text-white hover:bg-navy-700 hover:text-white"
+              className="bg-white text-navy hover:bg-white/80"
               onClick={() =>
                 openConversation({
                   defaultTab: "review",
@@ -140,8 +141,8 @@ export function ToolWrapperPage({ tool }: ToolWrapperPageProps) {
                 })
               }
             >
-              <Video className="h-4 w-4 text-gold-200" />
-              Request 2-Min Loom Review
+              <Video className="h-4 w-4 text-gold-600" />
+              Request 2-Min Voice / Video Review
             </Button>
           </CardContent>
         </Card>
