@@ -3,6 +3,7 @@ import { Award, ArrowRight, CheckCircle2 } from "lucide-react";
 import { siteSettings } from "@/lib/content";
 import { EndToEndConversationBand } from "@/components/conversion/EndToEndConversationBand";
 import { Badge } from "@/components/ui/badge";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -12,6 +13,9 @@ export function AboutPage() {
       <section className="border-b border-slate-200 bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-center">
           <div className="lg:col-span-7 space-y-6">
+            <Breadcrumbs
+              items={[{ label: "Home", to: "/" }, { label: "About Samiir Halady" }]}
+            />
             <div className="flex flex-wrap gap-2">
               <Badge variant="default">About Samiir Halady</Badge>
               <Badge variant="goldSolid">{siteSettings.brandArc}</Badge>

@@ -5,6 +5,7 @@ import { products } from "@/lib/content";
 import { useConversation } from "@/components/conversion/ConversationContext";
 import { EndToEndConversationBand } from "@/components/conversion/EndToEndConversationBand";
 import { Badge } from "@/components/ui/badge";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -27,6 +28,9 @@ export function ProductsHubPage() {
     <div>
       <section className="border-b border-slate-200 bg-white py-14 sm:py-18">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
+          <Breadcrumbs
+            items={[{ label: "Home", to: "/" }, { label: "Products & AI Labs" }]}
+          />
           <div className="space-y-3 max-w-3xl">
             <Badge variant="gold">Built &amp; Shipped by Samiir Halady</Badge>
             <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy">

@@ -1,5 +1,6 @@
 import {
   faqs,
+  getFaqsForService,
   getProductBySlug,
   getServiceBySlug,
   siteSettings,
@@ -296,10 +297,50 @@ export function applyRouteSeo(pathname: string): string {
     }
   }
 
-  if (meta.includeFaqs && faqs.length > 0) {
+  // BreadcrumbList schema for inner pages
+  if (cleanPath !== "/") {
+    const crumbs: Array<{ name: string; item: string }> = [
+      { name: "Home", item: `${SITE_URL}/` },
+    ];
+    if (meta.serviceSlug) {
+      const svc = getServiceBySlug(meta.serviceSlug);
+      crumbs.push({ name: "Offerings", item: `${SITE_URL}/#services` });
+      crumbs.push({ name: svc?.title || meta.title, item: canonicalUrl });
+    } else if (meta.productSlug) {
+      const prod = getProductBySlug(meta.productSlug);
+      crumbs.push({ name: "Products & AI Labs", item: `${SITE_URL}/products` });
+      crumbs.push({ name: prod?.name || meta.title, item: canonicalUrl });
+    } else if (cleanPath.startsWith("/tools/")) {
+      crumbs.push({
+        name: "Free Diagnostic Tools",
+        item: `${SITE_URL}/free-tools`,
+      });
+      crumbs.push({ name: meta.title.split("|")[0].trim(), item: canonicalUrl });
+    } else {
+      crumbs.push({ name: meta.title.split("|")[0].trim(), item: canonicalUrl });
+    }
+
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((c, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: c.name,
+        item: c.item,
+      })),
+    });
+  }
+
+  const pageFaqs = meta.serviceSlug
+    ? getFaqsForService(meta.serviceSlug)
+    : meta.includeFaqs
+    ? faqs
+    : [];
+
+  if (pageFaqs.length > 0) {
     graph.push({
       "@type": "FAQPage",
-      mainEntity: faqs.map((faq) => ({
+      mainEntity: pageFaqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: {

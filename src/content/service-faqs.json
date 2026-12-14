@@ -1,0 +1,86 @@
+{
+  "gps-for-growth": [
+    {
+      "question": "What exactly do I receive in the Your GPS for Growth document?",
+      "answer": "You receive a complete written strategy document covering a Competitor Review, your Ideal Customer Profile, how your strengths match market gaps, your Central Theme of Communication (one clear core message), a Website Content & Feature Plan, 3 months of written social media post copy, and a balanced 10-spoke action plan."
+    },
+    {
+      "question": "Who should invest in Your GPS for Growth before running ads or redesigning a website?",
+      "answer": "Business owners and growing brands who feel their website, Google search work, social media, and ads are pulling in different directions. Setting your central message first stops budget waste before you spend more on agencies or campaigns."
+    },
+    {
+      "question": "Can my existing agency or internal team execute the strategy afterward?",
+      "answer": "Yes. The entire roadmap and 3 months of social copy are written in clear everyday language so any agency, freelancer, or internal team can execute immediately, or you can ask Samiir to build the website and AI workflows for you."
+    }
+  ],
+  "websites": [
+    {
+      "question": "Why does Samiir call this a 24/7 Digital Salesperson instead of a regular website?",
+      "answer": "A regular website acts like a quiet digital brochure. A 24/7 Digital Salesperson is structured around your Central Theme of Communication and wired end to end with calendar booking, a 2-minute review request, Smart-Gated WhatsApp, and payment links so interested visitors convert day or night."
+    },
+    {
+      "question": "Will I be able to edit text or add new offerings without breaking the layout?",
+      "answer": "Yes. Your website is backed by clean React code in GitHub plus a user-friendly content editor (Pages CMS), so updating wording, FAQs, or adding new offerings never disturbs your design."
+    },
+    {
+      "question": "Are on-page SEO and AI Visibility foundations included in the website build?",
+      "answer": "Yes. Every page ships with clean URLs, custom SEO titles and descriptions, structured schema markup, sitemap, and fast mobile performance so both Google Search and AI tools like ChatGPT and Gemini understand your business."
+    }
+  ],
+  "ai-agents-automations": [
+    {
+      "question": "What kind of business tasks can AI agents and automations handle first?",
+      "answer": "We start with everyday time-wasters: instant WhatsApp and email inquiry follow-ups, automated Google review requests and replies via ReviewMitra, answering common customer questions, summarizing documents, and syncing leads across spreadsheets or CRMs."
+    },
+    {
+      "question": "Do my team members need technical or coding skills to use these AI systems?",
+      "answer": "Not at all. Every workflow runs quietly in the background connected to tools you already know such as WhatsApp, Gmail, Google Sheets, and your website, supported by plain-English handover guidance."
+    },
+    {
+      "question": "How do I know which automation gives the fastest return on investment?",
+      "answer": "You can run the free AI Time & Profit Audit on this website or book a 30-minute discovery call. We separate quick 2-to-4-week wins from deeper custom builds so you see real time and cost savings quickly."
+    }
+  ],
+  "custom-ai-builds": [
+    {
+      "question": "What types of custom AI web apps or software tools does Samiir build?",
+      "answer": "Interactive self-check tools and ROI calculators, specialized customer portals, digital directories, retail try-on experiences, and niche AI software products, backed by five real shipped products including ReviewMitra, Vedic Timing, NetworkMitra, Spectacle Select, and Answer My Prashna."
+    },
+    {
+      "question": "How is building with Samiir faster than hiring a traditional software agency?",
+      "answer": "Traditional agencies spend months gathering requirements without understanding customer positioning. Combining 29+ years of product marketing strategy with AI-assisted development produces a working, testable first version far faster."
+    },
+    {
+      "question": "Do I own the source code, domain, and data of my custom build?",
+      "answer": "Yes. Every custom build is delivered with clean code in your GitHub repository, fast cloud hosting, and built-in payments, booking, or email integrations under your full ownership."
+    }
+  ],
+  "ai-training": [
+    {
+      "question": "Who is Bespoke AI Training designed for?",
+      "answer": "Corporate marketing teams, sales teams, business leaders, and individual professionals who want practical, hands-on ways to save hours every week without sitting through confusing technical slides."
+    },
+    {
+      "question": "How is this training customized to our company?",
+      "answer": "Before the workshop, Samiir conducts a quick discovery review of your industry, roles, and daily bottlenecks. Every live exercise, prompt template, and privacy rule during the session uses real tasks from your business."
+    },
+    {
+      "question": "Is Bespoke AI Training conducted online or in person?",
+      "answer": "Both options are available. Live interactive sessions can be delivered online for distributed teams or in person for leadership and team workshops, with a follow-up Q&A session once your team applies the workflows."
+    }
+  ],
+  "consulting": [
+    {
+      "question": "What is the difference between the Free Discovery Call and a Paid 1-on-1 Session?",
+      "answer": "The Free 30-Minute Discovery Call helps clarify your communication gaps and pick the right engagement option. The Paid 1-on-1 Consulting Session is a focused 60-minute working session giving direct strategic answers on your positioning, marketing mix, agencies, or AI roadmap."
+    },
+    {
+      "question": "How does Long-Term Monthly Retainership work?",
+      "answer": "You get ongoing senior strategic oversight month after month to keep your Central Theme of Communication, external digital agencies, content, and AI automation roadmap moving in one unified direction without hiring a full-time CMO."
+    },
+    {
+      "question": "How do I pay and book a Paid 1-on-1 Strategic Consulting Session?",
+      "answer": "Click Book Paid 1-on-1 Consulting right on the consulting page to complete secure Razorpay checkout via UPI, card, or netbanking and unlock immediate calendar booking."
+    }
+  ]
+}

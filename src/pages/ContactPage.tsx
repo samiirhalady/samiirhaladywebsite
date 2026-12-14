@@ -7,6 +7,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { submitLead } from "@/lib/leads";
 import { useConversation } from "@/components/conversion/ConversationContext";
 import { Badge } from "@/components/ui/badge";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -59,6 +60,7 @@ export function ContactPage() {
     <div className="bg-slate-50 py-14 sm:py-18">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5 space-y-6">
+          <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Contact" }]} />
           <Badge variant="gold">Get Started</Badge>
           <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-navy">
             Start a <span className="text-gold">Conversation</span>

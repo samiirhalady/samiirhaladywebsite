@@ -4,6 +4,7 @@ import servicesRaw from "@/content/services.json";
 import productsRaw from "@/content/products.json";
 import solopreneurOfferRaw from "@/content/solopreneur-offer.json";
 import faqsRaw from "@/content/faqs.json";
+import serviceFaqsRaw from "@/content/service-faqs.json";
 import testimonialsRaw from "@/content/testimonials.json";
 import razorpayLinksRaw from "@/content/razorpay-links.json";
 
@@ -164,6 +165,20 @@ export const products = [...(productsRaw as { items: ProductItem[] }).items]
   .sort((a, b) => a.sortOrder - b.sortOrder);
 export const solopreneurOffer = solopreneurOfferRaw as SolopreneurOfferData;
 export const faqs = (faqsRaw as { items: FaqItem[] }).items;
+export const serviceFaqs = serviceFaqsRaw as Record<
+  string,
+  Array<{ question: string; answer: string }>
+>;
+
+/** Return tailored buyer FAQs for a specific service landing page plus top general FAQs. */
+export function getFaqsForService(slug: string): FaqItem[] {
+  const tailored = (serviceFaqs[slug] ?? []).map((item) => ({
+    ...item,
+    category: "strategy" as const,
+  }));
+  const general = faqs.slice(0, 2);
+  return [...tailored, ...general];
+}
 export const testimonials = (testimonialsRaw as { items: TestimonialItem[] }).items;
 export const razorpayLinks = (
   razorpayLinksRaw as { items: RazorpayLinkItem[] }

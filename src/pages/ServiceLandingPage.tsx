@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import {
   ArrowRight,
   Calendar,
@@ -11,9 +11,10 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 import {
-  faqs,
+  getFaqsForService,
   getServiceBySlug,
   products,
+  services,
   siteSettings,
 } from "@/lib/content";
 import { useConversation } from "@/components/conversion/ConversationContext";
@@ -25,6 +26,7 @@ import {
 } from "@/components/offerings/ServiceIcon";
 import { Button } from "@/components/ui/button";
 import { HighlightedText } from "@/components/ui/HighlightedText";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AscendingRedBrush } from "@/components/ui/AscendingRedBrush";
 import {
   Card,
@@ -47,16 +49,18 @@ interface ServiceLandingPageProps {
 }
 
 const SERVICE_TITLE_HIGHLIGHTS: Record<string, string[]> = {
-  "gps-for-growth": ["Marketing & AI Roadmap"],
+  "gps-for-growth": ["Marketing Strategy & AI Roadmap"],
   websites: ["Real Inquiries"],
-  "ai-agents-automations": ["Dependable 24x7 Systems"],
+  "ai-agents-automations": ["AI Agents & Business Automations"],
   "custom-ai-builds": ["Working Software Product", "AI & Marketing Clarity"],
   "ai-training": ["Actually Use AI"],
-  consulting: ["29+ Years", "Marketing & AI Guidance"],
+  consulting: ["Marketing & AI Consulting", "29+ Years"],
 };
 
 export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
   const params = useParams();
+  const { search } = useLocation();
+  const isAdsFocusMode = new URLSearchParams(search).get("ads") === "1";
   const slug = forcedSlug ?? params.slug ?? "gps-for-growth";
   const service = getServiceBySlug(slug);
   const { openConversation } = useConversation();
@@ -89,6 +93,13 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
       {/* Focused Google-Ads-Ready Hero */}
       <section className="border-b border-slate-200 bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
+          <Breadcrumbs
+            items={[
+              { label: "Home", to: "/" },
+              { label: "Offerings", to: "/#services" },
+              { label: service.title },
+            ]}
+          />
           <div className="flex flex-wrap items-center gap-3">
             <ServiceIconBadge slug={service.slug} size="lg" />
             <div className="flex flex-wrap items-center gap-2">
@@ -487,6 +498,75 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
         </section>
       )}
 
+      {/* Related Offerings & Free Tools (hidden in ?ads=1 focus mode) */}
+      {!isAdsFocusMode && (
+        <section className="py-14 bg-white border-b border-slate-200">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="space-y-1">
+              <Badge variant="gold">Connected Wheel Ecosystem</Badge>
+              <h2 className="font-heading text-2xl font-bold text-navy">
+                Related Offerings &amp;{" "}
+                <span className="text-gold">Free Diagnostic Tools</span>
+              </h2>
+              <p className="text-sm text-slate-600">
+                Every offering connects inside ONE comprehensive strategy rather
+                than isolated tactics.
+              </p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {services
+                .filter((s) => s.slug !== service.slug)
+                .slice(0, 2)
+                .map((rel) => (
+                  <Card key={rel.slug} className="bg-slate-50/70">
+                    <CardHeader className="pb-2">
+                      <Badge variant="outline" className="w-fit text-[10px]">
+                        {rel.eyebrow.split("|")[0].trim()}
+                      </Badge>
+                      <CardTitle className="text-base pt-1 text-navy">
+                        {rel.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-xs text-slate-600 leading-relaxed">
+                      {rel.summary}
+                    </CardContent>
+                    <CardFooter>
+                      <Button size="sm" variant="outline" asChild>
+                        <Link to={rel.routePath}>
+                          Explore {rel.title}
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                ))}
+              <Card className="bg-navy-50/70 border-navy-200">
+                <CardHeader className="pb-2">
+                  <Badge variant="goldSolid" className="w-fit text-[10px]">
+                    Free 2-Min Check
+                  </Badge>
+                  <CardTitle className="text-base pt-1 text-navy">
+                    10-Spoke Iconic Wheel Diagnostic
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="text-xs text-slate-600 leading-relaxed">
+                  Rate all 10 marketing and AI spokes to receive your custom
+                  100% media mix chart via instant dashboard and email.
+                </CardContent>
+                <CardFooter>
+                  <Button size="sm" variant="default" asChild>
+                    <Link to="/tools/media-balance">
+                      Launch Free Diagnostic
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* FAQs */}
       <section className="py-14 bg-slate-50">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -496,7 +576,7 @@ export function ServiceLandingPage({ forcedSlug }: ServiceLandingPageProps) {
           <Card>
             <CardContent className="px-6 py-2">
               <Accordion type="single" collapsible>
-                {faqs.map((faq, idx) => (
+                {getFaqsForService(service.slug).map((faq, idx) => (
                   <AccordionItem key={idx} value={`s-faq-${idx}`}>
                     <AccordionTrigger>{faq.question}</AccordionTrigger>
                     <AccordionContent>{faq.answer}</AccordionContent>
