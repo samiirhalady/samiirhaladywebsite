@@ -343,8 +343,8 @@ export function HomePage() {
                   className={`${cardAccent} bg-white shadow-sm hover:-translate-y-1 hover:shadow-md transition-all`}
                 >
                   <CardHeader>
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-3">
                         {product.logoUrl ? (
                           <img
                             src={product.logoUrl}
@@ -462,7 +462,7 @@ export function HomePage() {
                   className="bg-white border-t-4 border-t-gold hover:-translate-y-1 hover:shadow-md transition-all"
                 >
                   <CardHeader>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <div className="h-8 w-8 rounded-lg bg-gold-50 border border-gold-200 text-gold-700 flex items-center justify-center">
                           <LabIcon className="h-4 w-4" />

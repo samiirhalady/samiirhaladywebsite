@@ -36,7 +36,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   const isAdsFocusMode = searchParams.get("ads") === "1";
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-navy-900">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-navy-900 overflow-x-clip">
       {/* Top Navigation */}
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
         {/* 4px Split Brand Bar mirroring the Logo's Blue & Gold Arcs */}
@@ -47,22 +47,22 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
         <div className="mx-auto flex h-16 sm:h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Left: Official Circular Logo + Brand Name + Desktop Nav */}
-          <div className="flex items-center gap-6 min-w-0">
+          <div className="flex items-center gap-4 lg:gap-6 min-w-0 flex-1 lg:flex-none">
             <Link
               to="/"
               aria-label="Samiir Halady | From Known to Icon"
-              className="flex items-center gap-3 leading-tight group shrink-0"
+              className="flex items-center gap-2 sm:gap-3 leading-tight group min-w-0 lg:shrink-0"
             >
               <img
                 src="/images/samiir-logo.jpg"
                 alt="Samiir Halady | From Known to Icon"
-                className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-contain bg-white border border-slate-200 shadow-sm group-hover:scale-105 transition-transform shrink-0"
+                className="h-10 w-10 sm:h-14 sm:w-14 rounded-full object-contain bg-white border border-slate-200 shadow-sm group-hover:scale-105 transition-transform shrink-0"
               />
-              <div>
-                <div className="font-heading text-base sm:text-lg font-extrabold tracking-tight text-navy group-hover:text-navy-600">
+              <div className="min-w-0">
+                <div className="font-heading text-sm sm:text-lg font-extrabold tracking-tight text-navy group-hover:text-navy-600 truncate">
                   SAMIIR HALADY
                 </div>
-                <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-700">
+                <div className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wide sm:tracking-wider text-gold-700 leading-tight truncate">
                   {siteSettings.positioning}
                 </div>
               </div>
@@ -299,7 +299,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
           <div className="bg-gold" />
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pt-12 pb-20 sm:py-12 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-12">
             <div className="md:col-span-4 space-y-4">
               <div className="flex items-center gap-3.5">

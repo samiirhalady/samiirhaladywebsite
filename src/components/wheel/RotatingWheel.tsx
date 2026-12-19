@@ -39,8 +39,8 @@ export function RotatingWheel() {
     wheelSpokes.find((s) => s.id === selectedId) ?? wheelSpokes[0];
 
   // Right (Balanced) Wheel geometry
-  const center = 280;
-  const ringRadius = 212;
+  const center = 320;
+  const ringRadius = 244;
 
   // Left (Wobbly) Wheel geometry
   const wCenter = 180;
@@ -109,7 +109,7 @@ export function RotatingWheel() {
       {/* Layer 2: Side-by-Side BEFORE (Left: Wobbly) vs. AFTER (Right: Balanced Rotating Wheel) */}
       <div className="grid gap-6 lg:grid-cols-12 items-stretch">
         {/* LEFT COLUMN: BEFORE | The Wobbly Wheel */}
-        <Card className="lg:col-span-5 border-t-4 border-t-navy-900 bg-white flex flex-col justify-between shadow-sm">
+        <Card className="lg:col-span-5 overflow-hidden border-t-4 border-t-navy-900 bg-white flex flex-col justify-between shadow-sm">
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between gap-2">
               <Badge variant="dark">BEFORE</Badge>
@@ -300,8 +300,8 @@ export function RotatingWheel() {
               onMouseLeave={() => setIsPaused(false)}
             >
               <svg
-                viewBox="0 0 560 560"
-                className="w-full h-full overflow-visible"
+                viewBox="0 0 640 640"
+                className="w-full h-full"
                 role="img"
                 aria-label="After: Balanced 10-Spoke Rotating Wheel of Communication"
               >
@@ -384,11 +384,11 @@ export function RotatingWheel() {
                             className="animate-wheel-counter-spin"
                           >
                             <rect
-                              x={-62}
-                              y={-19}
-                              width={124}
-                              height={38}
-                              rx={19}
+                              x={-61}
+                              y={-18}
+                              width={122}
+                              height={36}
+                              rx={18}
                               fill={
                                 isActive
                                   ? "#2B6495"
@@ -417,7 +417,7 @@ export function RotatingWheel() {
                                     : "#0F1722"
                               }
                               style={{
-                                fontSize: "11px",
+                                fontSize: "10.5px",
                                 fontWeight: isActive || isAiPillar ? 700 : 600,
                                 fontFamily: "Inter, sans-serif",
                               }}
@@ -436,7 +436,7 @@ export function RotatingWheel() {
                   <circle cx={center} cy={center} r={82} fill="#FFFFFF" />
                   {/* Top Logo Blue Open Arc (-164 deg to -16 deg) */}
                   <path
-                    d="M 208.9 259.6 A 74 74 0 0 1 351.1 259.6"
+                    d="M 248.9 299.6 A 74 74 0 0 1 391.1 299.6"
                     fill="none"
                     stroke="#2B6495"
                     strokeWidth="10.5"
@@ -444,7 +444,7 @@ export function RotatingWheel() {
                   />
                   {/* Bottom Logo Gold Open Arc (+16 deg to +164 deg) */}
                   <path
-                    d="M 351.1 300.4 A 74 74 0 0 1 208.9 300.4"
+                    d="M 391.1 340.4 A 74 74 0 0 1 248.9 340.4"
                     fill="none"
                     stroke="#B39252"
                     strokeWidth="10.5"
@@ -590,8 +590,8 @@ export function RotatingWheel() {
                 </span>
               </div>
 
-              <div className="pt-1 flex flex-wrap items-center gap-2.5">
-                <Button size="sm" asChild>
+              <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
+                <Button size="sm" className="w-full sm:w-auto" asChild>
                   {activeSpoke.ctaRoute.startsWith("http") ? (
                     <a
                       href={activeSpoke.ctaRoute}
@@ -608,13 +608,13 @@ export function RotatingWheel() {
                     </Link>
                   )}
                 </Button>
-                <Button size="sm" variant="gold" asChild>
+                <Button size="sm" variant="gold" className="w-full sm:w-auto" asChild>
                   <Link to="/tools/media-balance">
                     <BarChart3 className="h-3.5 w-3.5" />
                     Get Your Own Balanced Wheel of Communication
                   </Link>
                 </Button>
-                <Button size="sm" variant="outline" asChild>
+                <Button size="sm" variant="outline" className="w-full sm:w-auto" asChild>
                   <Link to="/tools/automation-audit">
                     <Bot className="h-3.5 w-3.5 text-navy" />
                     Try Free Automation Audit
@@ -624,6 +624,7 @@ export function RotatingWheel() {
                   type="button"
                   size="sm"
                   variant="outline"
+                  className="w-full sm:w-auto"
                   onClick={() =>
                     openConversation({
                       defaultTab: "book",
@@ -641,6 +642,7 @@ export function RotatingWheel() {
                   type="button"
                   size="sm"
                   variant="outline"
+                  className="w-full sm:w-auto"
                   onClick={() =>
                     openConversation({
                       defaultTab: "whatsapp",
