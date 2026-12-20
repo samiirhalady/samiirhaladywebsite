@@ -1,4 +1,9 @@
 import nodemailer from "nodemailer";
+import {
+  checkForSpam,
+  getCorsOrigin,
+  isValidEmail,
+} from "./_spamGuard";
 
 /**
  * Unified lead router for all forms, async 2-min reviews,
@@ -15,6 +20,8 @@ interface LeadPayload {
   sourcePath?: string;
   utm?: Record<string, string>;
   metadata?: Record<string, unknown>;
+  honeypot?: string;
+  formLoadedAt?: number;
 }
 
 interface EnrichedLead {
@@ -220,13 +227,17 @@ function buildUserConfirmationHtml(lead: EnrichedLead, formLabel: string): strin
 
 export async function handler(event: {
   httpMethod: string;
+  headers?: Record<string, string | undefined>;
   body: string | null;
 }) {
+  const reqHeaders = event.headers || {};
+  const corsOrigin = getCorsOrigin(reqHeaders);
+
   if (event.httpMethod === "OPTIONS") {
     return {
       statusCode: 204,
       headers: {
-        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Origin": corsOrigin,
         "Access-Control-Allow-Methods": "POST, OPTIONS",
         "Access-Control-Allow-Headers": "Content-Type",
       },
@@ -251,10 +262,11 @@ export async function handler(event: {
     };
   }
 
-  const formType = (payload.formType || "general_inquiry").trim();
+  const formType = (payload.formType || "").trim();
   const name = (payload.name || "").trim();
   const email = (payload.email || "").trim();
   const whatsapp = (payload.whatsapp || "").trim();
+  const message = (payload.message || "").trim();
 
   if (!name || (formType !== "whatsapp_smart_gate" && !email && !whatsapp)) {
     return {
@@ -263,6 +275,43 @@ export async function handler(event: {
         ok: false,
         error:
           "Name and at least one contact method (email or WhatsApp) are required.",
+      }),
+    };
+  }
+
+  // Run multi-layer anti-spam check BEFORE any email or Google Sheet write
+  const spamCheck = checkForSpam({
+    headers: reqHeaders,
+    formType,
+    name,
+    email,
+    whatsapp,
+    message,
+    honeypot: payload.honeypot,
+    formLoadedAt: payload.formLoadedAt,
+    skipTimingCheck: formType === "solopreneur_wheel_spin_update",
+  });
+
+  if (spamCheck.blocked) {
+    console.warn("SPAM_LEAD_BLOCKED", {
+      reason: spamCheck.reason,
+      formType,
+      sourcePath: payload.sourcePath || "/",
+    });
+    // Return silent 200 OK so bots do not learn which rule caught them
+    return {
+      statusCode: 200,
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": corsOrigin,
+      },
+      body: JSON.stringify({
+        ok: true,
+        leadId: `SH-${Date.now().toString(36).toUpperCase()}`,
+        filtered: true,
+        forwarded: false,
+        adminNotified: false,
+        userConfirmed: false,
       }),
     };
   }
@@ -276,7 +325,7 @@ export async function handler(event: {
     email,
     whatsapp,
     website: (payload.website || "").trim(),
-    message: (payload.message || "").trim(),
+    message,
     sourcePath: payload.sourcePath || "/",
     utm: payload.utm || {},
     metadata: payload.metadata || {},
@@ -321,7 +370,7 @@ export async function handler(event: {
       });
       adminNotified = true;
 
-      if (email && email.includes("@")) {
+      if (email && isValidEmail(email)) {
         await transporter.sendMail({
           from: fromAddress,
           to: email,
@@ -355,7 +404,10 @@ export async function handler(event: {
 
   return {
     statusCode: 200,
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": corsOrigin,
+    },
     body: JSON.stringify({
       ok: true,
       leadId,

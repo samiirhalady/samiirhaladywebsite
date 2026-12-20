@@ -72,6 +72,8 @@ export function ConversationDialog() {
   >("ReviewMitra");
   const [waGoal, setWaGoal] = useState("");
   const [waUnlockedUrl, setWaUnlockedUrl] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const [formLoadedAt, setFormLoadedAt] = useState(() => Date.now());
 
   useEffect(() => {
     if (isOpen) {
@@ -79,6 +81,8 @@ export function ConversationDialog() {
       setSelectedTidyCal(options.tidycalKey ?? "generalInquiry");
       setSubmittedLeadId(null);
       setWaUnlockedUrl(null);
+      setHoneypot("");
+      setFormLoadedAt(Date.now());
       setWaGoal(
         options.whatsappPrefill || getContextualWhatsAppMessage(location.pathname)
       );
@@ -141,6 +145,8 @@ export function ConversationDialog() {
         product: waIntent === "product" ? waProduct : undefined,
         contextTitle: options.contextTitle || "General Site",
       },
+      honeypot,
+      formLoadedAt,
     });
 
     const url = buildWhatsAppUrl(composedMessage);
@@ -172,6 +178,8 @@ export function ConversationDialog() {
       metadata: {
         contextTitle: options.contextTitle || "General Site",
       },
+      honeypot,
+      formLoadedAt,
     });
     setSubmitting(false);
 
@@ -298,6 +306,18 @@ export function ConversationDialog() {
               </div>
             ) : (
               <form onSubmit={handleAsyncReviewSubmit} className="space-y-4">
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="async-company-url">Company Website URL</label>
+                  <input
+                    id="async-company-url"
+                    name="company_website_url"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
                 <div className="rounded-lg bg-gold-50 border border-gold-200 p-3 text-xs text-slate-700">
                   Not ready for a live meeting yet? Share your email, website,
                   or main bottleneck and Samiir will email you a personal
@@ -518,6 +538,18 @@ export function ConversationDialog() {
                   onSubmit={handleWhatsAppGateSubmit}
                   className="rounded-xl border border-slate-200 bg-white p-4 space-y-3"
                 >
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="wa-company-url">Company Website URL</label>
+                    <input
+                      id="wa-company-url"
+                      name="company_website_url"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </div>
                   {waIntent === "product" && (
                     <div className="space-y-1.5">
                       <Label>Which Product Are You Asking About?</Label>

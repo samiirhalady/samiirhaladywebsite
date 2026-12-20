@@ -28,6 +28,8 @@ export function ContactPage() {
   const [whatsapp, setWhatsapp] = useState("");
   const [interest, setInterest] = useState("gps-for-growth");
   const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [formLoadedAt] = useState(() => Date.now());
   const [submitting, setSubmitting] = useState(false);
   const [sentRef, setSentRef] = useState<string | null>(null);
 
@@ -47,6 +49,8 @@ export function ContactPage() {
       message: message.trim(),
       sourcePath: "/contact",
       metadata: { interest },
+      honeypot,
+      formLoadedAt,
     });
     setSubmitting(false);
 
@@ -151,6 +155,18 @@ export function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="c-company-url">Company Website URL</label>
+                    <input
+                      id="c-company-url"
+                      name="company_website_url"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="c-name">Full Name *</Label>
                     <Input

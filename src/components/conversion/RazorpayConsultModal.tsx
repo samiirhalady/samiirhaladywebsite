@@ -61,6 +61,8 @@ export function RazorpayConsultModal({
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [topic, setTopic] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [formLoadedAt, setFormLoadedAt] = useState(() => Date.now());
   const [loading, setLoading] = useState(false);
   const [unlockedBooking, setUnlockedBooking] = useState(false);
   const [redirectedToRazorpay, setRedirectedToRazorpay] = useState(false);
@@ -76,6 +78,9 @@ export function RazorpayConsultModal({
   function handleDialogOpenChange(nextOpen: boolean) {
     if (!nextOpen) {
       setRedirectedToRazorpay(false);
+    } else {
+      setHoneypot("");
+      setFormLoadedAt(Date.now());
     }
     onOpenChange(nextOpen);
   }
@@ -104,6 +109,8 @@ export function RazorpayConsultModal({
           : "Checkout Initiated",
         razorpayUrl: livePaymentLinkUrl || undefined,
       },
+      honeypot,
+      formLoadedAt,
     });
 
     if (livePaymentLinkUrl) {
@@ -294,6 +301,18 @@ export function RazorpayConsultModal({
           </div>
         ) : (
           <form onSubmit={handleStartCheckout} className="space-y-4">
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="rzp-company-url">Company Website URL</label>
+              <input
+                id="rzp-company-url"
+                name="company_website_url"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="rzp-name">Full Name *</Label>

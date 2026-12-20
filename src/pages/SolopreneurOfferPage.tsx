@@ -63,6 +63,8 @@ export function SolopreneurOfferPage() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [network, setNetwork] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [formLoadedAt] = useState(() => Date.now());
   const [submitting, setSubmitting] = useState(false);
   const [unlockedLeadId, setUnlockedLeadId] = useState<string | null>(null);
 
@@ -130,6 +132,8 @@ export function SolopreneurOfferPage() {
         timeline,
         network,
       },
+      honeypot,
+      formLoadedAt,
     });
     setUnlockedLeadId(res.leadId);
     setSubmitting(false);
@@ -524,6 +528,18 @@ export function SolopreneurOfferPage() {
             </CardHeader>
             <CardContent>
               <form onSubmit={handleUnlockSubmit} className="space-y-4">
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="solo-company-url">Company Website URL</label>
+                  <input
+                    id="solo-company-url"
+                    name="company_website_url"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
                     <Label htmlFor="solo-name">Full Name *</Label>

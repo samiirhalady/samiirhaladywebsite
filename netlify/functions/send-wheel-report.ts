@@ -1,4 +1,9 @@
 import nodemailer from "nodemailer";
+import {
+  checkForSpam,
+  getCorsOrigin,
+  isValidEmail,
+} from "./_spamGuard";
 
 interface ReportSpoke {
   id: string;
@@ -30,6 +35,8 @@ interface WheelReportPayload {
   themeStatusLabel?: string;
   spokes?: ReportSpoke[];
   topPriorities?: ReportPriorityMove[];
+  honeypot?: string;
+  formLoadedAt?: number;
 }
 
 const SPOKE_COLORS: Record<string, string> = {
@@ -306,13 +313,17 @@ function buildGraphicalEmailHtml(payload: Required<WheelReportPayload>): string 
 
 export async function handler(event: {
   httpMethod: string;
+  headers?: Record<string, string | undefined>;
   body: string | null;
 }) {
+  const reqHeaders = event.headers || {};
+  const corsOrigin = getCorsOrigin(reqHeaders);
+
   if (event.httpMethod === "OPTIONS") {
     return {
       statusCode: 204,
       headers: {
-        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Origin": corsOrigin,
         "Access-Control-Allow-Methods": "POST, OPTIONS",
         "Access-Control-Allow-Headers": "Content-Type",
       },
@@ -341,13 +352,38 @@ export async function handler(event: {
   const recipientName = (raw.recipientName || "Founder").trim();
   const spokes = Array.isArray(raw.spokes) ? raw.spokes : [];
 
-  if (!recipientEmail || !recipientEmail.includes("@") || spokes.length === 0) {
+  if (!isValidEmail(recipientEmail) || spokes.length === 0) {
     return {
       statusCode: 400,
       body: JSON.stringify({
         ok: false,
-        error: "Valid recipientEmail and 10-spoke results are required.",
+        error: "Valid non-disposable recipientEmail and 10-spoke results are required.",
       }),
+    };
+  }
+
+  // Block bots from abusing your Gmail SMTP to send wheel reports
+  const spamCheck = checkForSpam({
+    headers: reqHeaders,
+    formType: "iconic_wheel_10_spoke_diagnostic",
+    name: recipientName,
+    email: recipientEmail,
+    whatsapp: "",
+    message: "",
+    honeypot: raw.honeypot,
+    formLoadedAt: raw.formLoadedAt,
+    skipTimingCheck: !raw.formLoadedAt,
+  });
+
+  if (spamCheck.blocked) {
+    console.warn("SPAM_WHEEL_REPORT_BLOCKED", { reason: spamCheck.reason });
+    return {
+      statusCode: 200,
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": corsOrigin,
+      },
+      body: JSON.stringify({ ok: true, sent: false, filtered: true }),
     };
   }
 

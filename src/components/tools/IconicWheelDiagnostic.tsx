@@ -161,6 +161,8 @@ export function IconicWheelDiagnostic() {
   const [email, setEmail] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [formLoadedAt] = useState(() => Date.now());
   const [submitting, setSubmitting] = useState(false);
   const [emailStatus, setEmailStatus] = useState<EmailStatus>("idle");
 
@@ -249,6 +251,8 @@ export function IconicWheelDiagnostic() {
           themeStatusLabel: result.themeStatusLabel,
           spokes: result.spokes,
           topPriorities: result.topPriorities,
+          honeypot,
+          formLoadedAt,
         }),
       });
       if (res.ok) {
@@ -332,6 +336,8 @@ export function IconicWheelDiagnostic() {
           wheelStatus: result.wheelStatus,
           ratings: completeRatings,
         },
+        honeypot,
+        formLoadedAt,
       }),
       sendReportEmail(cleanName, cleanEmail, cleanBusiness, false),
     ]);
@@ -737,6 +743,18 @@ export function IconicWheelDiagnostic() {
           </CardHeader>
           <CardContent>
             <form onSubmit={handleUnlockReport} className="space-y-4">
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="diag-company-url">Company Website URL</label>
+                <input
+                  id="diag-company-url"
+                  name="company_website_url"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="diag-name">Your Name *</Label>
