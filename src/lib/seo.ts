@@ -109,6 +109,12 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       "Private live-session prompt generator for masterclass participants.",
     noindex: true,
   },
+  "/masterclasses/lead-page-masterclass/invite": {
+    title: "Build Your Customised Lead Magnet LIVE | Connections by Vyapar Wisdom",
+    description:
+      "Hands-on 90-minute AI masterclass on Tuesday, January 5, 2027 (4:00 PM to 5:30 PM IST). Reserve your seat via TagMango.",
+    noindex: true,
+  },
   "/networking-1-to-1": {
     title: "Book a 1-to-1 Business Networking Meeting | Samiir Halady",
     description:

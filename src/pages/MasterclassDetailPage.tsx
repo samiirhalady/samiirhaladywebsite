@@ -17,10 +17,12 @@ import { Card, CardContent } from "@/components/ui/card";
 
 interface MasterclassDetailPageProps {
   forcedSlug?: string;
+  standalone?: boolean;
 }
 
 export function MasterclassDetailPage({
   forcedSlug,
+  standalone = false,
 }: MasterclassDetailPageProps) {
   const params = useParams<{ slug: string }>();
   const slug = forcedSlug || params.slug;
@@ -54,13 +56,15 @@ export function MasterclassDetailPage({
       {/* Co-Branded Masterclass Hero */}
       <section className="border-b border-slate-200 bg-gradient-to-br from-white via-white to-navy-50/60 py-10 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
-          <Breadcrumbs
-            items={[
-              { label: "Home", to: "/" },
-              { label: "Masterclasses", to: "/masterclasses" },
-              { label: mc.title },
-            ]}
-          />
+          {!standalone && (
+            <Breadcrumbs
+              items={[
+                { label: "Home", to: "/" },
+                { label: "Masterclasses", to: "/masterclasses" },
+                { label: mc.title },
+              ]}
+            />
+          )}
 
           {/* Official Co-Branded Logo Bar */}
           <Card className="bg-white border border-slate-200 shadow-xs w-fit max-w-full">

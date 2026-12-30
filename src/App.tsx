@@ -109,6 +109,10 @@ export function App() {
               element={<MasterclassDetailPage />}
             />
             <Route
+              path="/masterclasses/:slug/invite"
+              element={<MasterclassDetailPage standalone />}
+            />
+            <Route
               path="/masterclasses/:slug/prompt-builder"
               element={<MasterclassPromptPage />}
             />

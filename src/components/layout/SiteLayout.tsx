@@ -34,7 +34,10 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
   const searchParams = new URLSearchParams(location.search);
   const isAdsFocusMode = searchParams.get("ads") === "1";
-  const isStandaloneWorkshopMode = location.pathname.endsWith("/prompt-builder");
+  const normalizedPath = location.pathname.replace(/\/+$/, "");
+  const isStandaloneWorkshopMode =
+    normalizedPath.endsWith("/prompt-builder") ||
+    normalizedPath.endsWith("/invite");
 
   if (isStandaloneWorkshopMode) {
     return (
