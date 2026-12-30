@@ -103,6 +103,12 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     description:
       "Hands-on 90-minute AI masterclass on Tuesday, January 5, 2027 (4:00 PM to 5:30 PM IST). Build your own Landing Page and Lead Magnet live with Google Antigravity.",
   },
+  "/masterclasses/lead-page-masterclass/prompt-builder": {
+    title: "Live Masterclass Prompt Builder | Samiir Halady",
+    description:
+      "Private live-session prompt generator for masterclass participants.",
+    noindex: true,
+  },
   "/networking-1-to-1": {
     title: "Book a 1-to-1 Business Networking Meeting | Samiir Halady",
     description:

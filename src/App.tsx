@@ -24,6 +24,7 @@ import { ContactPage } from "@/pages/ContactPage";
 import { PaymentsPage } from "@/pages/PaymentsPage";
 import { MasterclassesHubPage } from "@/pages/MasterclassesHubPage";
 import { MasterclassDetailPage } from "@/pages/MasterclassDetailPage";
+import { MasterclassPromptPage } from "@/pages/MasterclassPromptPage";
 
 function RouteEffects() {
   const { pathname, search } = useLocation();
@@ -106,6 +107,10 @@ export function App() {
             <Route
               path="/masterclasses/:slug"
               element={<MasterclassDetailPage />}
+            />
+            <Route
+              path="/masterclasses/:slug/prompt-builder"
+              element={<MasterclassPromptPage />}
             />
 
             {/* Networking 1-to-1, Payments, About, Contact */}

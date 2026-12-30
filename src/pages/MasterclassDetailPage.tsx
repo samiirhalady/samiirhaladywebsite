@@ -1,13 +1,11 @@
 import { Link, useParams } from "react-router-dom";
 import {
-  ArrowDown,
   Calendar,
   CheckCircle2,
   ClipboardCheck,
   Clock,
   ExternalLink,
   Laptop,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { getMasterclassBySlug } from "@/lib/content";
@@ -16,7 +14,6 @@ import { Badge } from "@/components/ui/badge";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { PromptBuilderForm } from "@/components/masterclass/PromptBuilderForm";
 
 interface MasterclassDetailPageProps {
   forcedSlug?: string;
@@ -139,25 +136,22 @@ export function MasterclassDetailPage({
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-3">
-                {mc.enablePromptBuilder && (
+                {mc.registrationUrl ? (
                   <Button size="lg" asChild>
-                    <a href="#prompt-builder">
-                      <Sparkles className="h-4 w-4" />
-                      Step 1: Get Your Custom AI Prompt
-                      <ArrowDown className="h-4 w-4" />
-                    </a>
-                  </Button>
-                )}
-
-                {mc.registrationUrl && (
-                  <Button size="lg" variant="gold" asChild>
                     <a
                       href={mc.registrationUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {mc.registrationLabel || "Register Now"}
+                      {mc.registrationLabel || "Reserve My Seat"}
                       <ExternalLink className="h-4 w-4" />
+                    </a>
+                  </Button>
+                ) : (
+                  <Button size="lg" asChild>
+                    <a href="#prep-checklist">
+                      <Calendar className="h-4 w-4" />
+                      Reserve My Seat
                     </a>
                   </Button>
                 )}
@@ -382,37 +376,6 @@ export function MasterclassDetailPage({
           </div>
         </div>
       </section>
-
-      {/* Integrated Pre-Workshop Prompt Builder Form */}
-      {mc.enablePromptBuilder && (
-        <section
-          id="prompt-builder"
-          className="py-12 sm:py-16 bg-slate-50 border-b border-slate-200 scroll-mt-20"
-        >
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
-            <div className="space-y-2">
-              <Badge variant="default">Pre-Workshop Step</Badge>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy">
-                Get Your Personalized{" "}
-                <span className="text-gold">Google Antigravity Prompt</span>
-              </h2>
-              <AscendingRedBrush size="md" />
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Fill in your business details below before the session. We will
-                immediately generate your custom prompt and email it to you from{" "}
-                <strong>samiir@samiirhalady.com</strong> so you are ready to
-                paste and build live during the masterclass.
-              </p>
-            </div>
-
-            <PromptBuilderForm
-              masterclassSlug={mc.slug}
-              masterclassTitle={mc.title}
-              partnerName={mc.partnerName}
-            />
-          </div>
-        </section>
-      )}
     </div>
   );
 }
