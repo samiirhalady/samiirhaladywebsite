@@ -99,7 +99,7 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       "Hands-on Marketing & AI masterclasses run jointly with business networks and institutes. Leave every live session with a working digital asset.",
   },
   "/masterclasses/lead-page-masterclass": {
-    title: "Build Your 1-Page Lead Machine Live | With Connections by Vyapar Wisdom",
+    title: "Build Your Customised Lead Magnet LIVE | With Connections by Vyapar Wisdom",
     description:
       "Hands-on 90-minute AI masterclass on Tuesday, January 5, 2027 (4:00 PM to 5:30 PM IST). Build your own Landing Page and Lead Magnet live with Google Antigravity.",
   },
