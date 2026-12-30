@@ -17,7 +17,6 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { PromptBuilderForm } from "@/components/masterclass/PromptBuilderForm";
-import { EndToEndConversationBand } from "@/components/conversion/EndToEndConversationBand";
 
 interface MasterclassDetailPageProps {
   forcedSlug?: string;
@@ -69,17 +68,17 @@ export function MasterclassDetailPage({
           {/* Official Co-Branded Logo Bar */}
           <Card className="bg-white border border-slate-200 shadow-xs w-fit max-w-full">
             <CardContent className="p-4 sm:px-6 sm:py-4 flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-3">
                 <img
                   src="/images/samiir-logo.jpg"
                   alt="Samiir Halady | From Known to Icon"
-                  className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-contain bg-white border border-slate-200 p-0.5 shrink-0"
+                  className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-contain bg-white border border-slate-200 p-0.5 shrink-0"
                 />
                 <div className="leading-tight">
-                  <div className="font-heading text-sm font-extrabold text-navy">
+                  <div className="font-heading text-sm sm:text-base font-extrabold text-navy">
                     SAMIIR HALADY
                   </div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-gold-700">
+                  <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-700">
                     Marketing &amp; AI Solutions
                   </div>
                 </div>
@@ -87,14 +86,14 @@ export function MasterclassDetailPage({
 
               {mc.partnerLogo && (
                 <>
-                  <div className="text-lg font-bold text-slate-300 select-none">
+                  <div className="text-xl font-bold text-slate-300 select-none">
                     ×
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center">
                     <img
                       src={mc.partnerLogo}
                       alt={mc.partnerName || "Partner Logo"}
-                      className="h-12 sm:h-14 w-auto max-w-[200px] object-contain shrink-0"
+                      className="h-14 sm:h-16 w-auto max-w-[260px] sm:max-w-[300px] object-contain shrink-0"
                     />
                   </div>
                 </>
@@ -372,13 +371,6 @@ export function MasterclassDetailPage({
           </div>
         </section>
       )}
-
-      <EndToEndConversationBand
-        title="Questions Before the Masterclass?"
-        subtitle="Need help installing Google Antigravity or want a custom corporate workshop for your team? Reach out directly below."
-        contextTitle={mc.title}
-        tidycalKey="generalInquiry"
-      />
     </div>
   );
 }

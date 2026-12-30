@@ -203,14 +203,20 @@ function buildUserConfirmationHtml(lead: EnrichedLead, formLabel: string): strin
                     </td>
                   </tr>
                 </table>
-                <p style="margin:0 0 18px 0;">
+                ${
+                  lead.formType !== "masterclass_prompt_builder"
+                    ? `<p style="margin:0 0 18px 0;">
                   Prefer to lock a time on my calendar directly? Book a complimentary 30-minute Discovery Call below:
                 </p>
                 <div style="text-align:center;margin:18px 0;">
                   <a href="https://tidycal.com/samiir/generalinquiry" style="display:inline-block;padding:12px 22px;background-color:#2B6495;color:#FFFFFF;font-size:14px;font-weight:bold;text-decoration:none;border-radius:8px;">
                     Book Free 30-Min Discovery Call
                   </a>
-                </div>
+                </div>`
+                    : `<p style="margin:0 0 12px 0;">
+                  Keep your free <strong>Google Antigravity</strong> app installed, create an empty <strong>MyWebsite</strong> folder on your Desktop, and check this inbox right as the live masterclass starts.
+                </p>`
+                }
                 <p style="margin:18px 0 0 0;font-size:13px;color:#475569;">
                   Warm regards,<br />
                   <strong style="color:#2B6495;">Samiir Halady</strong><br />

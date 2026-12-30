@@ -19,7 +19,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { EndToEndConversationBand } from "@/components/conversion/EndToEndConversationBand";
 
 export function MasterclassesHubPage() {
   const upcoming = masterclasses.filter((m) => m.status === "upcoming");
@@ -86,21 +85,21 @@ export function MasterclassesHubPage() {
                   <CardHeader className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-4">
                       {/* Co-Brand Logo Lockup */}
-                      <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-4">
                         <img
                           src="/images/samiir-logo.jpg"
                           alt="Samiir Halady"
-                          className="h-12 w-12 rounded-full object-contain bg-white border border-slate-200 p-0.5 shrink-0"
+                          className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-contain bg-white border border-slate-200 p-0.5 shrink-0"
                         />
                         {mc.partnerLogo && (
                           <>
-                            <span className="text-sm font-bold text-slate-400">
+                            <span className="text-lg font-bold text-slate-300 select-none">
                               ×
                             </span>
                             <img
                               src={mc.partnerLogo}
                               alt={mc.partnerName || "Partner Logo"}
-                              className="h-12 w-auto max-w-[180px] rounded-lg object-contain bg-white border border-slate-200 px-2.5 py-1 shrink-0"
+                              className="h-12 sm:h-16 w-auto max-w-[240px] sm:max-w-[280px] object-contain bg-white shrink-0"
                             />
                           </>
                         )}
@@ -217,13 +216,6 @@ export function MasterclassesHubPage() {
           </div>
         </section>
       )}
-
-      <EndToEndConversationBand
-        title="Want a Co-Branded Masterclass for Your Network or Institute?"
-        subtitle="I partner with business networks, associations, and educational institutes to run hands-on Marketing & AI masterclasses tailored to your audience."
-        contextTitle="Masterclasses Hub"
-        tidycalKey="generalInquiry"
-      />
     </div>
   );
 }
