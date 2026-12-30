@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import {
-  Check,
   CheckCircle2,
-  Copy,
   FileText,
   Loader2,
   Mail,
@@ -200,8 +198,6 @@ export function PromptBuilderForm({
 
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
-  const [generatedPrompt, setGeneratedPrompt] = useState<string>("");
-  const [copied, setCopied] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -271,73 +267,55 @@ export function PromptBuilderForm({
     setSubmitting(false);
 
     if (res.ok) {
-      setGeneratedPrompt(prompt);
       setSubmittedRef(res.leadId);
       toast.success(
-        "Your personalized Google Antigravity prompt is ready and has been emailed to you!"
+        "Details saved! Your custom prompt will be emailed right when the live masterclass starts."
       );
     }
   }
 
-  async function handleCopy() {
-    try {
-      await navigator.clipboard.writeText(generatedPrompt);
-      setCopied(true);
-      toast.success("Prompt copied! Paste it into Google Antigravity.");
-      window.setTimeout(() => setCopied(false), 2500);
-    } catch {
-      toast.error("Could not copy automatically. Please select and copy the text.");
-    }
-  }
-
-  if (submittedRef && generatedPrompt) {
+  if (submittedRef) {
     return (
       <Card className="border-t-4 border-t-navy bg-white shadow-sm">
         <CardHeader className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="default">Ready for Google Antigravity</Badge>
+            <Badge variant="default">Prompt Reserved</Badge>
             <Badge variant="goldSolid" className="tabular-nums">
               Ref: {submittedRef}
             </Badge>
           </div>
           <CardTitle className="text-2xl text-navy flex items-center gap-2">
             <CheckCircle2 className="h-6 w-6 text-navy shrink-0" />
-            Your Custom Master Prompt Is Ready!
+            You Are All Set for the Live Masterclass!
           </CardTitle>
-          <CardDescription className="text-slate-600">
-            We have emailed a copy to <strong>{email}</strong> from{" "}
-            <strong>samiir@samiirhalady.com</strong>. You can also copy it
-            directly right here before the session starts.
+          <CardDescription className="text-slate-600 leading-relaxed">
+            Your business details and custom Google Antigravity prompt have been
+            safely queued for <strong>{email}</strong>. Samiir will release the
+            prompt by email from <strong>samiir@samiirhalady.com</strong> right
+            when the live session starts so everyone builds together step by
+            step.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-gold-700 inline-flex items-center gap-1.5">
+          <div className="rounded-lg border border-navy-200 bg-navy-50/70 p-4 text-sm text-navy-900 space-y-1.5">
+            <div className="font-bold text-navy flex items-center gap-1.5">
               <Mail className="h-4 w-4" />
-              Copy &amp; Paste Into Your Free Google Antigravity Account
-            </span>
-            <Button size="sm" onClick={handleCopy}>
-              {copied ? (
-                <Check className="h-4 w-4" />
-              ) : (
-                <Copy className="h-4 w-4" />
-              )}
-              {copied ? "Copied!" : "Copy Prompt"}
-            </Button>
+              Before the Session Starts
+            </div>
+            <p className="text-slate-700 leading-relaxed">
+              Keep your free <strong>Google Antigravity</strong> app installed,
+              create an empty <strong>MyWebsite</strong> folder on your Desktop
+              (drop in <strong>logo.png</strong> and <strong>hero.jpg</strong>{" "}
+              if handy), and keep your email inbox open during the call.
+            </p>
           </div>
-          <pre className="max-h-[420px] overflow-y-auto rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-navy-900 whitespace-pre-wrap break-words font-mono">
-            {generatedPrompt}
-          </pre>
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap gap-3 pt-1">
             <Button
               type="button"
               variant="outline"
-              onClick={() => {
-                setSubmittedRef(null);
-                setGeneratedPrompt("");
-              }}
+              onClick={() => setSubmittedRef(null)}
             >
-              Edit Details &amp; Regenerate
+              Update My Submitted Details
             </Button>
           </div>
         </CardContent>
@@ -697,9 +675,9 @@ export function PromptBuilderForm({
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-navy-200 bg-navy-50/70 p-4 sm:p-5">
         <p className="text-xs sm:text-sm text-navy-900">
-          Your custom <strong>Google Antigravity</strong> prompt will appear
-          immediately on screen <strong>and</strong> be emailed to you from{" "}
-          <strong>samiir@samiirhalady.com</strong>.
+          Your custom <strong>Google Antigravity</strong> prompt will be saved
+          and emailed to you from <strong>samiir@samiirhalady.com</strong> right
+          when the live masterclass starts.
         </p>
         <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto shrink-0">
           {submitting ? (
@@ -707,7 +685,7 @@ export function PromptBuilderForm({
           ) : (
             <Sparkles className="h-4 w-4" />
           )}
-          Email My Custom Prompt
+          Save Details &amp; Reserve My Prompt
         </Button>
       </div>
     </form>
