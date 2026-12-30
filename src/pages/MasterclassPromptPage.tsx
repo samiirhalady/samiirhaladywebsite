@@ -1,5 +1,5 @@
-import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { useParams } from "react-router-dom";
+import { Sparkles } from "lucide-react";
 import { getMasterclassBySlug } from "@/lib/content";
 import { AscendingRedBrush } from "@/components/ui/AscendingRedBrush";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +17,7 @@ export function MasterclassPromptPage() {
           Prompt Builder Not Found
         </h1>
         <Button asChild>
-          <Link to="/masterclasses">Back to Masterclasses</Link>
+          <a href="/masterclasses">Back to Masterclasses</a>
         </Button>
       </div>
     );
@@ -26,30 +26,24 @@ export function MasterclassPromptPage() {
   return (
     <div className="bg-slate-50 py-10 sm:py-14">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <img
-              src="/images/samiir-logo.jpg"
-              alt="Samiir Halady"
-              className="h-12 w-12 rounded-full object-contain bg-white border border-slate-200 p-0.5 shrink-0"
-            />
-            {mc.partnerLogo && (
-              <>
-                <span className="text-base font-bold text-slate-300">×</span>
-                <img
-                  src={mc.partnerLogo}
-                  alt={mc.partnerName || "Partner Logo"}
-                  className="h-11 sm:h-12 w-auto max-w-[210px] object-contain shrink-0"
-                />
-              </>
-            )}
-          </div>
-          <Button variant="outline" size="sm" asChild>
-            <Link to={`/masterclasses/${mc.slug}`}>
-              <ArrowLeft className="h-4 w-4" />
-              Event Details
-            </Link>
-          </Button>
+        <div className="flex flex-wrap items-center gap-3">
+          <img
+            src="/images/samiir-logo.jpg"
+            alt="Samiir Halady"
+            className="h-14 w-14 rounded-full object-contain bg-white border border-slate-200 p-0.5 shrink-0"
+          />
+          {mc.partnerLogo && (
+            <>
+              <span className="text-lg font-bold text-slate-300 select-none">
+                ×
+              </span>
+              <img
+                src={mc.partnerLogo}
+                alt={mc.partnerName || "Partner Logo"}
+                className="h-12 sm:h-14 w-auto max-w-[240px] object-contain shrink-0"
+              />
+            </>
+          )}
         </div>
 
         <div className="space-y-2">

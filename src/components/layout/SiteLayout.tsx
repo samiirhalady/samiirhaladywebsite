@@ -34,6 +34,23 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
   const searchParams = new URLSearchParams(location.search);
   const isAdsFocusMode = searchParams.get("ads") === "1";
+  const isStandaloneWorkshopMode = location.pathname.endsWith("/prompt-builder");
+
+  if (isStandaloneWorkshopMode) {
+    return (
+      <div className="min-h-screen flex flex-col bg-slate-50 text-navy-900 overflow-x-clip">
+        <div className="grid grid-cols-2 h-1.5 w-full">
+          <div className="bg-navy" />
+          <div className="bg-gold" />
+        </div>
+        <main className="flex-1">{children}</main>
+        <footer className="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
+          © {new Date().getFullYear()} {siteSettings.brandName} · Value-Addition
+          Live Masterclass Tool
+        </footer>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-navy-900 overflow-x-clip">
