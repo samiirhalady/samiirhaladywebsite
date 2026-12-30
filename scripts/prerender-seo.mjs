@@ -178,9 +178,19 @@ const ROUTES = [
   },
   {
     routePath: "/masterclasses/lead-page-masterclass",
-    title: "Build Your Customised Lead Magnet LIVE | With Connections by Vyapar Wisdom",
+    title: "Build Your Customised Lead Magnet LIVE | Connections by Vyapar Wisdom",
     description:
-      "Hands-on 90-minute AI masterclass on Tuesday, January 5, 2027 (4:00 PM to 5:30 PM IST). Build your own Landing Page and Lead Magnet live with Google Antigravity.",
+      "Hands-on 90-minute AI masterclass on Tuesday, January 5, 2027 (4:00 PM to 5:30 PM IST). Build your own customised Lead Magnet & Landing Page live with free Google Antigravity and publish on Netlify.",
+    image: `${SITE_URL}/images/masterclass-lead-magnet-og.png`,
+    h1: "Build Your Customised Lead Magnet LIVE",
+  },
+  {
+    routePath: "/masterclasses/lead-page-masterclass/invite",
+    title: "Build Your Customised Lead Magnet LIVE | Connections by Vyapar Wisdom",
+    description:
+      "Hands-on 90-minute AI masterclass on Tuesday, January 5, 2027 (4:00 PM to 5:30 PM IST). Build your own customised Lead Magnet & Landing Page live with free Google Antigravity and publish on Netlify.",
+    image: `${SITE_URL}/images/masterclass-lead-magnet-og.png`,
+    noindex: true,
     h1: "Build Your Customised Lead Magnet LIVE",
   },
   {
@@ -331,7 +341,8 @@ function renderHtmlForRoute(routeMeta) {
   const svc = routeMeta.serviceSlug ? getServiceBySlug(routeMeta.serviceSlug) : null;
   const prod = routeMeta.productSlug ? getProductBySlug(routeMeta.productSlug) : null;
   const ogImage =
-    prod && prod.logoUrl ? `${SITE_URL}${prod.logoUrl}` : DEFAULT_OG_IMAGE;
+    routeMeta.image ||
+    (prod && prod.logoUrl ? `${SITE_URL}${prod.logoUrl}` : DEFAULT_OG_IMAGE);
   const robotsValue = routeMeta.noindex ? "noindex, nofollow" : "index, follow";
   const headingText = svc
     ? svc.tagline

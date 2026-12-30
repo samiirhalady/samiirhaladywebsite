@@ -99,9 +99,10 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       "Hands-on Marketing & AI masterclasses run jointly with business networks and institutes. Leave every live session with a working digital asset.",
   },
   "/masterclasses/lead-page-masterclass": {
-    title: "Build Your Customised Lead Magnet LIVE | With Connections by Vyapar Wisdom",
+    title: "Build Your Customised Lead Magnet LIVE | Connections by Vyapar Wisdom",
     description:
-      "Hands-on 90-minute AI masterclass on Tuesday, January 5, 2027 (4:00 PM to 5:30 PM IST). Build your own Landing Page and Lead Magnet live with Google Antigravity.",
+      "Hands-on 90-minute AI masterclass on Tuesday, January 5, 2027 (4:00 PM to 5:30 PM IST). Build your own customised Lead Magnet & Landing Page live with free Google Antigravity and publish on Netlify.",
+    image: `${SITE_URL}/images/masterclass-lead-magnet-og.png`,
   },
   "/masterclasses/lead-page-masterclass/prompt-builder": {
     title: "Live Masterclass Prompt Builder | Samiir Halady",
@@ -112,7 +113,8 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   "/masterclasses/lead-page-masterclass/invite": {
     title: "Build Your Customised Lead Magnet LIVE | Connections by Vyapar Wisdom",
     description:
-      "Hands-on 90-minute AI masterclass on Tuesday, January 5, 2027 (4:00 PM to 5:30 PM IST). Reserve your seat via TagMango.",
+      "Hands-on 90-minute AI masterclass on Tuesday, January 5, 2027 (4:00 PM to 5:30 PM IST). Build your own customised Lead Magnet & Landing Page live with free Google Antigravity and publish on Netlify.",
+    image: `${SITE_URL}/images/masterclass-lead-magnet-og.png`,
     noindex: true,
   },
   "/networking-1-to-1": {
