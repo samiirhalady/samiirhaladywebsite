@@ -143,15 +143,21 @@ export function MasterclassesHubPage() {
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                     </Button>
-                    {mc.registrationUrl && (
+                    {mc.registrationUrl ? (
                       <Button size="lg" variant="gold" asChild>
                         <a
                           href={mc.registrationUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          {mc.registrationLabel || "Register Now"}
+                          {mc.registrationLabel || "Reserve My Seat"}
                         </a>
+                      </Button>
+                    ) : (
+                      <Button size="lg" variant="gold" asChild>
+                        <Link to={`/masterclasses/${mc.slug}#prep-checklist`}>
+                          {mc.registrationLabel || "Reserve My Seat"}
+                        </Link>
                       </Button>
                     )}
                   </CardFooter>
