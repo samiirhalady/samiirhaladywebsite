@@ -1,0 +1,91 @@
+{
+  "items": [
+    {
+      "slug": "lead-page-masterclass",
+      "title": "Build Your 1-Page Lead Machine Live",
+      "eyebrow": "Hands-On AI Masterclass | Zero Coding",
+      "subtitle": "Walk out with your own live Landing Page and Lead Magnet built step by step using free Google Antigravity.",
+      "status": "upcoming",
+      "partnerName": "Connections by Vyapar Wisdom",
+      "partnerLogo": "/images/connections-vyapar-wisdom-logo.jpg",
+      "dateLabel": "Tuesday, January 5, 2027",
+      "timeLabel": "4:00 PM to 5:30 PM IST (90 Minutes)",
+      "format": "Live Hands-On Masterclass",
+      "registrationUrl": "",
+      "registrationLabel": "Register via TagMango",
+      "enablePromptBuilder": true,
+      "summary": "A practical, jargon-free 90-minute workshop designed for founders, professionals, and business owners (including first-time AI users). No coding needed: arrive with your pre-built prompt from the form below and leave with a real, working 1-page landing page plus a lead magnet wired to your WhatsApp or email.",
+      "whoShouldAttend": "Founders, solo professionals, doctors, CAs, consultants, trainers, retailers, exporters, insurance advisors, and NGOs who want a clean digital front door that brings steady inquiries.",
+      "outcomes": [
+        "Your own 1-page Landing Page structured with Headline, Problem, Lead Magnet, Proof, and clear Call to Action",
+        "One tailored Lead Magnet (either an interactive self-check/quiz OR a gated checklist/guide delivered by email)",
+        "Direct WhatsApp or email inquiry button wired up so interested prospects can contact you immediately",
+        "Your personalized reusable Google Antigravity prompt emailed to you before the session starts"
+      ],
+      "prepChecklist": [
+        {
+          "title": "Install & Sign In to Free Google Antigravity (24 Hours Prior)",
+          "detail": "Download and log in using a free Google account at least one day before the session so we spend zero class time on setup."
+        },
+        {
+          "title": "Submit the Pre-Workshop Prompt Builder Form Below",
+          "detail": "You will immediately receive your custom, copy-paste Google Antigravity prompt by email from samiir@samiirhalady.com."
+        },
+        {
+          "title": "Create One Empty Folder on Your Desktop",
+          "detail": "Name it MyWebsite so Google Antigravity saves your landing page and lead magnet cleanly in one place."
+        },
+        {
+          "title": "Keep Your Brand Logo Ready (Optional)",
+          "detail": "Drop your logo file inside the MyWebsite folder and rename it logo.png."
+        },
+        {
+          "title": "Keep 1 Clean Photo Ready (Optional)",
+          "detail": "A clear headshot, clinic/store photo, or main product photo saved inside MyWebsite as hero.jpg."
+        },
+        {
+          "title": "Have Your Contact & Top 3 Offers Handy",
+          "detail": "Keep your WhatsApp number (with +91), business email or booking link, and 3 short lines describing what you offer."
+        },
+        {
+          "title": "Join From a Laptop or Desktop",
+          "detail": "Hands-on building is much smoother on a laptop or computer screen than on a mobile phone."
+        }
+      ],
+      "agenda": [
+        {
+          "time": "0 to 10 min",
+          "title": "The 5-Part Lead Page Formula",
+          "detail": "See one live finished example and why Headline + Problem + Free Lead Magnet + Proof + Single Button beats a cluttered website."
+        },
+        {
+          "time": "10 to 25 min",
+          "title": "Launch Google Antigravity & Paste Your Prompt",
+          "detail": "Open your MyWebsite folder, paste the personalized prompt emailed to you from the form below, and watch your page come alive."
+        },
+        {
+          "time": "25 to 55 min",
+          "title": "Live Build & Real-Time Help",
+          "detail": "AI generates your landing page and your interactive or gated lead magnet while Samiir troubleshoots live questions on screen."
+        },
+        {
+          "time": "55 to 75 min",
+          "title": "Polish Copy, Visuals & Inquiry Button",
+          "detail": "Add your logo, sharpen your headline, and test your WhatsApp, email, or booking link right inside your preview."
+        },
+        {
+          "time": "75 to 90 min",
+          "title": "Live Participant Showcases & Next Steps",
+          "detail": "2 to 3 volunteers share what they built live, followed by clear steps on taking your page online."
+        }
+      ],
+      "postEventStats": {
+        "participantsAttended": "",
+        "assetsBuiltLive": "",
+        "industriesRepresented": "",
+        "highlights": []
+      },
+      "sortOrder": 1
+    }
+  ]
+}

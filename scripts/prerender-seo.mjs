@@ -170,6 +170,20 @@ const ROUTES = [
     h1: "The AI Time & Profit Audit",
   },
   {
+    routePath: "/masterclasses",
+    title: "Live Marketing & AI Masterclasses | Samiir Halady",
+    description:
+      "Hands-on Marketing & AI masterclasses run jointly with business networks and institutes. Leave every live session with a working digital asset.",
+    h1: "Live Masterclasses & Partner Workshops",
+  },
+  {
+    routePath: "/masterclasses/lead-page-masterclass",
+    title: "Build Your 1-Page Lead Machine Live | With Connections by Vyapar Wisdom",
+    description:
+      "Hands-on 90-minute AI masterclass on Tuesday, January 5, 2027 (4:00 PM to 5:30 PM IST). Build your own Landing Page and Lead Magnet live with Google Antigravity.",
+    h1: "Build Your 1-Page Lead Machine Live",
+  },
+  {
     routePath: "/networking-1-to-1",
     title: "Book a 1-to-1 Business Networking Meeting | Samiir Halady",
     description:

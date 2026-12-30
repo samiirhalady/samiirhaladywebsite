@@ -45,6 +45,7 @@ const FORM_LABELS: Record<string, string> = {
   paid_consulting_intent: "Paid 1-on-1 Consulting",
   iconic_wheel_10_spoke_diagnostic: "10-Spoke Iconic Wheel Diagnostic",
   whatsapp_smart_gate: "WhatsApp Smart Gate",
+  masterclass_prompt_builder: "Masterclass Prompt Builder",
 };
 
 function escapeHtml(value: unknown): string {
@@ -158,6 +159,30 @@ function buildUserConfirmationHtml(lead: EnrichedLead, formLabel: string): strin
       "Thank you for initiating a 1-on-1 Strategic Consulting session. Once checkout is complete, you can pick your preferred slot directly on the calendar.";
   }
 
+  const generatedPrompt =
+    lead.formType === "masterclass_prompt_builder" &&
+    typeof lead.metadata?.generatedPrompt === "string"
+      ? lead.metadata.generatedPrompt
+      : "";
+
+  const promptSectionHtml = generatedPrompt
+    ? `
+      <div style="margin:20px 0 12px 0;padding:14px 16px;background-color:#EEF5FB;border:1px solid #C6DCEF;border-left:4px solid #2B6495;border-radius:8px;">
+        <div style="font-size:12px;font-weight:bold;text-transform:uppercase;color:#2B6495;letter-spacing:0.6px;margin-bottom:6px;">
+          Your Ready-to-Paste Google Antigravity Prompt
+        </div>
+        <p style="margin:0 0 10px 0;font-size:13px;color:#334155;">
+          Open your empty <strong>MyWebsite</strong> folder inside Google Antigravity, drop in your logo as <strong>logo.png</strong> (optional), then copy and paste the entire box below and press Enter.
+        </p>
+        <pre style="margin:0;padding:14px;background-color:#FFFFFF;border:1px solid #CBD5E1;border-radius:6px;font-family:Consolas,Menlo,Monaco,monospace;font-size:12px;line-height:1.55;color:#0F1722;white-space:pre-wrap;word-break:break-word;">${escapeHtml(generatedPrompt)}</pre>
+      </div>`
+    : "";
+
+  if (lead.formType === "masterclass_prompt_builder") {
+    expectationText =
+      "You are all set for the live hands-on Masterclass. Keep this email open during the session so you can paste your personalized prompt straight into Google Antigravity and build your 1-page Landing Page + Lead Magnet live.";
+  }
+
   return `<!doctype html>
 <html>
   <body style="margin:0;padding:0;background-color:#F1F5F9;font-family:Arial,Helvetica,sans-serif;color:#0F1722;">
@@ -189,6 +214,7 @@ function buildUserConfirmationHtml(lead: EnrichedLead, formLabel: string): strin
               <td style="padding:24px 26px;font-size:14px;color:#334155;line-height:1.6;">
                 <p style="margin:0 0 12px 0;">Hi <strong>${safeName}</strong>,</p>
                 <p style="margin:0 0 14px 0;">${expectationText}</p>
+                ${promptSectionHtml}
                 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #B39252;border-radius:6px;margin:16px 0;">
                   <tr>
                     <td style="padding:12px 14px;font-size:13px;">
@@ -371,11 +397,15 @@ export async function handler(event: {
       adminNotified = true;
 
       if (email && isValidEmail(email)) {
+        const userSubject =
+          formType === "masterclass_prompt_builder"
+            ? `Your Google Antigravity Prompt (${leadId}) | Masterclass`
+            : `Received: ${formLabel} (${leadId}) | Samiir Halady`;
         await transporter.sendMail({
           from: fromAddress,
           to: email,
           replyTo: "samiir@samiirhalady.com",
-          subject: `Received: ${formLabel} (${leadId}) | Samiir Halady`,
+          subject: userSubject,
           html: buildUserConfirmationHtml(enrichedLead, formLabel),
         });
         userConfirmed = true;

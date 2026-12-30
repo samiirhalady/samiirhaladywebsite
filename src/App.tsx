@@ -22,6 +22,8 @@ import { NetworkingOneToOnePage } from "@/pages/NetworkingOneToOnePage";
 import { AboutPage } from "@/pages/AboutPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { PaymentsPage } from "@/pages/PaymentsPage";
+import { MasterclassesHubPage } from "@/pages/MasterclassesHubPage";
+import { MasterclassDetailPage } from "@/pages/MasterclassDetailPage";
 
 function RouteEffects() {
   const { pathname, search } = useLocation();
@@ -97,6 +99,13 @@ export function App() {
             <Route
               path="/tools/automation-audit"
               element={<ToolWrapperPage tool="automation-audit" />}
+            />
+
+            {/* Masterclasses & Co-Branded Partner Workshops */}
+            <Route path="/masterclasses" element={<MasterclassesHubPage />} />
+            <Route
+              path="/masterclasses/:slug"
+              element={<MasterclassDetailPage />}
             />
 
             {/* Networking 1-to-1, Payments, About, Contact */}

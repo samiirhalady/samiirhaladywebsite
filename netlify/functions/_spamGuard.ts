@@ -14,6 +14,7 @@ export const ALLOWED_FORM_TYPES = new Set([
   "paid_consulting_intent",
   "iconic_wheel_10_spoke_diagnostic",
   "whatsapp_smart_gate",
+  "masterclass_prompt_builder",
 ]);
 
 const ALLOWED_ORIGINS = new Set([

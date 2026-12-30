@@ -13,6 +13,7 @@ var TAB_BY_FORM_TYPE = {
   contact_page: "Contact Inquiries",
   paid_consulting_intent: "Paid Consulting",
   whatsapp_smart_gate: "WhatsApp Smart Gate",
+  masterclass_prompt_builder: "Masterclass Prompts",
 };
 
 var SOLOPRENEUR_HEADERS = [

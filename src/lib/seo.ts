@@ -93,6 +93,16 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     description:
       "Identify which repetitive daily tasks in sales, customer service, and operations can be automated first with AI and estimate annual hours and money saved.",
   },
+  "/masterclasses": {
+    title: "Live Marketing & AI Masterclasses | Samiir Halady",
+    description:
+      "Hands-on Marketing & AI masterclasses run jointly with business networks and institutes. Leave every live session with a working digital asset.",
+  },
+  "/masterclasses/lead-page-masterclass": {
+    title: "Build Your 1-Page Lead Machine Live | With Connections by Vyapar Wisdom",
+    description:
+      "Hands-on 90-minute AI masterclass on Tuesday, January 5, 2027 (4:00 PM to 5:30 PM IST). Build your own Landing Page and Lead Magnet live with Google Antigravity.",
+  },
   "/networking-1-to-1": {
     title: "Book a 1-to-1 Business Networking Meeting | Samiir Halady",
     description:

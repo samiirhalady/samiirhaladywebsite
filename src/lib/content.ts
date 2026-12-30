@@ -7,6 +7,7 @@ import faqsRaw from "@/content/faqs.json";
 import serviceFaqsRaw from "@/content/service-faqs.json";
 import testimonialsRaw from "@/content/testimonials.json";
 import razorpayLinksRaw from "@/content/razorpay-links.json";
+import masterclassesRaw from "@/content/masterclasses.json";
 
 export type TidyCalKey =
   | "generalInquiry"
@@ -148,6 +149,47 @@ export interface RazorpayLinkItem {
   active: boolean;
 }
 
+export interface MasterclassChecklistItem {
+  title: string;
+  detail: string;
+}
+
+export interface MasterclassAgendaItem {
+  time: string;
+  title: string;
+  detail: string;
+}
+
+export interface MasterclassPostEventStats {
+  participantsAttended?: string;
+  assetsBuiltLive?: string;
+  industriesRepresented?: string;
+  highlights?: string[];
+}
+
+export interface MasterclassItem {
+  slug: string;
+  title: string;
+  eyebrow: string;
+  subtitle: string;
+  status: "upcoming" | "completed" | "draft";
+  partnerName?: string;
+  partnerLogo?: string;
+  dateLabel: string;
+  timeLabel: string;
+  format: string;
+  registrationUrl?: string;
+  registrationLabel?: string;
+  enablePromptBuilder?: boolean;
+  summary: string;
+  whoShouldAttend: string;
+  outcomes: string[];
+  prepChecklist: MasterclassChecklistItem[];
+  agenda: MasterclassAgendaItem[];
+  postEventStats?: MasterclassPostEventStats;
+  sortOrder: number;
+}
+
 const parsedSettings = siteSettingsRaw as Partial<SiteSettings>;
 export const siteSettings: SiteSettings = {
   ...(parsedSettings as SiteSettings),
@@ -183,6 +225,19 @@ export const testimonials = (testimonialsRaw as { items: TestimonialItem[] }).it
 export const razorpayLinks = (
   razorpayLinksRaw as { items: RazorpayLinkItem[] }
 ).items.filter((item) => item.active);
+
+export const masterclasses = [
+  ...((masterclassesRaw as { items: MasterclassItem[] }).items ?? []),
+]
+  .filter((m) => m.status !== "draft")
+  .sort((a, b) => a.sortOrder - b.sortOrder);
+
+/** Find a masterclass by slug. */
+export function getMasterclassBySlug(
+  slug?: string
+): MasterclassItem | undefined {
+  return masterclasses.find((m) => m.slug === slug);
+}
 
 /** Find an active Razorpay payment link item by id. */
 export function getRazorpayLinkById(id: string): RazorpayLinkItem | undefined {

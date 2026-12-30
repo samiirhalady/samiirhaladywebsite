@@ -238,6 +238,57 @@ content:
           - { name: answer, label: Answer, type: text, required: true }
           - { name: category, label: Category, type: select, options: { values: [general, strategy, ai, products] } }
 
+  - name: masterclasses
+    label: Masterclasses & Partner Workshops
+    type: file
+    path: src/content/masterclasses.json
+    fields:
+      - name: items
+        label: Masterclasses
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: "URL Slug (e.g. lead-page-masterclass)", type: string, required: true }
+          - { name: title, label: "Masterclass Title", type: string, required: true }
+          - { name: eyebrow, label: "Eyebrow Label", type: string }
+          - { name: subtitle, label: "Short Subtitle", type: text, required: true }
+          - { name: status, label: "Status", type: select, options: { values: [upcoming, completed, draft] } }
+          - { name: partnerName, label: "Partner Network / Institute Name", type: string }
+          - { name: partnerLogo, label: "Partner Logo Path (e.g. /uploads/partner.png)", type: string }
+          - { name: dateLabel, label: "Date Display (e.g. Tuesday, 5 January 2027)", type: string }
+          - { name: timeLabel, label: "Time & Duration (IST)", type: string }
+          - { name: format, label: "Format (e.g. Live Hands-On Masterclass)", type: string }
+          - { name: registrationUrl, label: "Registration URL (TagMango / Zoom / Luma)", type: string }
+          - { name: registrationLabel, label: "Registration Button Label", type: string }
+          - { name: enablePromptBuilder, label: "Show Pre-Workshop Prompt Builder Form", type: boolean }
+          - { name: summary, label: "Full Description", type: text }
+          - { name: whoShouldAttend, label: "Who Should Attend", type: text }
+          - { name: outcomes, label: "Key Outcomes", type: string, list: true }
+          - name: prepChecklist
+            label: "Before You Join Checklist"
+            type: object
+            list: true
+            fields:
+              - { name: title, label: "Item Title", type: string }
+              - { name: detail, label: "Short Instruction", type: text }
+          - name: agenda
+            label: "Session Agenda"
+            type: object
+            list: true
+            fields:
+              - { name: time, label: "Time Slot", type: string }
+              - { name: title, label: "Segment Title", type: string }
+              - { name: detail, label: "What Happens", type: text }
+          - name: postEventStats
+            label: "Post-Event Impact Data"
+            type: object
+            fields:
+              - { name: participantsAttended, label: "Participants Attended", type: string }
+              - { name: assetsBuiltLive, label: "Assets Built Live", type: string }
+              - { name: industriesRepresented, label: "Industries in the Room", type: string }
+              - { name: highlights, label: "Quotes / Highlights", type: string, list: true }
+          - { name: sortOrder, label: "Sort Order", type: number }
+
   - name: testimonials
     label: Client Testimonials
     type: file

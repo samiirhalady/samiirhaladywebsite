@@ -119,6 +119,9 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                   <Link to="/free-tools">Free Tools</Link>
                 </Button>
                 <Button variant="ghost" size="sm" asChild>
+                  <Link to="/masterclasses">Masterclasses</Link>
+                </Button>
+                <Button variant="ghost" size="sm" asChild>
                   <Link to="/about">About</Link>
                 </Button>
               </nav>
@@ -260,6 +263,13 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                           Free Diagnostic Tools
                         </Link>
                         <Link
+                          to="/masterclasses"
+                          onClick={() => setMobileOpen(false)}
+                          className="rounded-md px-3 py-2 text-sm text-navy-900 hover:bg-navy-50"
+                        >
+                          Masterclasses
+                        </Link>
+                        <Link
                           to="/about"
                           onClick={() => setMobileOpen(false)}
                           className="rounded-md px-3 py-2 text-sm text-navy-900 hover:bg-navy-50"
@@ -396,6 +406,14 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                     className="text-slate-700 hover:text-navy transition-colors"
                   >
                     Free Diagnostics
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/masterclasses"
+                    className="text-slate-700 hover:text-navy transition-colors"
+                  >
+                    Masterclasses
                   </Link>
                 </li>
                 <li>
