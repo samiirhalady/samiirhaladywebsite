@@ -244,45 +244,48 @@ export function MasterclassDetailPage({
 
       {/* Overview & Outcomes */}
       <section className="py-12 sm:py-16 bg-white border-b border-slate-200">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid gap-8 lg:grid-cols-12 items-start">
-          <div className="lg:col-span-5 space-y-4">
-            <Badge variant="gold">About This Masterclass</Badge>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy">
-              What You Will <span className="text-gold">Walk Out With</span>
-            </h2>
-            <AscendingRedBrush size="sm" />
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-              {mc.summary}
-            </p>
-            <div className="rounded-lg border border-navy-200 bg-navy-50/70 p-4 text-sm text-navy-900">
-              <div className="font-bold text-navy flex items-center gap-1.5 mb-1">
-                <Users className="h-4 w-4" />
-                Ideal For
-              </div>
-              {mc.whoShouldAttend}
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="grid gap-8 lg:grid-cols-12 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <Badge variant="gold">About This Masterclass</Badge>
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy">
+                What You Will <span className="text-gold">Walk Out With</span>
+              </h2>
+              <AscendingRedBrush size="sm" />
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                {mc.summary}
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 grid gap-4 sm:grid-cols-2">
+              {mc.outcomes.map((outcome, idx) => (
+                <Card
+                  key={outcome}
+                  className={`border-t-4 bg-slate-50 ${
+                    idx % 2 === 0 ? "border-t-navy" : "border-t-gold"
+                  }`}
+                >
+                  <CardContent className="p-5 flex items-start gap-3">
+                    <CheckCircle2
+                      className={`h-5 w-5 shrink-0 mt-0.5 ${
+                        idx % 2 === 0 ? "text-navy" : "text-gold-700"
+                      }`}
+                    />
+                    <p className="text-sm font-medium text-navy-900 leading-relaxed">
+                      {outcome}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
 
-          <div className="lg:col-span-7 grid gap-4 sm:grid-cols-2">
-            {mc.outcomes.map((outcome, idx) => (
-              <Card
-                key={outcome}
-                className={`border-t-4 bg-slate-50 ${
-                  idx % 2 === 0 ? "border-t-navy" : "border-t-gold"
-                }`}
-              >
-                <CardContent className="p-5 flex items-start gap-3">
-                  <CheckCircle2
-                    className={`h-5 w-5 shrink-0 mt-0.5 ${
-                      idx % 2 === 0 ? "text-navy" : "text-gold-700"
-                    }`}
-                  />
-                  <p className="text-sm font-medium text-navy-900 leading-relaxed">
-                    {outcome}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="w-full rounded-xl border border-navy-200 bg-navy-50/70 px-5 py-4 sm:px-6 sm:py-5 text-sm sm:text-base text-navy-900 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+            <div className="font-bold text-navy inline-flex items-center gap-1.5 shrink-0">
+              <Users className="h-4 w-4" />
+              Ideal For:
+            </div>
+            <p className="leading-relaxed text-slate-700">{mc.whoShouldAttend}</p>
           </div>
         </div>
       </section>
@@ -308,26 +311,33 @@ export function MasterclassDetailPage({
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            {mc.prepChecklist.map((item, idx) => (
-              <Card
-                key={item.title}
-                className="bg-white border border-slate-200 shadow-xs"
-              >
-                <CardContent className="p-5 flex items-start gap-3.5">
-                  <div className="h-8 w-8 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums mt-0.5">
-                    {idx + 1}
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="font-heading text-sm sm:text-base font-bold text-navy-900">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {item.detail}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+            {mc.prepChecklist.map((item, idx) => {
+              const isFullWidthLast =
+                idx === mc.prepChecklist.length - 1 &&
+                mc.prepChecklist.length % 2 === 1;
+              return (
+                <Card
+                  key={item.title}
+                  className={`bg-white border border-slate-200 shadow-xs ${
+                    isFullWidthLast ? "md:col-span-2" : ""
+                  }`}
+                >
+                  <CardContent className="p-5 flex items-start gap-3.5">
+                    <div className="h-8 w-8 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums mt-0.5">
+                      {idx + 1}
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="font-heading text-sm sm:text-base font-bold text-navy-900">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </section>
