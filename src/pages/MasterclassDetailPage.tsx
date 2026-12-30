@@ -101,72 +101,104 @@ export function MasterclassDetailPage({
             </CardContent>
           </Card>
 
-          <div className="space-y-4 max-w-4xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="default">{mc.eyebrow}</Badge>
-              <Badge
-                variant={mc.status === "upcoming" ? "goldSolid" : "secondary"}
-              >
-                {mc.status === "upcoming" ? "Registration Open" : "Completed"}
-              </Badge>
-            </div>
-
-            <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy leading-tight">
-              Build Your <span className="text-gold">1-Page Lead Machine</span>{" "}
-              Live
-            </h1>
-            <AscendingRedBrush size="lg" className="-mt-1" />
-
-            <p className="text-base sm:text-xl text-slate-700 leading-relaxed max-w-3xl">
-              {mc.subtitle}
-            </p>
-
-            {/* Date, Time & Format Chips */}
-            <div className="flex flex-wrap gap-3 pt-1">
-              <div className="inline-flex items-center gap-2 rounded-lg border border-navy-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-navy-900 tabular-nums shadow-xs">
-                <Calendar className="h-4 w-4 text-navy shrink-0" />
-                {mc.dateLabel}
+          <div className="grid gap-10 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="default">{mc.eyebrow}</Badge>
+                <Badge
+                  variant={mc.status === "upcoming" ? "goldSolid" : "secondary"}
+                >
+                  {mc.status === "upcoming" ? "Registration Open" : "Completed"}
+                </Badge>
               </div>
-              <div className="inline-flex items-center gap-2 rounded-lg border border-gold-200 bg-gold-50/70 px-3.5 py-2 text-xs sm:text-sm font-semibold text-navy-900 tabular-nums shadow-xs">
-                <Clock className="h-4 w-4 text-gold-700 shrink-0" />
-                {mc.timeLabel}
-              </div>
-              <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 shadow-xs">
-                <Laptop className="h-4 w-4 text-navy shrink-0" />
-                {mc.format}
-              </div>
-            </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-3">
-              {mc.enablePromptBuilder && (
-                <Button size="lg" asChild>
-                  <a href="#prompt-builder">
-                    <Sparkles className="h-4 w-4" />
-                    Step 1: Get Your Custom AI Prompt
-                    <ArrowDown className="h-4 w-4" />
+              <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-navy leading-tight">
+                Build Your <span className="text-gold">1-Page Lead Machine</span>{" "}
+                Live
+              </h1>
+              <AscendingRedBrush size="lg" className="-mt-1" />
+
+              <p className="text-base sm:text-xl text-slate-700 leading-relaxed max-w-3xl">
+                {mc.subtitle}
+              </p>
+
+              {/* Date, Time & Format Chips */}
+              <div className="flex flex-wrap gap-3 pt-1">
+                <div className="inline-flex items-center gap-2 rounded-lg border border-navy-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-navy-900 tabular-nums shadow-xs">
+                  <Calendar className="h-4 w-4 text-navy shrink-0" />
+                  {mc.dateLabel}
+                </div>
+                <div className="inline-flex items-center gap-2 rounded-lg border border-gold-200 bg-gold-50/70 px-3.5 py-2 text-xs sm:text-sm font-semibold text-navy-900 tabular-nums shadow-xs">
+                  <Clock className="h-4 w-4 text-gold-700 shrink-0" />
+                  {mc.timeLabel}
+                </div>
+                <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 shadow-xs">
+                  <Laptop className="h-4 w-4 text-navy shrink-0" />
+                  {mc.format}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-3">
+                {mc.enablePromptBuilder && (
+                  <Button size="lg" asChild>
+                    <a href="#prompt-builder">
+                      <Sparkles className="h-4 w-4" />
+                      Step 1: Get Your Custom AI Prompt
+                      <ArrowDown className="h-4 w-4" />
+                    </a>
+                  </Button>
+                )}
+
+                {mc.registrationUrl && (
+                  <Button size="lg" variant="gold" asChild>
+                    <a
+                      href={mc.registrationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {mc.registrationLabel || "Register Now"}
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
+                  </Button>
+                )}
+
+                <Button size="lg" variant="outline" asChild>
+                  <a href="#prep-checklist">
+                    <ClipboardCheck className="h-4 w-4 text-navy" />
+                    Before You Join Checklist
                   </a>
                 </Button>
-              )}
+              </div>
+            </div>
 
-              {mc.registrationUrl && (
-                <Button size="lg" variant="gold" asChild>
-                  <a
-                    href={mc.registrationUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {mc.registrationLabel || "Register Now"}
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                </Button>
-              )}
+            {/* Right: Samiir Halady Speaking Portrait Upfront */}
+            <div className="lg:col-span-5">
+              <Card className="overflow-hidden border-2 border-navy/20 bg-white shadow-xl">
+                <div className="grid grid-cols-2 h-1.5 w-full">
+                  <div className="bg-navy" />
+                  <div className="bg-gold" />
+                </div>
 
-              <Button size="lg" variant="outline" asChild>
-                <a href="#prep-checklist">
-                  <ClipboardCheck className="h-4 w-4 text-navy" />
-                  Before You Join Checklist
-                </a>
-              </Button>
+                <div className="relative bg-white pt-6 px-6 flex justify-center">
+                  <div className="relative w-full max-w-[330px] flex justify-center">
+                    <div className="absolute inset-x-5 top-3 bottom-0 rounded-t-full border-t-4 border-x-4 border-navy/25 pointer-events-none" />
+                    <img
+                      src="/images/samiir-masterclass-portrait.jpg"
+                      alt="Samiir Halady | Masterclass Facilitator"
+                      className="relative z-10 w-full h-auto max-h-[360px] object-contain object-bottom"
+                    />
+                  </div>
+                </div>
+
+                <div className="bg-navy-50 text-navy-900 px-6 py-4 border-t-2 border-t-gold">
+                  <div className="font-heading text-base font-bold text-navy">
+                    Samiir Halady
+                  </div>
+                  <div className="text-xs text-gold-700 font-medium mt-0.5">
+                    Facilitator · 29+ Yrs Marketing &amp; AI Solutions
+                  </div>
+                </div>
+              </Card>
             </div>
           </div>
         </div>
