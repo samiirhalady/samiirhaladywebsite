@@ -208,6 +208,14 @@ const ROUTES = [
     h1: "From Marketing Strategist Since 1997 to Marketing & AI Solutions",
   },
   {
+    routePath: "/booking-confirmed",
+    title: "Booking Confirmed | Samiir Halady",
+    description:
+      "Thank you for scheduling your meeting with Samiir Halady. Please check your email for the calendar invite.",
+    noindex: true,
+    h1: "You Are Booked In",
+  },
+  {
     routePath: "/contact",
     title: "Contact Samiir Halady | Book a Discovery Call or Review",
     description:

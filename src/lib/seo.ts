@@ -132,6 +132,12 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     description:
       "Connect with Samiir Halady for Marketing Strategy, 24/7 Websites, AI Agents & Automations, Custom AI Builds, Bespoke AI Training, or Product Demos.",
   },
+  "/booking-confirmed": {
+    title: "Booking Confirmed | Samiir Halady",
+    description:
+      "Thank you for scheduling your meeting with Samiir Halady. Please check your email for the calendar invite.",
+    noindex: true,
+  },
   "/pay": {
     title: "Secure Razorpay Payment Links | Samiir Halady",
     description:

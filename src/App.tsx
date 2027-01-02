@@ -25,6 +25,7 @@ import { PaymentsPage } from "@/pages/PaymentsPage";
 import { MasterclassesHubPage } from "@/pages/MasterclassesHubPage";
 import { MasterclassDetailPage } from "@/pages/MasterclassDetailPage";
 import { MasterclassPromptPage } from "@/pages/MasterclassPromptPage";
+import { BookingConfirmedPage } from "@/pages/BookingConfirmedPage";
 
 function RouteEffects() {
   const { pathname, search } = useLocation();
@@ -122,6 +123,7 @@ export function App() {
             <Route path="/pay" element={<PaymentsPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/booking-confirmed" element={<BookingConfirmedPage />} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
